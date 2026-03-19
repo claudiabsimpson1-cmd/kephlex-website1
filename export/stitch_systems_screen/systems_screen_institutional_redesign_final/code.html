@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #131313;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(31, 31, 31, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .pulse-dot {
+            width: 6px;
+            height: 6px;
+            background-color: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "tertiary": "#ffb77d",
+                "surface-container-highest": "#353535",
+                "error": "#ffb4ab",
+                "surface-variant": "#353535",
+                "outline-variant": "#434655",
+                "on-background": "#e2e2e2",
+                "primary-fixed-dim": "#b7c4ff",
+                "on-secondary-container": "#a7b6cc",
+                "secondary": "#b9c8de",
+                "tertiary-container": "#8d4b00",
+                "surface": "#131313",
+                "surface-container-low": "#1b1b1b",
+                "on-tertiary": "#4d2600",
+                "on-surface-variant": "#c4c5d7",
+                "primary-container": "#1D4ED8",
+                "on-secondary": "#233143",
+                "secondary-container": "#39485a",
+                "primary": "#1D4ED8",
+                "inverse-primary": "#1D4ED8",
+                "secondary-fixed-dim": "#b9c8de",
+                "on-tertiary-fixed-variant": "#6e3900",
+                "surface-container": "#1f1f1f",
+                "secondary-fixed": "#d4e4fa",
+                "outline": "#8e90a0",
+                "surface-container-lowest": "#0e0e0e",
+                "error-container": "#93000a",
+                "background": "#131313",
+                "primary-fixed": "#dce1ff",
+                "surface-container-high": "#2a2a2a",
+                "on-surface": "#e2e2e2",
+                "on-error-container": "#ffdad6",
+                "on-primary": "#ffffff",
+                "surface-bright": "#393939",
+                "on-tertiary-fixed": "#2f1500",
+                "on-primary-container": "#cad3ff",
+                "inverse-on-surface": "#303030",
+                "on-primary-fixed": "#001551",
+                "tertiary-fixed-dim": "#ffb77d",
+                "on-secondary-fixed-variant": "#39485a",
+                "on-tertiary-container": "#ffcba3",
+                "surface-dim": "#131313",
+                "inverse-surface": "#e2e2e2",
+                "tertiary-fixed": "#ffdcc3",
+                "on-primary-fixed-variant": "#0039b5",
+                "on-error": "#690005",
+                "surface-tint": "#1D4ED8",
+                "on-secondary-fixed": "#0d1c2d"
+              },
+              fontFamily: {
+                "headline": ["Inter"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#131313]/80 backdrop-blur-xl border-b border-white/10 flex justify-between items-center px-8 h-16 max-w-full">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold tracking-tighter text-slate-50 dark:text-white">ARGUS</span>
+<div class="hidden md:flex gap-6">
+<a class="text-[#1D4ED8] dark:text-[#1D4ED8] font-semibold font-['Inter'] text-sm tracking-tight" href="#">Solutions</a>
+<a class="text-slate-400 dark:text-slate-500 hover:text-white transition-colors font-['Inter'] text-sm tracking-tight" href="#">Platform</a>
+<a class="text-slate-400 dark:text-slate-500 hover:text-white transition-colors font-['Inter'] text-sm tracking-tight" href="#">Research</a>
+<a class="text-slate-400 dark:text-slate-500 hover:text-white transition-colors font-['Inter'] text-sm tracking-tight" href="#">Pricing</a>
+</div>
+</div>
+<button class="bg-primary-container text-on-primary-container px-4 py-2 text-xs font-bold uppercase tracking-widest active:scale-95 transition-transform">
+            Request Access
+        </button>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-24 pb-12 px-8 max-w-[1600px] mx-auto w-full">
+<!-- Header Section -->
+<header class="mb-12 border-l-4 border-primary-container pl-6 py-2">
+<div class="flex items-center gap-3 mb-2">
+<span class="label-sm text-secondary uppercase tracking-[0.2em] font-semibold">Institutional Command</span>
+<div class="h-px flex-grow bg-white/5"></div>
+</div>
+<h1 class="text-5xl font-extrabold tracking-tighter text-white uppercase leading-none mb-4">Systems Overview</h1>
+<p class="text-slate-400 max-w-2xl font-body text-sm leading-relaxed">Global surveillance and execution engine. Real-time telemetry across multi-asset classes. System operational status: <span class="text-emerald-500 font-bold">NOMINAL</span>.</p>
+</header>
+<!-- Bento Grid System -->
+<div class="grid grid-cols-12 gap-6 auto-rows-[280px]">
+<!-- Card 1: STOCK SCANNER (Col Span 7) -->
+<div class="col-span-12 lg:col-span-7 glass-card p-8 flex flex-col justify-between group hover:bg-white/[0.03] transition-all duration-300">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="monitoring">monitoring</span>
+<h3 class="text-slate-400 font-semibold text-xs uppercase tracking-widest">STOCK SCANNER</h3>
+<div class="pulse-dot ml-2"></div>
+</div>
+<p class="text-white text-xl font-bold tracking-tight">Real-time pattern detection</p>
+</div>
+<span class="text-[10px] text-emerald-500 bg-emerald-500/10 px-2 py-1 font-mono">OPERATIONAL</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-4 border-l-2 border-primary-container">
+<span class="block text-[10px] text-slate-500 font-bold mb-1">CIFR</span>
+<span class="text-2xl font-black text-white">+4.2%</span>
+</div>
+<div class="bg-surface-container-lowest p-4 border-l-2 border-primary-container">
+<span class="block text-[10px] text-slate-500 font-bold mb-1">NVDA</span>
+<span class="text-2xl font-black text-white">+2.4%</span>
+</div>
+</div>
+<div class="w-full h-12 bg-gradient-to-r from-primary-container/20 to-transparent flex items-end px-4 overflow-hidden">
+<div class="w-full flex justify-between gap-1 opacity-40">
+<div class="w-2 h-4 bg-primary"></div><div class="w-2 h-6 bg-primary"></div><div class="w-2 h-3 bg-primary"></div><div class="w-2 h-8 bg-primary"></div><div class="w-2 h-5 bg-primary"></div><div class="w-2 h-9 bg-primary"></div><div class="w-2 h-6 bg-primary"></div><div class="w-2 h-10 bg-primary"></div><div class="w-2 h-4 bg-primary"></div><div class="w-2 h-7 bg-primary"></div>
+</div>
+</div>
+</div>
+<!-- Card 2: CRYPTO ENGINE (Col Span 5) -->
+<div class="col-span-12 lg:col-span-5 glass-card p-8 flex flex-col justify-between group">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="currency_bitcoin">currency_bitcoin</span>
+<h3 class="text-slate-400 font-semibold text-xs uppercase tracking-widest">CRYPTO ENGINE</h3>
+<div class="pulse-dot ml-2"></div>
+</div>
+<span class="material-symbols-outlined text-slate-600" data-icon="more_vert">more_vert</span>
+</div>
+<div class="my-6">
+<p class="text-slate-500 text-xs mb-1 uppercase tracking-wider">Multi-strategy execution</p>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-black text-white leading-none">+$12,847</span>
+<span class="text-emerald-500 text-sm font-bold">BTC P&amp;L</span>
+</div>
+</div>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container text-[10px] text-slate-300 font-mono">SCALPER_ACTIVE</span>
+<span class="px-3 py-1 bg-surface-container text-[10px] text-slate-300 font-mono">ARB_SYNCED</span>
+</div>
+</div>
+<!-- Card 3: OPTIONS INTEL (Col Span 4) -->
+<div class="col-span-12 md:col-span-6 lg:col-span-4 glass-card p-8 flex flex-col justify-between">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="hub">hub</span>
+<h3 class="text-slate-400 font-semibold text-xs uppercase tracking-widest">OPTIONS INTEL</h3>
+<div class="pulse-dot ml-2"></div>
+</div>
+<div class="space-y-4">
+<p class="text-white text-sm font-medium">DTE alerts and Greeks analysis</p>
+<div class="border-t border-white/5 pt-4">
+<div class="flex justify-between text-xs mb-2">
+<span class="text-slate-500">RKLB 85C</span>
+<span class="text-white font-mono">Delta 0.23</span>
+</div>
+<div class="w-full bg-white/5 h-1">
+<div class="bg-primary h-full w-[23%]"></div>
+</div>
+</div>
+</div>
+<button class="mt-6 w-full py-3 bg-white/5 hover:bg-white/10 text-slate-300 text-[10px] font-bold tracking-[0.2em] uppercase transition-colors">Launch Terminal</button>
+</div>
+<!-- Card 4: RISK SHIELD (Col Span 4) -->
+<div class="col-span-12 md:col-span-6 lg:col-span-4 glass-card p-8 flex flex-col justify-between border-t-2 border-primary-container/40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="shield">shield</span>
+<h3 class="text-slate-400 font-semibold text-xs uppercase tracking-widest">RISK SHIELD</h3>
+<div class="pulse-dot ml-2"></div>
+</div>
+<div class="relative py-4 flex flex-col items-center">
+<div class="text-4xl font-black text-white mb-1">2.1%</div>
+<div class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Portfolio VaR</div>
+</div>
+<div class="flex justify-between items-center text-[10px] text-slate-400 font-mono">
+<span>95% CONFIDENCE</span>
+<span class="text-primary">SECURE</span>
+</div>
+</div>
+<!-- Card 5: MOMENTUM RADAR (Col Span 4) -->
+<div class="col-span-12 lg:col-span-4 glass-card p-8 flex flex-col justify-between overflow-hidden relative">
+<div class="relative z-10 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="radar">radar</span>
+<h3 class="text-slate-400 font-semibold text-xs uppercase tracking-widest">MOMENTUM RADAR</h3>
+<div class="pulse-dot ml-2"></div>
+</div>
+<div class="relative z-10">
+<p class="text-slate-500 text-xs mb-1 uppercase tracking-wider">Volume detection</p>
+<div class="text-3xl font-black text-white">$2.3B</div>
+<div class="text-[10px] text-primary-fixed-dim mt-1 font-bold">24H AGGREGATE VOL</div>
+</div>
+<!-- Abstract Radar Visual -->
+<div class="absolute -right-12 -bottom-12 opacity-10">
+<span class="material-symbols-outlined text-[200px]" data-icon="track_changes">track_changes</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 px-8 border-t border-white/5 bg-[#0E0E0E]">
+<div class="flex flex-col gap-8 max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<span class="text-lg font-black text-slate-300">ARGUS</span>
+<div class="flex flex-wrap gap-6">
+<a class="text-slate-500 hover:text-slate-300 font-['Inter'] text-[11px] leading-relaxed uppercase tracking-wider transition-colors" href="#">Privacy Policy</a>
+<a class="text-slate-500 hover:text-slate-300 font-['Inter'] text-[11px] leading-relaxed uppercase tracking-wider transition-colors" href="#">Terms of Service</a>
+<a class="text-slate-500 hover:text-slate-300 font-['Inter'] text-[11px] leading-relaxed uppercase tracking-wider transition-colors" href="#">Cookie Policy</a>
+<a class="text-slate-500 hover:text-slate-300 font-['Inter'] text-[11px] leading-relaxed uppercase tracking-wider transition-colors" href="#">Regulatory Disclosure</a>
+</div>
+</div>
+<div class="h-px w-full bg-white/5"></div>
+<p class="font-['Inter'] text-[11px] leading-relaxed text-slate-500 uppercase tracking-wider">
+                © 2024 ARGUS Institutional. All rights reserved. Regulatory Disclaimers: High-risk trading involves significant risk of loss.
+            </p>
+</div>
+</footer>
+</body></html>

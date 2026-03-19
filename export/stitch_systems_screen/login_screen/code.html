@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0EA5E9",
+                        "accent-gold": "#F59E0B",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#050A0F",
+                        "surface-dark": "#0C141C",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .grid-bg {
+            background-image: linear-gradient(to right, rgba(14, 165, 233, 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(14, 165, 233, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .glass-input {
+            background: rgba(12, 20, 28, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(14, 165, 233, 0.2);
+        }
+        .glass-input:focus {
+            box-shadow: 0 0 15px rgba(14, 165, 233, 0.3);
+            border-color: #0EA5E9;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark font-display text-slate-100 min-h-screen flex flex-col items-center justify-center relative overflow-hidden">
+<div class="absolute inset-0 grid-bg pointer-events-none"></div>
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[500px] bg-primary/5 blur-[120px] rounded-full pointer-events-none"></div>
+<div class="relative w-full max-w-[440px] px-6 py-12 flex flex-col items-center">
+<div class="flex flex-col items-center mb-12">
+<div class="bg-primary/10 p-4 rounded-xl mb-4 border border-primary/20">
+<span class="material-symbols-outlined text-primary text-5xl" style="font-variation-settings: 'FILL' 0, 'wght' 300;">
+                    visibility
+                </span>
+</div>
+<h1 class="text-4xl font-bold tracking-[0.2em] text-white">ARGUS</h1>
+<div class="h-1 w-12 bg-primary mt-2"></div>
+</div>
+<div class="w-full space-y-6">
+<div class="space-y-2">
+<label class="text-xs uppercase tracking-widest text-slate-400 font-semibold ml-1">Terminal Identity</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-xl">
+                        alternate_email
+                    </span>
+<input class="glass-input w-full h-14 pl-12 pr-4 rounded text-white placeholder:text-slate-600 focus:outline-none transition-all" placeholder="institutional@domain.com" type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-end ml-1">
+<label class="text-xs uppercase tracking-widest text-slate-400 font-semibold">Access Key</label>
+<a class="text-xs font-medium text-accent-gold hover:text-accent-gold/80 transition-colors uppercase tracking-wider" href="#">Forgot password?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-xl">
+                        lock
+                    </span>
+<input class="glass-input w-full h-14 pl-12 pr-12 rounded text-white placeholder:text-slate-600 focus:outline-none transition-all" placeholder="••••••••••••" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">visibility</span>
+</button>
+</div>
+</div>
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold h-14 rounded transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-2 group">
+<span class="uppercase tracking-[0.15em]">Sign In</span>
+<span class="material-symbols-outlined text-xl group-hover:translate-x-1 transition-transform">
+                    arrow_forward
+                </span>
+</button>
+</div>
+<div class="mt-16 flex flex-col items-center gap-6">
+<div class="flex items-center gap-4 w-full opacity-20">
+<div class="h-[1px] flex-1 bg-primary"></div>
+<div class="size-1.5 rounded-full bg-primary"></div>
+<div class="h-[1px] flex-1 bg-primary"></div>
+</div>
+<p class="text-slate-500 text-sm tracking-widest uppercase text-center font-medium">
+                Institutional-grade trading intelligence
+            </p>
+<div class="flex gap-8 text-[10px] uppercase tracking-[0.2em] text-slate-600 font-bold">
+<a class="hover:text-primary transition-colors" href="#">Security</a>
+<a class="hover:text-primary transition-colors" href="#">Terms</a>
+<a class="hover:text-primary transition-colors" href="#">Contact</a>
+</div>
+</div>
+</div>
+<div class="fixed bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/30 to-transparent"></div>
+</body></html>

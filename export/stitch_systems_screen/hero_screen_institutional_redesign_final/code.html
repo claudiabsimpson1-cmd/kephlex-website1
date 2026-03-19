@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary": "#ffb77d",
+              "surface-container-highest": "#353535",
+              "error": "#ffb4ab",
+              "surface-variant": "#353535",
+              "outline-variant": "#434655",
+              "on-background": "#e2e2e2",
+              "primary-fixed-dim": "#b7c4ff",
+              "on-secondary-container": "#a7b6cc",
+              "secondary": "#b9c8de",
+              "tertiary-container": "#8d4b00",
+              "surface": "#131313",
+              "surface-container-low": "#1b1b1b",
+              "on-tertiary": "#4d2600",
+              "on-surface-variant": "#c4c5d7",
+              "primary-container": "#1D4ED8",
+              "on-secondary": "#233143",
+              "secondary-container": "#39485a",
+              "primary": "#1D4ED8",
+              "inverse-primary": "#1D4ED8",
+              "secondary-fixed-dim": "#b9c8de",
+              "on-tertiary-fixed-variant": "#6e3900",
+              "surface-container": "#1f1f1f",
+              "secondary-fixed": "#d4e4fa",
+              "outline": "#8e90a0",
+              "surface-container-lowest": "#0e0e0e",
+              "error-container": "#93000a",
+              "background": "#131313",
+              "primary-fixed": "#dce1ff",
+              "surface-container-high": "#2a2a2a",
+              "on-surface": "#e2e2e2",
+              "on-error-container": "#ffdad6",
+              "on-primary": "#ffffff",
+              "surface-bright": "#393939",
+              "on-tertiary-fixed": "#2f1500",
+              "on-primary-container": "#ffffff",
+              "inverse-on-surface": "#303030",
+              "on-primary-fixed": "#001551",
+              "tertiary-fixed-dim": "#ffb77d",
+              "on-secondary-fixed-variant": "#39485a",
+              "on-tertiary-container": "#ffcba3",
+              "surface-dim": "#131313",
+              "inverse-surface": "#e2e2e2",
+              "tertiary-fixed": "#ffdcc3",
+              "on-primary-fixed-variant": "#0039b5",
+              "on-error": "#690005",
+              "surface-tint": "#1D4ED8",
+              "on-secondary-fixed": "#0d1c2d"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .data-flow-bg {
+            background: linear-gradient(to bottom, transparent, #131313),
+                        url('https://images.unsplash.com/photo-1639762681485-074b7f938ba0?q=80&w=2832&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.4;
+            mix-blend-mode: luminosity;
+        }
+        .glass-overlay {
+            backdrop-filter: blur(12px);
+            background: rgba(19, 19, 19, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#131313]/80 backdrop-blur-xl border-b border-white/10">
+<div class="flex justify-between items-center px-8 h-16 max-w-full">
+<div class="text-xl font-extrabold tracking-tighter text-slate-50 dark:text-white">ARGUS</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-slate-400 dark:text-slate-500 hover:text-white transition-colors font-['Inter'] font-bold tracking-tight text-sm" href="#">Solutions</a>
+<a class="text-slate-400 dark:text-slate-500 hover:text-white transition-colors font-['Inter'] font-bold tracking-tight text-sm" href="#">Platform</a>
+<a class="text-slate-400 dark:text-slate-500 hover:text-white transition-colors font-['Inter'] font-bold tracking-tight text-sm" href="#">Research</a>
+<a class="text-slate-400 dark:text-slate-500 hover:text-white transition-colors font-['Inter'] font-bold tracking-tight text-sm" href="#">Pricing</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary-container text-white px-5 py-2 rounded font-bold text-sm hover:brightness-110 active:scale-95 transition-all">Request Access</button>
+</div>
+</div>
+</nav>
+<main class="relative min-h-screen flex flex-col justify-center overflow-hidden">
+<!-- Abstract Cinematic Background -->
+<div class="absolute inset-0 z-0 bg-[#0E0E0E]">
+<div class="absolute inset-0 data-flow-bg" data-alt="Abstract flowing cinematic lines representing financial data streams"></div>
+<!-- Dynamic Gradient Mask -->
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-90"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-background via-transparent to-background opacity-60"></div>
+</div>
+<!-- Hero Content -->
+<div class="relative z-10 w-full max-w-7xl mx-auto px-8 pt-32 pb-16">
+<div class="grid grid-cols-12 gap-8">
+<!-- Main Headline & Subline -->
+<div class="col-span-12 lg:col-span-10 xl:col-span-9">
+<div class="mb-6 flex items-center gap-3">
+<div class="h-[1px] w-12 bg-primary"></div>
+<span class="font-label text-xs uppercase tracking-[0.2em] text-secondary">Sovereign Intelligence Systems</span>
+</div>
+<h1 class="font-headline font-extrabold text-5xl md:text-7xl lg:text-8xl leading-[1.05] tracking-tighter text-white mb-8">
+                        Institutional Edge for <br/>
+<span class="text-slate-400">Sovereign Wealth</span> and <br/> 
+                        Family Offices
+                    </h1>
+<p class="font-body text-xl md:text-2xl text-secondary max-w-2xl mb-12 leading-relaxed">
+                        A unified platform for intelligence-driven trade execution and deep cross-asset liquidity.
+                    </p>
+<!-- CTAs -->
+<div class="flex flex-wrap gap-4 items-center">
+<button class="px-8 py-4 bg-primary-container text-white rounded font-bold text-base hover:brightness-110 transition-all flex items-center gap-2">
+                            Request Access
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+<button class="px-8 py-4 border border-outline-variant text-white rounded font-bold text-base hover:bg-white/5 transition-all">
+                            View Platform
+                        </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Data Ribbon / Telemetry -->
+<div class="relative z-10 mt-auto w-full bg-surface-container-lowest border-y border-white/5 py-3">
+<div class="max-w-7xl mx-auto px-8 flex items-center gap-12 overflow-hidden whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="font-label text-[10px] uppercase text-secondary tracking-widest">Global Agg:</span>
+<span class="font-headline font-bold text-xs text-on-surface">3.821%</span>
+<span class="material-symbols-outlined text-xs text-error">trending_down</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label text-[10px] uppercase text-secondary tracking-widest">XAU/USD:</span>
+<span class="font-headline font-bold text-xs text-on-surface">2,341.20</span>
+<span class="material-symbols-outlined text-xs text-primary" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label text-[10px] uppercase text-secondary tracking-widest">Sovereign Spread:</span>
+<span class="font-headline font-bold text-xs text-on-surface">0.12 bps</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label text-[10px] uppercase text-secondary tracking-widest">Liquidity Index:</span>
+<span class="font-headline font-bold text-xs text-primary">High Depth</span>
+</div>
+<div class="hidden lg:flex items-center gap-2 ml-auto">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label text-[10px] uppercase text-secondary">Live Engine Feed</span>
+</div>
+</div>
+</div>
+<!-- Trust Logos -->
+<div class="relative z-10 w-full py-12 px-8 bg-surface">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-wrap justify-between items-center gap-8 opacity-40 grayscale contrast-125">
+<img alt="Bloomberg Data" class="h-6 md:h-8" data-alt="Bloomberg official logo in monochrome gray" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6TTin-8-oIP2sKXSwiZ_jAZf-E163nojUk8nbEdK4UhvPBhdVp-hMA9HCW1eeuqzUv26Jj4CWR8l-kBwdqXwWstRQL-MXlqRn2g56d9_gRGEKZS9sChxtRlmxcLCXAlIkZY-_YzENCp3S4kspeHIaMsDwymTbGEY0mJmYmXEwH-T3GaNb7_UJaSMVGvOGBIYJgM-WWxfPRWRaNCnRFRcZJWyrarMtpr5rVXhIp8wAzHBDvEXM2-WgHEJNO3KqAxetGVyYhPs42g4"/>
+<img alt="Refinitiv" class="h-6 md:h-8" data-alt="Refinitiv official logo in monochrome gray" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9j12mblTo5lthmFyMRXWIV-0B5SAhx4FAGCnKE8HQ1Ck6eulTzSjutcQbSNxyW3zqC_O3FExTnosUKHgWBMoH-1kW4pfQqfXI3JGQxvkPgDqx-YSOlyLr3wYnV7Q-vJyrJFAKNuGG0PJOi6hZ8NfvBtLVb3tE3ip2pH0G-z365TaIW8_LfIM8YsLAtPM8PIuwcKr95e_So6CzIvWgmADNbPnff7V4rMstmopSGL_Ir0Mixvh2w1B1dmJX5s-sOe1ixKBkTxGbdL8"/>
+<img alt="S&amp;P Global" class="h-6 md:h-8" data-alt="S&amp;P Global official logo in monochrome gray" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhSRU-2QklVBh_ceocSJPPuqU37IrR_IqLwxY6QtaBuKP2S7oNY05VwLaGQuAuP9UcEqAaRV1h4XaZI-lHDbvuHXiDlj5Z9h-8VtiTTUjRPDdGspXuNb0LtkASQSxiUDlMiWb2U4BPTUzvLMih4U2Ub9K0I-SrfY2gxG-ZYk1_BDwaUWMnqhqHi_A8KBmwhlwSKrbVr_S2wQgvF0k66rd10sTwPclNKAPx25cTKrlbsXIOUsIex1NzcigcpWppfZ-0R0qMOhAdcEw"/>
+<img alt="ICE" class="h-6 md:h-8" data-alt="ICE official logo in monochrome gray" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnY56naJ-srqnzYfluUE_d199LYilNmu50AIpGuPEDg2eJvUU_EkGwA0nRP50W2SXjkii0X47ONNpoayBqE6CzcQATrwCyYVN7Z4ThaPz35PZNEIYrSL8fTaTMvM13Q_dJiGu5F0CNRji5Im6MfYA2bYVE7Ffss-OWqOD5t2fWO6SQSc9DwlnDO39OGEfws9O5YEuYJuntQ6Ij6Src-qbxkzwLa__ya_9TvkOht-IfuJHbf1ZJbOsufpEfyCiN4fIVqfl5AeMqzRE"/>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-[#0E0E0E] w-full py-12 px-8 border-t border-white/5">
+<div class="flex flex-col gap-8 max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between gap-8">
+<div class="text-lg font-black text-slate-300">ARGUS INSTITUTIONAL</div>
+<div class="flex flex-wrap gap-6">
+<a class="font-['Inter'] text-[11px] leading-relaxed text-slate-500 uppercase tracking-wider hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="font-['Inter'] text-[11px] leading-relaxed text-slate-500 uppercase tracking-wider hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="font-['Inter'] text-[11px] leading-relaxed text-slate-500 uppercase tracking-wider hover:text-white transition-colors" href="#">Cookie Policy</a>
+<a class="font-['Inter'] text-[11px] leading-relaxed text-slate-500 uppercase tracking-wider hover:text-white transition-colors" href="#">Regulatory Disclosure</a>
+</div>
+</div>
+<div class="font-['Inter'] text-[11px] leading-relaxed text-slate-500 uppercase tracking-wider">
+                © 2024 ARGUS Institutional. All rights reserved. Regulatory Disclaimers: High-risk trading involves significant risk of loss.
+            </div>
+</div>
+</footer>
+</body></html>

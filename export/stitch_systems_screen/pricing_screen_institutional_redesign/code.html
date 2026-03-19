@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ARGUS | Institutional Intelligence Pricing</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1d4fd7",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#0a0a0b",
+                        "sapphire": "#0055ff",
+                        "amber-gold": "#ffbf00"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .sapphire-glow {
+            box-shadow: 0 0 20px rgba(0, 85, 255, 0.15);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #252e46;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased font-display">
+<div class="relative flex min-h-screen flex-col overflow-x-hidden">
+<!-- Navigation -->
+<header class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 px-6 py-4 lg:px-20">
+<div class="flex items-center gap-3">
+<div class="text-primary">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1">radar</span>
+</div>
+<h1 class="text-xl font-black tracking-tighter uppercase italic">ARGUS</h1>
+</div>
+<nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-500 dark:text-slate-400">
+<a class="hover:text-primary transition-colors" href="#">Terminal</a>
+<a class="hover:text-primary transition-colors" href="#">Intelligence</a>
+<a class="text-white" href="#">Pricing</a>
+<a class="hover:text-primary transition-colors" href="#">API</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="text-sm font-bold px-4 py-2 text-slate-300 hover:text-white">Log In</button>
+<button class="bg-primary text-white text-sm font-bold px-6 py-2 rounded">Get Started</button>
+</div>
+</header>
+<main class="flex-1 max-w-7xl mx-auto w-full px-6 py-12 lg:py-20">
+<!-- Hero Header -->
+<div class="text-center mb-16">
+<h2 class="text-4xl lg:text-6xl font-black tracking-tight mb-6">Institutional Grade Intelligence</h2>
+<p class="text-slate-500 dark:text-slate-400 text-lg max-w-2xl mx-auto">
+                    Choose your operational tier. High-frequency signals and deep-market analytics for professional operators.
+                </p>
+<!-- Toggle -->
+<div class="mt-10 flex flex-col items-center gap-4">
+<div class="flex h-12 w-64 items-center rounded-lg bg-slate-100 dark:bg-slate-900 p-1">
+<button class="flex-1 h-full rounded-md text-sm font-semibold text-slate-500">Monthly</button>
+<button class="flex-1 h-full rounded-md bg-white dark:bg-slate-800 text-sm font-bold shadow-sm">Annual (-20%)</button>
+</div>
+</div>
+</div>
+<!-- Pricing Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24">
+<!-- Tier 1: SCOUT -->
+<div class="flex flex-col border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 p-8 rounded-xl">
+<div class="mb-8">
+<h3 class="text-xs font-bold tracking-[0.2em] text-slate-500 uppercase mb-4">Operations / Scout</h3>
+<div class="flex items-baseline gap-1">
+<span class="text-5xl font-black">$0</span>
+<span class="text-slate-500 font-medium">/mo</span>
+</div>
+</div>
+<ul class="space-y-4 mb-10 flex-1">
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                            Basic scanning
+                        </li>
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                            15m data delay
+                        </li>
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                            Community support
+                        </li>
+</ul>
+<button class="w-full py-4 border border-slate-200 dark:border-slate-700 font-bold rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">Deploy Scout</button>
+</div>
+<!-- Tier 2: EDGE (Most Popular) -->
+<div class="relative flex flex-col border-2 border-primary sapphire-glow bg-white dark:bg-slate-900 p-8 rounded-xl z-10 scale-105">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-white text-[10px] font-black tracking-widest uppercase px-4 py-1.5 rounded-full">
+                        MOST POPULAR
+                    </div>
+<div class="mb-8">
+<h3 class="text-xs font-bold tracking-[0.2em] text-primary uppercase mb-4">Operations / Edge</h3>
+<div class="flex items-baseline gap-1">
+<span class="text-5xl font-black">$299</span>
+<span class="text-slate-500 font-medium">/mo</span>
+</div>
+</div>
+<ul class="space-y-4 mb-10 flex-1">
+<li class="flex items-center gap-3 text-sm font-semibold">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                            Full platform access
+                        </li>
+<li class="flex items-center gap-3 text-sm font-semibold">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                            Real-time data streams
+                        </li>
+<li class="flex items-center gap-3 text-sm font-semibold">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                            AI-driven signals
+                        </li>
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                            Priority support
+                        </li>
+</ul>
+<button class="w-full py-4 bg-primary text-white font-bold rounded-lg hover:opacity-90 transition-opacity">Deploy Edge</button>
+</div>
+<!-- Tier 3: APEX -->
+<div class="flex flex-col border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 p-8 rounded-xl">
+<div class="mb-8">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-xs font-bold tracking-[0.2em] text-slate-500 uppercase">Operations / Apex</h3>
+<span class="text-[10px] font-black px-2 py-0.5 rounded border border-amber-gold/50 text-amber-gold uppercase">Apex Tier</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="text-5xl font-black">$999</span>
+<span class="text-slate-500 font-medium">/mo</span>
+</div>
+</div>
+<ul class="space-y-4 mb-10 flex-1">
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-amber-gold text-lg">verified</span>
+                            White-glove onboarding
+                        </li>
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-amber-gold text-lg">verified</span>
+                            Dedicated analyst
+                        </li>
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-amber-gold text-lg">verified</span>
+                            Full API access
+                        </li>
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-amber-gold text-lg">verified</span>
+                            SLA guarantee
+                        </li>
+</ul>
+<button class="w-full py-4 bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-white font-bold rounded-lg hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">Contact Sales</button>
+</div>
+</div>
+<!-- Feature Comparison -->
+<div class="mb-24 overflow-x-auto custom-scrollbar">
+<h2 class="text-2xl font-bold mb-8">Feature Comparison</h2>
+<table class="w-full text-left border-collapse min-w-[800px]">
+<thead>
+<tr class="border-b border-slate-200 dark:border-slate-800">
+<th class="py-4 text-xs font-bold uppercase tracking-widest text-slate-500">Infrastructure</th>
+<th class="py-4 text-sm font-bold">Scout</th>
+<th class="py-4 text-sm font-bold text-primary">Edge</th>
+<th class="py-4 text-sm font-bold text-amber-gold">Apex</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<tr class="border-b border-slate-100 dark:border-slate-900">
+<td class="py-4 font-medium">Concurrent Connections</td>
+<td class="py-4">1</td>
+<td class="py-4">10</td>
+<td class="py-4">Unlimited</td>
+</tr>
+<tr class="border-b border-slate-100 dark:border-slate-900">
+<td class="py-4 font-medium">Latency Threshold</td>
+<td class="py-4 text-slate-500">15m delay</td>
+<td class="py-4">&lt;10ms</td>
+<td class="py-4">&lt;1ms</td>
+</tr>
+<tr class="border-b border-slate-100 dark:border-slate-900">
+<td class="py-4 font-medium">Advanced Charting</td>
+<td class="py-4">Basic</td>
+<td class="py-4">Full Suite</td>
+<td class="py-4">Full Suite</td>
+</tr>
+<tr class="border-b border-slate-100 dark:border-slate-900">
+<td class="py-4 font-medium">Strategy Backtesting</td>
+<td class="py-4">—</td>
+<td class="py-4">10,000 runs/mo</td>
+<td class="py-4">Unlimited</td>
+</tr>
+<tr class="border-b border-slate-100 dark:border-slate-900">
+<td class="py-4 font-medium">Direct Exchange Connectivity</td>
+<td class="py-4">—</td>
+<td class="py-4">Included</td>
+<td class="py-4">Dedicated Node</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Trust & Security -->
+<div class="flex flex-col items-center border-t border-slate-200 dark:border-slate-800 pt-16">
+<p class="text-xs font-black tracking-widest uppercase text-slate-500 mb-8">Enterprise Security Standards</p>
+<div class="flex flex-wrap justify-center gap-12 grayscale opacity-40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-4xl">security</span>
+<span class="text-xl font-bold italic tracking-tighter">SOC 2 TYPE II</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-4xl">verified_user</span>
+<span class="text-xl font-bold italic tracking-tighter">ISO 27001</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-4xl">gavel</span>
+<span class="text-xl font-bold italic tracking-tighter">GDPR</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-4xl">vpn_key</span>
+<span class="text-xl font-bold italic tracking-tighter">PCI DSS</span>
+</div>
+</div>
+</div>
+</main>
+<footer class="border-t border-slate-200 dark:border-slate-900 bg-white dark:bg-black py-12 px-6 lg:px-20">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-2xl text-primary">radar</span>
+<span class="font-black italic text-sm tracking-widest">ARGUS SYSTEMS</span>
+</div>
+<div class="flex gap-8 text-xs font-bold text-slate-500 uppercase tracking-widest">
+<a class="hover:text-white" href="#">Status</a>
+<a class="hover:text-white" href="#">Terms</a>
+<a class="hover:text-white" href="#">Privacy</a>
+<a class="hover:text-white" href="#">Security</a>
+</div>
+<p class="text-xs text-slate-600">© 2024 Argus Technologies Inc.</p>
+</div>
+</footer>
+</div>
+</body></html>

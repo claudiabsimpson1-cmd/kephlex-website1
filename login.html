@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARGUS — Sign In</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+body { margin: 0; padding: 0; background: #000; }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #000000;
+        }
+    
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  
+</style>
+</head>
+<body>
+<div style="position:absolute;top:1.5rem;left:2rem;z-index:999">
+  <a href="index.html" style="color:#94A3B8;font-family:Inter,sans-serif;font-size:0.8rem;text-decoration:none;letter-spacing:0.08em">← BACK TO ARGUS</a>
+</div>
+
+<div class="relative flex flex-col min-h-screen w-full max-w-md mx-auto px-8 pt-20 pb-12 bg-black">
+<!-- Brand Identity Section -->
+<header class="flex flex-col items-center mb-16">
+<div class="mb-4">
+<!-- Brand Anchor: ARGUS Logo -->
+<h1 class="text-3xl font-extrabold tracking-tighter text-white">ARGUS</h1>
+</div>
+<div class="h-px w-8 bg-primary-container/40"></div>
+</header>
+<main class="flex-grow flex flex-col gap-8">
+<!-- Authentication Form -->
+<div class="flex flex-col gap-5">
+<div class="flex flex-col gap-2">
+<label class="text-[11px] font-bold uppercase tracking-widest text-secondary ml-1">Corporate Email</label>
+<input class="w-full h-12 px-4 bg-surface-container-lowest border border-outline-variant/30 rounded focus:border-primary-container focus:ring-0 transition-all text-sm placeholder:text-outline/50" placeholder="name@firm.com" type="email"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-[11px] font-bold uppercase tracking-widest text-secondary ml-1">Access Key</label>
+<div class="relative">
+<input class="w-full h-12 px-4 bg-surface-container-lowest border border-outline-variant/30 rounded focus:border-primary-container focus:ring-0 transition-all text-sm placeholder:text-outline/50" placeholder="••••••••••••" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-outline hover:text-white">
+<span class="material-symbols-outlined text-sm" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+<button class="w-full h-12 mt-2 bg-primary-container hover:bg-inverse-primary text-white font-bold text-sm tracking-wide rounded transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+                    Sign In
+                    <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- MFA Notice -->
+<div class="bg-surface-container-low/40 p-4 border-l-2 border-primary-container flex gap-3">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="verified_user">verified_user</span>
+<p class="text-[11px] leading-relaxed text-secondary/80">
+                    Multi-factor authentication (2FA) will be required upon next step. Secure terminal session active.
+                </p>
+</div>
+<!-- Divider -->
+<div class="relative py-4 flex items-center gap-4">
+<div class="flex-grow h-px bg-white/5"></div>
+<span class="text-[10px] font-black text-outline/40 uppercase tracking-tighter">Enterprise SSO</span>
+<div class="flex-grow h-px bg-white/5"></div>
+</div>
+<!-- SSO Options -->
+<div class="flex flex-col gap-3">
+<button class="w-full h-11 bg-surface-container-low border border-outline-variant/20 hover:bg-surface-container text-on-surface text-xs font-semibold rounded flex items-center justify-center gap-3 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="google">google</span>
+                    Continue with Google
+                </button>
+<button class="w-full h-11 bg-surface-container-low border border-outline-variant/20 hover:bg-surface-container text-on-surface text-xs font-semibold rounded flex items-center justify-center gap-3 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="cloud">cloud</span>
+                    Continue with Microsoft Azure
+                </button>
+</div>
+<!-- Biometric Badge -->
+<div class="flex justify-center mt-4">
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-14 h-14 rounded-full border border-outline-variant/20 flex items-center justify-center group-hover:border-primary/40 transition-colors bg-surface-container-lowest">
+<span class="material-symbols-outlined text-3xl text-secondary group-hover:text-primary transition-colors" data-icon="fingerprint">fingerprint</span>
+</div>
+<span class="text-[10px] uppercase font-bold tracking-[0.2em] text-outline/60 group-hover:text-outline transition-colors">Biometric Unlock</span>
+</div>
+</div>
+</main>
+<!-- Institutional Footer -->
+<footer class="mt-auto pt-12 flex flex-col items-center gap-6">
+<div class="flex gap-6">
+<a class="text-[10px] font-bold text-outline/50 hover:text-white uppercase tracking-widest transition-colors" href="#">Security</a>
+<a class="text-[10px] font-bold text-outline/50 hover:text-white uppercase tracking-widest transition-colors" href="#">Terms</a>
+<a class="text-[10px] font-bold text-outline/50 hover:text-white uppercase tracking-widest transition-colors" href="#">Contact</a>
+</div>
+<div class="flex flex-col items-center gap-2 opacity-40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[10px]" data-icon="enhanced_encryption">enhanced_encryption</span>
+<span class="text-[9px] uppercase tracking-[0.15em] font-medium text-secondary">Protected by ARGUS Quantum-Resistant Encryption</span>
+</div>
+<div class="h-1 w-1 bg-primary rounded-full"></div>
+</div>
+</footer>
+<!-- Glass Overlay Decoration (Subtle Institutional Feel) -->
+<div class="fixed top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary-container to-transparent opacity-30"></div>
+</div>
+
+</body>
+</html>

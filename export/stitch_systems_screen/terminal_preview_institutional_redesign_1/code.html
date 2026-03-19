@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary": "#ffb77d",
+              "surface-container-highest": "#353535",
+              "error": "#ffb4ab",
+              "surface-variant": "#353535",
+              "outline-variant": "#434655",
+              "on-background": "#e2e2e2",
+              "primary-fixed-dim": "#b7c4ff",
+              "on-secondary-container": "#a7b6cc",
+              "secondary": "#b9c8de",
+              "tertiary-container": "#8d4b00",
+              "surface": "#131313",
+              "surface-container-low": "#1b1b1b",
+              "on-tertiary": "#4d2600",
+              "on-surface-variant": "#c4c5d7",
+              "primary-container": "#1d4ed8",
+              "on-secondary": "#233143",
+              "secondary-container": "#39485a",
+              "primary": "#b7c4ff",
+              "inverse-primary": "#2151da",
+              "secondary-fixed-dim": "#b9c8de",
+              "on-tertiary-fixed-variant": "#6e3900",
+              "surface-container": "#1f1f1f",
+              "secondary-fixed": "#d4e4fa",
+              "outline": "#8e90a0",
+              "surface-container-lowest": "#0e0e0e",
+              "error-container": "#93000a",
+              "background": "#131313",
+              "primary-fixed": "#dce1ff",
+              "surface-container-high": "#2a2a2a",
+              "on-surface": "#e2e2e2",
+              "on-error-container": "#ffdad6",
+              "on-primary": "#002682",
+              "surface-bright": "#393939",
+              "on-tertiary-fixed": "#2f1500",
+              "on-primary-container": "#cad3ff",
+              "inverse-on-surface": "#303030",
+              "on-primary-fixed": "#001551",
+              "tertiary-fixed-dim": "#ffb77d",
+              "on-secondary-fixed-variant": "#39485a",
+              "on-tertiary-container": "#ffcba3",
+              "surface-dim": "#131313",
+              "inverse-surface": "#e2e2e2",
+              "tertiary-fixed": "#ffdcc3",
+              "on-primary-fixed-variant": "#0039b5",
+              "on-error": "#690005",
+              "surface-tint": "#b7c4ff",
+              "on-secondary-fixed": "#0d1c2d"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #0E0E0E; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-panel { backdrop-filter: blur(12px); border: 1px solid rgba(67, 70, 85, 0.15); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="text-on-surface antialiased overflow-hidden h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#131313]/80 backdrop-blur-xl border-b border-white/10 flex justify-between items-center px-8 h-16 max-w-full">
+<div class="flex items-center gap-12">
+<span class="text-xl font-extrabold tracking-tighter text-slate-50 dark:text-white">ARGUS</span>
+<div class="hidden md:flex gap-8">
+<a class="text-slate-400 dark:text-slate-500 hover:text-white transition-colors font-['Inter'] font-bold tracking-tight text-sm" href="#">Solutions</a>
+<a class="text-blue-600 dark:text-blue-500 font-semibold font-['Inter'] tracking-tight text-sm" href="#">Platform</a>
+<a class="text-slate-400 dark:text-slate-500 hover:text-white transition-colors font-['Inter'] font-bold tracking-tight text-sm" href="#">Research</a>
+<a class="text-slate-400 dark:text-slate-500 hover:text-white transition-colors font-['Inter'] font-bold tracking-tight text-sm" href="#">Pricing</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 px-3 py-1.5 bg-surface-container rounded border border-outline-variant/20">
+<span class="material-symbols-outlined text-[16px] text-primary">sensors</span>
+<span class="text-[10px] font-medium tracking-widest text-primary uppercase">Market Live</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+</div>
+<button class="bg-primary-container text-on-primary-container px-5 py-2 rounded text-sm font-bold active:scale-95 transition-transform">Request Access</button>
+</div>
+</nav>
+<!-- Terminal Main Workspace -->
+<main class="flex-1 mt-16 flex overflow-hidden">
+<!-- Left Sidebar: Signal Feed -->
+<aside class="w-72 bg-surface-container-lowest flex flex-col border-r border-outline-variant/10">
+<div class="p-4 border-b border-outline-variant/10">
+<span class="text-[11px] font-bold text-secondary uppercase tracking-[0.15em]">Active Signals</span>
+</div>
+<div class="flex-1 overflow-y-auto no-scrollbar space-y-px">
+<!-- Signal Item -->
+<div class="p-4 bg-surface hover:bg-surface-container-high transition-colors cursor-pointer border-b border-outline-variant/5">
+<div class="flex justify-between items-start mb-1">
+<span class="text-xs font-bold text-primary tracking-tight">BTC/USD</span>
+<span class="text-[10px] text-tertiary font-bold px-1.5 py-0.5 bg-tertiary-container/20 rounded-sm">ALPHA</span>
+</div>
+<p class="text-[13px] leading-snug text-on-surface-variant font-medium">Whale accumulation detected at $64.2k support level.</p>
+<div class="flex justify-between items-center mt-3">
+<span class="text-[10px] text-outline font-medium uppercase">2m ago</span>
+<span class="text-[10px] text-on-background font-bold tracking-tighter">CONFIDENCE 88%</span>
+</div>
+</div>
+<!-- Signal Item -->
+<div class="p-4 bg-surface hover:bg-surface-container-high transition-colors cursor-pointer border-b border-outline-variant/5">
+<div class="flex justify-between items-start mb-1">
+<span class="text-xs font-bold text-white tracking-tight">AAPL</span>
+<span class="text-[10px] text-secondary font-bold px-1.5 py-0.5 bg-secondary-container/20 rounded-sm">INFO</span>
+</div>
+<p class="text-[13px] leading-snug text-on-surface-variant font-medium">Supply chain disruption in Shenzhen affects Q3 outlook.</p>
+<div class="flex justify-between items-center mt-3">
+<span class="text-[10px] text-outline font-medium uppercase">15m ago</span>
+<span class="text-[10px] text-on-background font-bold tracking-tighter">CONFIDENCE 42%</span>
+</div>
+</div>
+<!-- Signal Item -->
+<div class="p-4 bg-surface-container-high border-l-2 border-primary">
+<div class="flex justify-between items-start mb-1">
+<span class="text-xs font-bold text-primary tracking-tight">ETH/USD</span>
+<span class="text-[10px] text-tertiary font-bold px-1.5 py-0.5 bg-tertiary-container/20 rounded-sm">ALPHA</span>
+</div>
+<p class="text-[13px] leading-snug text-on-surface-variant font-medium">Network burn rate exceeding issuance. Deflationary spike imminent.</p>
+<div class="flex justify-between items-center mt-3">
+<span class="text-[10px] text-outline font-medium uppercase">42m ago</span>
+<span class="text-[10px] text-on-background font-bold tracking-tighter">CONFIDENCE 94%</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Central Analytics Hub -->
+<section class="flex-1 flex flex-col bg-surface overflow-hidden">
+<!-- Dashboard Top Ribbon -->
+<div class="h-12 bg-surface-container-lowest flex items-center px-6 gap-8 border-b border-outline-variant/10">
+<div class="flex gap-4 items-center">
+<span class="text-[11px] font-bold text-outline uppercase tracking-wider">NAV:</span>
+<span class="text-sm font-extrabold text-on-surface">$24,812,094.12</span>
+<span class="text-[11px] font-bold text-primary">+2.41%</span>
+</div>
+<div class="h-4 w-px bg-outline-variant/20"></div>
+<div class="flex gap-4 items-center">
+<span class="text-[11px] font-bold text-outline uppercase tracking-wider">MARG:</span>
+<span class="text-sm font-extrabold text-on-surface">$12.4M</span>
+</div>
+<div class="flex-1"></div>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-outline text-[18px]">grid_view</span>
+<span class="material-symbols-outlined text-outline text-[18px]">settings</span>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">fullscreen</span>
+</div>
+</div>
+<!-- Content Canvas -->
+<div class="flex-1 p-6 grid grid-cols-12 grid-rows-6 gap-4 overflow-hidden">
+<!-- Main Chart (Candlestick Mockup) -->
+<div class="col-span-8 row-span-4 bg-surface-container rounded p-5 relative group overflow-hidden border border-outline-variant/10">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary-container to-transparent opacity-50"></div>
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-3">
+<h3 class="text-lg font-bold text-white">BTC/USD</h3>
+<span class="text-sm font-semibold text-secondary">Binance Perps</span>
+<div class="bg-surface-container-highest px-2 py-0.5 rounded text-[10px] font-black text-on-surface-variant">1H</div>
+</div>
+<div class="flex gap-2">
+<span class="text-xs font-bold text-on-surface-variant bg-surface-container-high px-3 py-1 rounded">Indicators</span>
+<span class="text-xs font-bold text-on-surface-white bg-primary-container px-3 py-1 rounded">Execution</span>
+</div>
+</div>
+<!-- Chart Graphic Mockup -->
+<div class="w-full h-full relative flex items-end gap-1 pb-16">
+<div class="absolute top-10 left-0 w-full h-px bg-outline-variant/10"></div>
+<div class="absolute top-24 left-0 w-full h-px bg-outline-variant/10"></div>
+<div class="absolute top-40 left-0 w-full h-px bg-outline-variant/20"></div>
+<div class="absolute top-56 left-0 w-full h-px bg-outline-variant/10"></div>
+<!-- Visualizing Candlesticks with Flex -->
+<div class="flex-1 flex items-end justify-between gap-px h-64 opacity-80">
+<div class="w-2 bg-error rounded-sm h-32 relative"><div class="absolute -top-4 left-1/2 w-px h-10 bg-error"></div></div>
+<div class="w-2 bg-error rounded-sm h-40 relative"><div class="absolute -top-2 left-1/2 w-px h-48 bg-error"></div></div>
+<div class="w-2 bg-primary rounded-sm h-48 relative"><div class="absolute -top-6 left-1/2 w-px h-60 bg-primary"></div></div>
+<div class="w-2 bg-primary rounded-sm h-56 relative"><div class="absolute -top-2 left-1/2 w-px h-64 bg-primary"></div></div>
+<div class="w-2 bg-error rounded-sm h-44 relative"><div class="absolute -top-4 left-1/2 w-px h-52 bg-error"></div></div>
+<div class="w-2 bg-primary rounded-sm h-64 relative border border-primary/50"><div class="absolute -top-8 left-1/2 w-px h-80 bg-primary"></div></div>
+<div class="w-2 bg-primary rounded-sm h-36 relative"><div class="absolute -top-2 left-1/2 w-px h-44 bg-primary"></div></div>
+<div class="w-2 bg-primary rounded-sm h-28 relative"><div class="absolute -top-4 left-1/2 w-px h-40 bg-primary"></div></div>
+<div class="w-2 bg-error rounded-sm h-48 relative"><div class="absolute -top-2 left-1/2 w-px h-52 bg-error"></div></div>
+<div class="w-2 bg-error rounded-sm h-60 relative"><div class="absolute -top-6 left-1/2 w-px h-72 bg-error"></div></div>
+<div class="w-2 bg-primary rounded-sm h-72 relative border border-primary/50"><div class="absolute -top-10 left-1/2 w-px h-96 bg-primary"></div></div>
+<div class="w-2 bg-primary rounded-sm h-52 relative"><div class="absolute -top-4 left-1/2 w-px h-60 bg-primary"></div></div>
+</div>
+</div>
+</div>
+<!-- Portfolio Heat Map -->
+<div class="col-span-4 row-span-2 bg-surface-container rounded p-5 border border-outline-variant/10">
+<div class="flex justify-between items-center mb-4">
+<span class="text-[11px] font-bold text-secondary uppercase tracking-widest">Portfolio Exposure</span>
+<span class="material-symbols-outlined text-[16px] text-outline">more_horiz</span>
+</div>
+<div class="grid grid-cols-4 grid-rows-4 gap-1 h-32">
+<div class="bg-primary/80 rounded-sm flex items-center justify-center text-[10px] font-black">SOL</div>
+<div class="bg-primary/60 rounded-sm flex items-center justify-center text-[10px] font-black">ETH</div>
+<div class="bg-primary/90 rounded-sm flex items-center justify-center text-[10px] font-black">BTC</div>
+<div class="bg-error/70 rounded-sm flex items-center justify-center text-[10px] font-black">ADA</div>
+<div class="bg-primary/40 rounded-sm flex items-center justify-center text-[10px] font-black">LINK</div>
+<div class="bg-primary/50 rounded-sm flex items-center justify-center text-[10px] font-black">DOT</div>
+<div class="bg-primary/70 rounded-sm flex items-center justify-center text-[10px] font-black">ARB</div>
+<div class="bg-error/40 rounded-sm flex items-center justify-center text-[10px] font-black">AVAX</div>
+<div class="bg-error/90 rounded-sm flex items-center justify-center text-[10px] font-black">LTC</div>
+<div class="bg-primary/30 rounded-sm flex items-center justify-center text-[10px] font-black">UNI</div>
+<div class="bg-primary/60 rounded-sm flex items-center justify-center text-[10px] font-black">PEPE</div>
+<div class="bg-primary/40 rounded-sm flex items-center justify-center text-[10px] font-black">OP</div>
+<div class="bg-error/30 rounded-sm flex items-center justify-center text-[10px] font-black">MATIC</div>
+<div class="bg-primary/80 rounded-sm flex items-center justify-center text-[10px] font-black">NEAR</div>
+<div class="bg-error/50 rounded-sm flex items-center justify-center text-[10px] font-black">XRP</div>
+<div class="bg-primary/20 rounded-sm flex items-center justify-center text-[10px] font-black">AAVE</div>
+</div>
+</div>
+<!-- Live Dashboard Stats -->
+<div class="col-span-4 row-span-2 bg-surface-container rounded p-5 border border-outline-variant/10">
+<div class="space-y-4">
+<div>
+<span class="text-[10px] font-bold text-outline uppercase">Daily P&amp;L</span>
+<div class="text-2xl font-extrabold text-primary">+$542,109.40</div>
+</div>
+<div class="h-px bg-outline-variant/10"></div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<span class="text-[10px] font-bold text-outline uppercase">Win Rate</span>
+<div class="text-lg font-bold">68.4%</div>
+</div>
+<div>
+<span class="text-[10px] font-bold text-outline uppercase">Sharpe Ratio</span>
+<div class="text-lg font-bold">3.12</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Trade Blotter -->
+<div class="col-span-12 row-span-2 bg-surface-container rounded border border-outline-variant/10 overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-lowest border-b border-outline-variant/10">
+<tr>
+<th class="px-6 py-3 text-[10px] font-bold text-outline uppercase tracking-wider">Asset</th>
+<th class="px-6 py-3 text-[10px] font-bold text-outline uppercase tracking-wider">Side</th>
+<th class="px-6 py-3 text-[10px] font-bold text-outline uppercase tracking-wider">Size</th>
+<th class="px-6 py-3 text-[10px] font-bold text-outline uppercase tracking-wider">Fill Price</th>
+<th class="px-6 py-3 text-[10px] font-bold text-outline uppercase tracking-wider">P&amp;L (U)</th>
+<th class="px-6 py-3 text-[10px] font-bold text-outline uppercase tracking-wider">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5">
+<tr class="hover:bg-surface-variant group">
+<td class="px-6 py-4 text-sm font-bold text-white">BTC/USD</td>
+<td class="px-6 py-4 text-xs font-black text-primary uppercase">LONG</td>
+<td class="px-6 py-4 text-sm font-medium">12.5 BTC</td>
+<td class="px-6 py-4 text-sm font-medium">$64,120.00</td>
+<td class="px-6 py-4 text-sm font-bold text-primary">+$12,410.00</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold rounded">OPEN</span></td>
+</tr>
+<tr class="hover:bg-surface-variant group">
+<td class="px-6 py-4 text-sm font-bold text-white">AAPL</td>
+<td class="px-6 py-4 text-xs font-black text-error uppercase">SHORT</td>
+<td class="px-6 py-4 text-sm font-medium">5,000 SHARES</td>
+<td class="px-6 py-4 text-sm font-medium">$191.45</td>
+<td class="px-6 py-4 text-sm font-bold text-error">-$2,120.00</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 bg-surface-container-highest text-secondary text-[10px] font-bold rounded">FILLED</span></td>
+</tr>
+<tr class="hover:bg-surface-variant group">
+<td class="px-6 py-4 text-sm font-bold text-white">ETH/USD</td>
+<td class="px-6 py-4 text-xs font-black text-primary uppercase">LONG</td>
+<td class="px-6 py-4 text-sm font-medium">150.0 ETH</td>
+<td class="px-6 py-4 text-sm font-medium">$3,420.50</td>
+<td class="px-6 py-4 text-sm font-bold text-primary">+$4,820.00</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold rounded">OPEN</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#0E0E0E] w-full py-4 px-8 border-t border-white/5 flex flex-row items-center justify-between z-50">
+<div class="flex gap-6">
+<span class="font-['Inter'] text-[11px] leading-relaxed text-slate-500 uppercase tracking-wider">© 2024 ARGUS Institutional</span>
+<div class="flex gap-4">
+<a class="font-['Inter'] text-[11px] leading-relaxed text-slate-500 uppercase tracking-wider hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="font-['Inter'] text-[11px] leading-relaxed text-slate-500 uppercase tracking-wider hover:text-white transition-colors" href="#">Regulatory Disclosure</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-primary"></div>
+<span class="text-[10px] font-bold text-outline">NY ENCLAVE</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-primary"></div>
+<span class="text-[10px] font-bold text-outline">LDN ENCLAVE</span>
+</div>
+<div class="h-4 w-px bg-outline-variant/20 mx-2"></div>
+<span class="text-[10px] font-mono text-outline">LATENCY: 4.2ms</span>
+</div>
+</footer>
+</body></html>

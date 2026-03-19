@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1d4fd7", // Sapphire accent
+                        "platinum": "#e2e8f0", // Platinum accent
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#000000", // True black
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+<!-- Main Container to push footer to bottom if page is short -->
+<div class="flex flex-col min-h-screen">
+<main class="flex-grow flex items-center justify-center p-8">
+<div class="text-center max-w-2xl">
+<h1 class="text-4xl font-light tracking-tight text-platinum mb-4 uppercase">Institutional Intelligence</h1>
+<p class="text-slate-400 text-lg">Sophisticated analytics for the modern asset manager.</p>
+</div>
+</main>
+<!-- ARGUS Footer -->
+<footer class="w-full border-t border-slate-800 bg-background-dark pt-16 pb-8">
+<div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+<!-- Top Section: 12-Column Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
+<!-- Left: Wordmark & Copyright (4 cols) -->
+<div class="md:col-span-4 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-6">
+<div class="w-8 h-8 bg-primary rounded-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-xl">insights</span>
+</div>
+<span class="text-2xl font-bold tracking-tighter text-platinum">ARGUS</span>
+</div>
+<p class="text-slate-500 text-sm max-w-xs leading-relaxed">
+                                Empowering institutional investors with high-fidelity market intelligence and predictive risk modeling.
+                            </p>
+</div>
+<div class="mt-8 md:mt-0">
+<p class="text-slate-600 text-xs font-medium uppercase tracking-widest">
+                                © 2025 ARGUS Institutional Intelligence LLC.
+                            </p>
+</div>
+</div>
+<!-- Center: Navigation Links (5 cols) -->
+<div class="md:col-span-5">
+<div class="grid grid-cols-3 gap-8">
+<div class="flex flex-col gap-4">
+<h4 class="text-platinum text-xs font-bold uppercase tracking-widest">Platform</h4>
+<nav class="flex flex-col gap-3">
+<a class="text-slate-400 hover:text-primary transition-colors text-sm" href="#">Terminal</a>
+<a class="text-slate-400 hover:text-primary transition-colors text-sm" href="#">Risk Engine</a>
+<a class="text-slate-400 hover:text-primary transition-colors text-sm" href="#">API Access</a>
+<a class="text-slate-400 hover:text-primary transition-colors text-sm" href="#">Connectivity</a>
+</nav>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="text-platinum text-xs font-bold uppercase tracking-widest">Resources</h4>
+<nav class="flex flex-col gap-3">
+<a class="text-slate-400 hover:text-primary transition-colors text-sm" href="#">Whitepapers</a>
+<a class="text-slate-400 hover:text-primary transition-colors text-sm" href="#">Market Pulse</a>
+<a class="text-slate-400 hover:text-primary transition-colors text-sm" href="#">Documentation</a>
+<a class="text-slate-400 hover:text-primary transition-colors text-sm" href="#">Case Studies</a>
+</nav>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="text-platinum text-xs font-bold uppercase tracking-widest">Legal</h4>
+<nav class="flex flex-col gap-3">
+<a class="text-slate-400 hover:text-primary transition-colors text-sm" href="#">Privacy Policy</a>
+<a class="text-slate-400 hover:text-primary transition-colors text-sm" href="#">Terms of Service</a>
+<a class="text-slate-400 hover:text-primary transition-colors text-sm" href="#">Cookie Settings</a>
+<a class="text-slate-400 hover:text-primary transition-colors text-sm" href="#">MSA</a>
+</nav>
+</div>
+</div>
+</div>
+<!-- Right: Social & Terminal (3 cols) -->
+<div class="md:col-span-3 flex flex-col md:items-end gap-8">
+<div class="flex flex-col md:items-end gap-4">
+<h4 class="text-platinum text-xs font-bold uppercase tracking-widest">Connect</h4>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-slate-800 flex items-center justify-center hover:bg-primary/10 hover:border-primary transition-all group" href="#">
+<svg class="w-5 h-5 text-slate-400 group-hover:text-primary" fill="currentColor" viewbox="0 0 24 24">
+<path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path>
+</svg>
+</a>
+<a class="w-10 h-10 rounded-full border border-slate-800 flex items-center justify-center hover:bg-primary/10 hover:border-primary transition-all group" href="#">
+<svg class="w-4 h-4 text-slate-400 group-hover:text-primary" fill="currentColor" viewbox="0 0 24 24">
+<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+</svg>
+</a>
+</div>
+</div>
+<div class="flex flex-col md:items-end gap-4">
+<h4 class="text-platinum text-xs font-bold uppercase tracking-widest">Market Access</h4>
+<div class="flex gap-4">
+<div class="flex flex-col items-center gap-1 group cursor-pointer">
+<div class="w-10 h-10 rounded border border-slate-800 flex items-center justify-center bg-slate-900 group-hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary">bar_chart</span>
+</div>
+<span class="text-[10px] text-slate-500 uppercase tracking-tighter">Bloomberg</span>
+</div>
+<div class="flex flex-col items-center gap-1 group cursor-pointer">
+<div class="w-10 h-10 rounded border border-slate-800 flex items-center justify-center bg-slate-900 group-hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary">terminal</span>
+</div>
+<span class="text-[10px] text-slate-500 uppercase tracking-tighter">Terminal</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Section: Regulatory Disclaimer -->
+<div class="border-t border-slate-900 pt-8 mt-8">
+<div class="max-w-4xl">
+<h5 class="text-slate-400 text-[10px] font-bold uppercase tracking-[0.2em] mb-4">Regulatory Disclosure &amp; Risk Warning</h5>
+<p class="text-slate-500 text-[11px] leading-relaxed text-justify">
+                            ARGUS Institutional Intelligence (the "Company") provides financial data, analytics, and software solutions for institutional use only. 
+                            Investing involves significant risk, including the possible loss of principal. Past performance, whether simulated or actual, is not 
+                            indicative of future results. All content provided via the ARGUS Terminal and associated platforms is for informational purposes only 
+                            and does not constitute a recommendation, solicitation, or offer to buy or sell any security, financial product, or instrument. 
+                            The Company is not a registered investment advisor or broker-dealer. 
+                            <br/><br/>
+                            Users are responsible for their own investment decisions and should consult with professional financial, legal, and tax advisors 
+                            prior to making any investment. Market data provided is sourced from third-party providers believed to be reliable but is not 
+                            guaranteed for accuracy, completeness, or timeliness. The use of ARGUS Institutional Intelligence services is strictly governed 
+                            by the Master Service Agreement (MSA) and specific jurisdictional requirements. Unauthorized redistribution of ARGUS proprietary 
+                            data is strictly prohibited.
+                        </p>
+</div>
+<div class="mt-8 flex flex-wrap gap-6 items-center">
+<span class="text-slate-600 text-[10px] uppercase tracking-widest">SIPC Member</span>
+<span class="text-slate-600 text-[10px] uppercase tracking-widest">FINRA Regulated Environment</span>
+<span class="text-slate-600 text-[10px] uppercase tracking-widest">ISAE 3402 Type II</span>
+<div class="flex-grow"></div>
+<div class="flex gap-2 items-center">
+<span class="w-2 h-2 rounded-full bg-green-500/50"></span>
+<span class="text-slate-600 text-[10px] uppercase tracking-widest">System Status: Operational</span>
+</div>
+</div>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

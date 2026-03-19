@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1d4fd7",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111521",
+                        "sapphire": "#1d4fd7",
+                        "platinum": "#e2e8f0",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+<div class="relative flex min-h-screen flex-col overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full border-b border-slate-200 dark:border-slate-800 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="text-primary flex items-center">
+<svg class="w-8 h-8" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.57829 8.57829C5.52816 11.6284 3.451 15.5145 2.60947 19.7452C1.76794 23.9758 2.19984 28.361 3.85056 32.3462C5.50128 36.3314 8.29667 39.7376 11.8832 42.134C15.4698 44.5305 19.6865 45.8096 24 45.8096C28.3135 45.8096 32.5302 44.5305 36.1168 42.134C39.7033 39.7375 42.4987 36.3314 44.1494 32.3462C45.8002 28.361 46.2321 23.9758 45.3905 19.7452C44.549 15.5145 42.4718 11.6284 39.4217 8.57829L24 24L8.57829 8.57829Z" fill="currentColor"></path>
+</svg>
+</div>
+<h1 class="text-xl font-black tracking-tighter text-slate-900 dark:text-white uppercase">Argus</h1>
+</div>
+<nav class="hidden md:flex items-center gap-10">
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Performance</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Security</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Network</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">API</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="bg-primary hover:bg-primary/90 text-white px-6 py-2 rounded font-bold text-sm tracking-wide transition-all">
+                    GET STARTED
+                </button>
+</div>
+</div>
+</header>
+<main class="flex-1">
+<!-- Hero Section -->
+<section class="max-w-7xl mx-auto px-6 lg:px-10 pt-20 pb-16">
+<div class="max-w-3xl">
+<h2 class="text-primary text-sm font-black uppercase tracking-[0.2em] mb-4">Market Leadership</h2>
+<h3 class="text-5xl lg:text-7xl font-black text-slate-900 dark:text-platinum leading-[1.1] tracking-tight mb-6">
+                    Institutional Performance <br/>at Global Scale.
+                </h3>
+<p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl border-l-2 border-primary pl-6 py-2">
+                    Delivering millisecond-level precision for the world's most demanding financial infrastructure. Engineered for reliability, built for speed.
+                </p>
+</div>
+</section>
+<!-- Stats Grid -->
+<section class="max-w-7xl mx-auto px-6 lg:px-10 py-12">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-slate-200 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
+<div class="bg-background-light dark:bg-background-dark p-10 flex flex-col justify-between group hover:bg-primary/5 transition-colors">
+<div>
+<span class="material-symbols-outlined text-primary mb-6">speed</span>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-bold uppercase tracking-widest mb-2">Execution Latency</p>
+</div>
+<div class="flex items-baseline gap-2">
+<h4 class="text-4xl lg:text-5xl font-black text-slate-900 dark:text-platinum tracking-tighter">&lt;47ms</h4>
+<span class="text-emerald-500 text-sm font-bold">-12% YoY</span>
+</div>
+</div>
+<div class="bg-background-light dark:bg-background-dark p-10 flex flex-col justify-between group hover:bg-primary/5 transition-colors">
+<div>
+<span class="material-symbols-outlined text-primary mb-6">database</span>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-bold uppercase tracking-widest mb-2">Volume Processed</p>
+</div>
+<div class="flex items-baseline gap-2">
+<h4 class="text-4xl lg:text-5xl font-black text-slate-900 dark:text-platinum tracking-tighter">$2.3B+</h4>
+<span class="text-emerald-500 text-sm font-bold">Daily</span>
+</div>
+</div>
+<div class="bg-background-light dark:bg-background-dark p-10 flex flex-col justify-between group hover:bg-primary/5 transition-colors">
+<div>
+<span class="material-symbols-outlined text-primary mb-6">verified_user</span>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-bold uppercase tracking-widest mb-2">Uptime SLA</p>
+</div>
+<div class="flex items-baseline gap-2">
+<h4 class="text-4xl lg:text-5xl font-black text-slate-900 dark:text-platinum tracking-tighter">99.97%</h4>
+<span class="text-primary text-sm font-bold">Guaranteed</span>
+</div>
+</div>
+<div class="bg-background-light dark:bg-background-dark p-10 flex flex-col justify-between group hover:bg-primary/5 transition-colors">
+<div>
+<span class="material-symbols-outlined text-primary mb-6">layers</span>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-bold uppercase tracking-widest mb-2">Supported Assets</p>
+</div>
+<div class="flex items-baseline gap-2">
+<h4 class="text-4xl lg:text-5xl font-black text-slate-900 dark:text-platinum tracking-tighter">8</h4>
+<span class="text-slate-500 text-sm font-bold">Classes</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Social Proof Logos -->
+<section class="max-w-7xl mx-auto px-6 lg:px-10 py-16 border-t border-slate-200 dark:border-slate-800 mt-12">
+<div class="flex flex-col md:flex-row items-center gap-12 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+<span class="text-xs font-black uppercase tracking-[0.3em] text-slate-400">Institutional Partners</span>
+<div class="flex flex-wrap items-center justify-center gap-12 lg:gap-20">
+<img alt="Goldman Sachs logo" class="h-6 w-auto dark:invert" data-alt="Goldman Sachs professional minimalist grayscale logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_JGZnyOynlc1v8GP9HDMjpu6B1YsIkVb9eWOcHc10b692A0x0lDBj1htuawBG77NplxTHjmgcB5RKDyHX3rzkN-Pipz0rJ8loTNhNYsLCLEvHAco0c_N9ONuk0M3bjsQ6vet2Hn9m55nie0L-9KYNkCaaeZe55bdEH84jCQVHJMjqkQ4aif1pQAKwoY5kP3EUe64eq_M8NcsZVub5P0rz_UeUSa01yqsLZVokHHzlN7p2HaYbgZ3QbX1mQv6IjiZ43wcbUdJyVO4"/>
+<img alt="Two Sigma logo" class="h-6 w-auto dark:invert" data-alt="Two Sigma professional minimalist grayscale logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbiO_MKziW5CdbDgjSeOeI1RPH4Ss0uXPgGhzwX06kh23fabE0SbziVrJ_nZkgTzz-0PeCWNgiOjgTZ6z5ySfcfJuA_Om0UnuJPFQYqIjrXKBc9DZfy3l5AR4wlhzUmB2DcrhR0PH7gXc1wfcykGk1lX7NgoqioclmatIIYj2MT4pZHak9o1ApKhCDN6mNuwTXXYnTUo4neVmfGFKLfaDpE42k7tFZ3Zq4gD760BERspSFg50-FkZT9NdFLPtNPJ87dCQEoisdB5o"/>
+<img alt="BlackRock logo" class="h-7 w-auto dark:invert" data-alt="BlackRock professional minimalist grayscale logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPu3mGPwqXwwRFV_y-rcckaFTzWEvNPR00Q2pp6-a-ACRzpp0YwtNIorFq5SInmsew8Juu1swXLPKao38esmDcOszr-8UXoiE8Eoc9-ZgeokOvVMhbG-NJe-O-BzbvyZYWbmHC2XL5FocrlQj55Myk6XNY4uSpNlwiQNdsKV9UMcGWuGJgIghbaAgHpMsbAMqFZhyaEvy2r7K7cHstHNfKySvITA3TxmA9Ji3zNgt8_0TiIou6nkRqHnx9IegLFSBkipFmCnO47Hc"/>
+<img alt="Morgan Stanley logo" class="h-6 w-auto dark:invert" data-alt="Morgan Stanley professional minimalist grayscale logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdToIgNSzJKcfrADkIwgSWaRDW37lHR2AnpPBI_FEOyOCPB7quk-m91Qgfnrur4m1b1szpqowZEkZQx6N9D_my2xFsYJip9r1OUXxyE5ao36DF2ll6Aa4tb2fZD0EJbAP77oH8UVrZlakc3qKWLbZ6RAJAXVJByVPy_lS2XVcXqU_z28IwtW3LEewaGkS_kxjJq6i0v1Yku9zy7Dz4vZOapj6-Pu3TebYNRsySg8YDE1spAkh_wBKjLMbIR05E6dy5ISoUacqX2LI"/>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="max-w-7xl mx-auto px-6 lg:px-10 py-24">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<!-- Card 1 -->
+<div class="bg-slate-100 dark:bg-slate-900/50 p-12 rounded-lg border border-slate-200 dark:border-slate-800 relative">
+<span class="material-symbols-outlined text-6xl text-primary/10 absolute top-8 right-8">format_quote</span>
+<p class="text-xl lg:text-2xl font-medium text-slate-800 dark:text-slate-200 leading-relaxed mb-12 relative z-10">
+                        "The migration to ARGUS core infrastructure reduced our execution latency by 15ms overnight. For a high-frequency shop, that is the difference between alpha and obsolescence."
+                    </p>
+<div class="flex items-center gap-6">
+<div class="h-16 w-16 rounded-full bg-cover bg-center border-2 border-primary" data-alt="Executive male portrait headshot head of quant trading" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBkUM3I7d1hLmaSG5FzzxIN7r9i7v2YfXktICTuz3GJzsEhmLhaIstrQQowV-JlPp-WU_v03qN_4nuIMFA5SfY85HDE7FnsTTm3K802yQeBfsraVAfF44EKxUOqrrQU6oFnwzRQMYBYLirEwc3rONEFKovyBjtMJ-TVDPHLZZvcVQkwta3N-o3tQZdVjmNRE8HmR2Cjx9UfcKDkPCCFYJKm-zm86EAdIrlv-GUtQ7PePEAgHXa7QNeItac6uPCuHj2zypaURDl1rHg')"></div>
+<div>
+<h5 class="text-lg font-bold text-slate-900 dark:text-white">Marcus Thorne</h5>
+<p class="text-sm font-semibold text-primary uppercase tracking-wider">Head of Quant Trading, Tier 1 Hedge Fund</p>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-slate-100 dark:bg-slate-900/50 p-12 rounded-lg border border-slate-200 dark:border-slate-800 relative">
+<span class="material-symbols-outlined text-6xl text-primary/10 absolute top-8 right-8">format_quote</span>
+<p class="text-xl lg:text-2xl font-medium text-slate-800 dark:text-slate-200 leading-relaxed mb-12 relative z-10">
+                        "The risk engine is where ARGUS truly shines. We manage significant private capital, and the real-time exposure monitoring across 8 asset classes is unmatched in the market today."
+                    </p>
+<div class="flex items-center gap-6">
+<div class="h-16 w-16 rounded-full bg-cover bg-center border-2 border-primary" data-alt="Executive female portrait headshot chief risk officer" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB0d2LmTQIrVqcPO5dA9O8ECOXBabWjopC3giFVvr9Y_FbYwnZArfvNUqv3K4tkCb2bEbzRNiPl5DX-SkeBe-dVgSOnnGxMCnWzH48oNKuK1SbJcMWRp9yR1b6K-J9arVpzO8cPcqVBVaSl8SXfKTDCl5BGBzlDN2iWZn7hfq2RgK2Fjs5CpAyEGp_xUebG9glzSMPOZ5NAz002hqGk9W7lPNlFtTekPRpp33HtJUPiOk8884PBfgpnCNh2aPMVLghfiY-eOhR7CEs')"></div>
+<div>
+<h5 class="text-lg font-bold text-slate-900 dark:text-white">Dr. Helena Vane</h5>
+<p class="text-sm font-semibold text-primary uppercase tracking-wider">Chief Risk Officer, Family Office</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="bg-primary py-24">
+<div class="max-w-7xl mx-auto px-6 lg:px-10 text-center">
+<h2 class="text-4xl lg:text-5xl font-black text-white mb-8 tracking-tight">Ready for Institutional Grade?</h2>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+<button class="bg-white text-primary px-10 py-4 rounded font-black text-sm uppercase tracking-widest hover:bg-slate-100 transition-all w-full sm:w-auto">
+                        Speak to an Advisor
+                    </button>
+<button class="bg-transparent border-2 border-white text-white px-10 py-4 rounded font-black text-sm uppercase tracking-widest hover:bg-white/10 transition-all w-full sm:w-auto">
+                        View API Documentation
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-50 dark:bg-slate-950 py-12 border-t border-slate-200 dark:border-slate-800">
+<div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex items-center gap-3 grayscale">
+<svg class="w-6 h-6" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.57829 8.57829C5.52816 11.6284 3.451 15.5145 2.60947 19.7452C1.76794 23.9758 2.19984 28.361 3.85056 32.3462C5.50128 36.3314 8.29667 39.7376 11.8832 42.134C15.4698 44.5305 19.6865 45.8096 24 45.8096C28.3135 45.8096 32.5302 44.5305 36.1168 42.134C39.7033 39.7375 42.4987 36.3314 44.1494 32.3462C45.8002 28.361 46.2321 23.9758 45.3905 19.7452C44.549 15.5145 42.4718 11.6284 39.4217 8.57829L24 24L8.57829 8.57829Z" fill="currentColor"></path>
+</svg>
+<span class="text-sm font-black tracking-widest uppercase">Argus Global</span>
+</div>
+<p class="text-slate-500 text-xs font-medium uppercase tracking-widest">© 2024 ARGUS SYSTEMS INC. ALL RIGHTS RESERVED.</p>
+<div class="flex gap-8">
+<a class="text-xs font-bold hover:text-primary uppercase tracking-widest" href="#">Privacy</a>
+<a class="text-xs font-bold hover:text-primary uppercase tracking-widest" href="#">Terms</a>
+<a class="text-xs font-bold hover:text-primary uppercase tracking-widest" href="#">Compliance</a>
+</div>
+</div>
+</footer>
+</div>
+</body></html>
