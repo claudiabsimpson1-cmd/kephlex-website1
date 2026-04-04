@@ -3,881 +3,319 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KEPHLEX — Institutional Intelligence</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<title>Kephlex Intelligence — AI-Powered Trading Signals</title>
 <style>
-html { scroll-behavior: smooth; }
-body { margin: 0; padding: 0; background: #000; padding-top: 64px; }
-section { width: 100%; overflow: hidden; }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#0a0a0a;--surface:#111;--surface2:#1a1a1a;--border:#222;
+    --accent:#00d4ff;--accent-dim:rgba(0,212,255,.12);
+    --green:#00ff88;--red:#ff4466;--yellow:#ffcc00;
+    --text:#e8e8e8;--text-dim:#888;--text-mono:#b0b0b0;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6;overflow-x:hidden}
+  .mono{font-family:'SF Mono','Fira Code','Cascadia Code',monospace}
 
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-        .data-flow-bg {
-            background: linear-gradient(to bottom, transparent, #131313),
-                        url('https://images.unsplash.com/photo-1639762681485-074b7f938ba0?q=80&w=2832&auto=format&fit=crop');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.4;
-            mix-blend-mode: luminosity;
-        }
-        .glass-overlay {
-            backdrop-filter: blur(12px);
-            background: rgba(19, 19, 19, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-    
+  /* ── Nav ── */
+  nav{position:fixed;top:0;width:100%;background:rgba(10,10,10,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);z-index:100;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center}
+  nav .logo{font-weight:700;font-size:1.1rem;letter-spacing:-.02em}
+  nav .logo span{color:var(--accent)}
+  nav a{color:var(--text-dim);text-decoration:none;font-size:.85rem;margin-left:1.5rem;transition:color .2s}
+  nav a:hover{color:var(--accent)}
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #131313;
-        }
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-        .glass-card {
-            background: rgba(31, 31, 31, 0.8);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-        .pulse-dot {
-            width: 6px;
-            height: 6px;
-            background-color: #10b981;
-            border-radius: 50%;
-            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-            animation: pulse 2s infinite;
-        }
-        @keyframes pulse {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-        }
-    
+  /* ── Hero ── */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:6rem 2rem 4rem;position:relative}
+  .hero::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(0,212,255,.08) 0%,transparent 70%);pointer-events:none}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:1rem}
+  .hero h1 span{background:linear-gradient(135deg,var(--accent),#0088ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .hero .tagline{font-size:1.2rem;color:var(--text-dim);margin-bottom:2.5rem;font-style:italic}
+  .hero .badge{display:inline-block;background:var(--accent-dim);border:1px solid rgba(0,212,255,.25);color:var(--accent);padding:.4rem 1rem;border-radius:999px;font-size:.8rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-bottom:2rem}
 
-        body { font-family: 'Inter', sans-serif; background-color: #0E0E0E; }
-        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
-        .glass-panel { backdrop-filter: blur(12px); border: 1px solid rgba(67, 70, 85, 0.15); }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-    
+  /* ── Stats bar ── */
+  .stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;max-width:900px;width:100%;padding:0 2rem}
+  .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;text-align:center;transition:border-color .3s,transform .3s}
+  .stat-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .stat-card .number{font-size:2rem;font-weight:800;letter-spacing:-.02em}
+  .stat-card .number.green{color:var(--green)}
+  .stat-card .number.accent{color:var(--accent)}
+  .stat-card .number.yellow{color:var(--yellow)}
+  .stat-card .label{font-size:.78rem;color:var(--text-dim);margin-top:.4rem;text-transform:uppercase;letter-spacing:.06em}
 
-      .material-symbols-outlined {
-        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-      }
-      .glass-card {
-        background: rgba(31, 31, 31, 0.8);
-        backdrop-filter: blur(12px);
-        border: 1px solid rgba(67, 70, 85, 0.15);
-      }
-      .edge-highlight {
-        border: 1px solid #1d4ed8;
-        box-shadow: 0 0 25px -5px rgba(29, 78, 216, 0.3);
-      }
-    
+  /* ── Sections ── */
+  section{padding:5rem 2rem;max-width:1100px;margin:0 auto}
+  .section-title{font-size:1.8rem;font-weight:700;margin-bottom:.5rem;letter-spacing:-.02em}
+  .section-subtitle{color:var(--text-dim);margin-bottom:3rem;font-size:.95rem}
+  .divider{width:40px;height:3px;background:var(--accent);border-radius:2px;margin-bottom:2rem}
 
-      .material-symbols-outlined {
-        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-      }
-      body {
-        background-color: #131313;
-        font-family: 'Inter', sans-serif;
-      }
-    
+  /* ── Performance ── */
+  .perf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+  .perf-row{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem 1.5rem;display:flex;justify-content:space-between;align-items:center}
+  .perf-row .strat{font-weight:600;font-size:.95rem}
+  .perf-row .strat small{display:block;color:var(--text-dim);font-weight:400;font-size:.75rem;margin-top:.2rem}
+  .perf-row .metrics{text-align:right}
+  .perf-row .metrics .pnl{font-weight:700;font-size:1.1rem}
+  .perf-row .metrics .pnl.pos{color:var(--green)}
+  .perf-row .metrics .pnl.neg{color:var(--red)}
+  .perf-row .metrics .sub{font-size:.75rem;color:var(--text-dim)}
+
+  /* ── How it works ── */
+  .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;position:relative}
+  .flow-step{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:2rem 1.5rem;text-align:center;position:relative}
+  .flow-step .icon{font-size:2.2rem;margin-bottom:1rem}
+  .flow-step h3{font-size:1rem;font-weight:700;margin-bottom:.5rem}
+  .flow-step p{font-size:.85rem;color:var(--text-dim);line-height:1.5}
+  .flow-arrow{display:none;position:absolute;top:50%;right:-1.2rem;transform:translateY(-50%);color:var(--accent);font-size:1.4rem;z-index:2}
+  @media(min-width:768px){.flow-step:not(:last-child) .flow-arrow{display:block}}
+
+  /* ── Signal card ── */
+  .signal-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:2rem;max-width:560px;margin:0 auto;font-size:.88rem}
+  .signal-card .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+  .signal-card .ticker{font-size:1.3rem;font-weight:800;letter-spacing:-.01em}
+  .signal-card .direction{padding:.3rem .8rem;border-radius:6px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+  .signal-card .direction.short{background:rgba(255,68,102,.15);color:var(--red)}
+  .signal-card .tiers{display:grid;gap:1rem}
+  .signal-card .tier{display:flex;align-items:flex-start;gap:.75rem}
+  .signal-card .tier-num{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;margin-top:.1rem}
+  .signal-card .tier-num.t1{background:rgba(0,212,255,.15);color:var(--accent)}
+  .signal-card .tier-num.t2{background:rgba(0,255,136,.15);color:var(--green)}
+  .signal-card .tier-num.t3{background:rgba(255,204,0,.15);color:var(--yellow)}
+  .signal-card .tier-num.t4{background:rgba(255,68,102,.15);color:var(--red)}
+  .signal-card .tier-label{font-weight:600;font-size:.8rem;margin-bottom:.15rem}
+  .signal-card .tier-body{font-size:.82rem;color:var(--text-dim);line-height:1.4}
+
+  /* ── Tech stack ── */
+  .tech-grid{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
+  .tech-pill{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:.6rem 1.4rem;font-size:.85rem;font-weight:500;transition:border-color .3s}
+  .tech-pill:hover{border-color:var(--accent)}
+  .tech-pill .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:.5rem}
+
+  /* ── Footer ── */
+  footer{border-top:1px solid var(--border);padding:3rem 2rem;text-align:center;color:var(--text-dim);font-size:.8rem}
+  footer a{color:var(--accent);text-decoration:none}
+
+  /* ── Responsive ── */
+  @media(max-width:767px){
+    .flow{grid-template-columns:1fr}
+    nav{padding:.8rem 1rem}
+    nav a{margin-left:1rem;font-size:.78rem}
+    section{padding:3.5rem 1.25rem}
+  }
 </style>
 </head>
 <body>
 
-<nav id="kephlex-nav" style="position:fixed;top:0;left:0;right:0;z-index:9999;background:rgba(0,0,0,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(29,78,216,0.3);padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;">
-  <div style="color:#fff;font-family:Inter,sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:0.1em">KEPHLEX</div>
-  <div style="display:flex;gap:2rem;font-family:Inter,sans-serif;font-size:0.85rem;letter-spacing:0.08em">
-    <a href="#systems" style="color:#94A3B8;text-decoration:none;text-transform:uppercase">Solutions</a>
-    <a href="#terminal" style="color:#94A3B8;text-decoration:none;text-transform:uppercase">Platform</a>
-    <a href="#terminal" style="color:#94A3B8;text-decoration:none;text-transform:uppercase">Research</a>
-    <a href="#pricing" style="color:#94A3B8;text-decoration:none;text-transform:uppercase">Pricing</a>
+<!-- Nav -->
+<nav>
+  <div class="logo"><span>K</span>ephlex Intelligence</div>
+  <div>
+    <a href="#performance">Performance</a>
+    <a href="#how">How It Works</a>
+    <a href="#signal">Signals</a>
+    <a href="#tech">Stack</a>
   </div>
-  <a href="login.html" style="background:#1D4ED8;color:#fff;padding:0.5rem 1.2rem;border-radius:4px;font-family:Inter,sans-serif;font-size:0.8rem;font-weight:600;text-decoration:none;letter-spacing:0.08em;text-transform:uppercase">Request Access</a>
 </nav>
 
-<section id="hero" style="scroll-margin-top:64px">
-<!-- TopNavBar -->
-<nav class="fixed top-0 w-full z-50 bg-[#131313]/80 backdrop-blur-xl border-b border-white/10">
-<div class="flex justify-between items-center px-8 h-16 max-w-full">
-<div class="text-xl font-extrabold tracking-tighter text-slate-50 dark:text-white">KEPHLEX</div>
-<div class="hidden md:flex items-center gap-8">
-<a class="text-slate-400 dark:text-slate-500 hover:text-white transition-colors font-['Inter'] font-bold tracking-tight text-sm" href="#">Solutions</a>
-<a class="text-slate-400 dark:text-slate-500 hover:text-white transition-colors font-['Inter'] font-bold tracking-tight text-sm" href="#">Platform</a>
-<a class="text-slate-400 dark:text-slate-500 hover:text-white transition-colors font-['Inter'] font-bold tracking-tight text-sm" href="#">Research</a>
-<a class="text-slate-400 dark:text-slate-500 hover:text-white transition-colors font-['Inter'] font-bold tracking-tight text-sm" href="#">Pricing</a>
-</div>
-<div class="flex items-center gap-4">
-<button class="bg-primary-container text-white px-5 py-2 rounded font-bold text-sm hover:brightness-110 active:scale-95 transition-all">Request Access</button>
-</div>
-</div>
-</nav>
-<main class="relative min-h-screen flex flex-col justify-center overflow-hidden">
-<!-- Abstract Cinematic Background -->
-<div class="absolute inset-0 z-0 bg-[#0E0E0E]">
-<div class="absolute inset-0 data-flow-bg" data-alt="Abstract flowing cinematic lines representing financial data streams"></div>
-<!-- Dynamic Gradient Mask -->
-<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-90"></div>
-<div class="absolute inset-0 bg-gradient-to-r from-background via-transparent to-background opacity-60"></div>
-</div>
-<!-- Hero Content -->
-<div class="relative z-10 w-full max-w-7xl mx-auto px-8 pt-32 pb-16">
-<div class="grid grid-cols-12 gap-8">
-<!-- Main Headline & Subline -->
-<div class="col-span-12 lg:col-span-10 xl:col-span-9">
-<div class="mb-6 flex items-center gap-3">
-<div class="h-[1px] w-12 bg-primary"></div>
-<span class="font-label text-xs uppercase tracking-[0.2em] text-secondary">Sovereign Intelligence Systems</span>
-</div>
-<h1 class="font-headline font-extrabold text-5xl md:text-7xl lg:text-8xl leading-[1.05] tracking-tighter text-white mb-8">
-                        Institutional Edge for <br/>
-<span class="text-slate-400">Sovereign Wealth</span> and <br/> 
-                        Family Offices
-                    </h1>
-<p class="font-body text-xl md:text-2xl text-secondary max-w-2xl mb-12 leading-relaxed">
-                        A unified platform for intelligence-driven trade execution and deep cross-asset liquidity.
-                    </p>
-<!-- CTAs -->
-<div class="flex flex-wrap gap-4 items-center">
-<button class="px-8 py-4 bg-primary-container text-white rounded font-bold text-base hover:brightness-110 transition-all flex items-center gap-2">
-                            Request Access
-                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
-</button>
-<button class="px-8 py-4 border border-outline-variant text-white rounded font-bold text-base hover:bg-white/5 transition-all">
-                            View Platform
-                        </button>
-</div>
-</div>
-</div>
-</div>
-<!-- Data Ribbon / Telemetry -->
-<div class="relative z-10 mt-auto w-full bg-surface-container-lowest border-y border-white/5 py-3">
-<div class="max-w-7xl mx-auto px-8 flex items-center gap-12 overflow-hidden whitespace-nowrap">
-<div class="flex items-center gap-2">
-<span class="font-label text-[10px] uppercase text-secondary tracking-widest">Global Agg:</span>
-<span class="font-headline font-bold text-xs text-on-surface">3.821%</span>
-<span class="material-symbols-outlined text-xs text-error">trending_down</span>
-</div>
-<div class="flex items-center gap-2">
-<span class="font-label text-[10px] uppercase text-secondary tracking-widest">XAU/USD:</span>
-<span class="font-headline font-bold text-xs text-on-surface">2,341.20</span>
-<span class="material-symbols-outlined text-xs text-primary" style="font-variation-settings: 'FILL' 1;">trending_up</span>
-</div>
-<div class="flex items-center gap-2">
-<span class="font-label text-[10px] uppercase text-secondary tracking-widest">Sovereign Spread:</span>
-<span class="font-headline font-bold text-xs text-on-surface">0.12 bps</span>
-</div>
-<div class="flex items-center gap-2">
-<span class="font-label text-[10px] uppercase text-secondary tracking-widest">Liquidity Index:</span>
-<span class="font-headline font-bold text-xs text-primary">High Depth</span>
-</div>
-<div class="hidden lg:flex items-center gap-2 ml-auto">
-<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-<span class="font-label text-[10px] uppercase text-secondary">Live Engine Feed</span>
-</div>
-</div>
-</div>
-<!-- Trust Logos -->
-<div class="relative z-10 w-full py-12 px-8 bg-surface">
-<div class="max-w-7xl mx-auto">
-<div class="flex flex-wrap justify-between items-center gap-8 opacity-40 grayscale contrast-125">
-<img alt="Bloomberg Data" class="h-6 md:h-8" data-alt="Bloomberg official logo in monochrome gray" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6TTin-8-oIP2sKXSwiZ_jAZf-E163nojUk8nbEdK4UhvPBhdVp-hMA9HCW1eeuqzUv26Jj4CWR8l-kBwdqXwWstRQL-MXlqRn2g56d9_gRGEKZS9sChxtRlmxcLCXAlIkZY-_YzENCp3S4kspeHIaMsDwymTbGEY0mJmYmXEwH-T3GaNb7_UJaSMVGvOGBIYJgM-WWxfPRWRaNCnRFRcZJWyrarMtpr5rVXhIp8wAzHBDvEXM2-WgHEJNO3KqAxetGVyYhPs42g4"/>
-<img alt="Refinitiv" class="h-6 md:h-8" data-alt="Refinitiv official logo in monochrome gray" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9j12mblTo5lthmFyMRXWIV-0B5SAhx4FAGCnKE8HQ1Ck6eulTzSjutcQbSNxyW3zqC_O3FExTnosUKHgWBMoH-1kW4pfQqfXI3JGQxvkPgDqx-YSOlyLr3wYnV7Q-vJyrJFAKNuGG0PJOi6hZ8NfvBtLVb3tE3ip2pH0G-z365TaIW8_LfIM8YsLAtPM8PIuwcKr95e_So6CzIvWgmADNbPnff7V4rMstmopSGL_Ir0Mixvh2w1B1dmJX5s-sOe1ixKBkTxGbdL8"/>
-<img alt="S&amp;P Global" class="h-6 md:h-8" data-alt="S&amp;P Global official logo in monochrome gray" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhSRU-2QklVBh_ceocSJPPuqU37IrR_IqLwxY6QtaBuKP2S7oNY05VwLaGQuAuP9UcEqAaRV1h4XaZI-lHDbvuHXiDlj5Z9h-8VtiTTUjRPDdGspXuNb0LtkASQSxiUDlMiWb2U4BPTUzvLMih4U2Ub9K0I-SrfY2gxG-ZYk1_BDwaUWMnqhqHi_A8KBmwhlwSKrbVr_S2wQgvF0k66rd10sTwPclNKAPx25cTKrlbsXIOUsIex1NzcigcpWppfZ-0R0qMOhAdcEw"/>
-<img alt="ICE" class="h-6 md:h-8" data-alt="ICE official logo in monochrome gray" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnY56naJ-srqnzYfluUE_d199LYilNmu50AIpGuPEDg2eJvUU_EkGwA0nRP50W2SXjkii0X47ONNpoayBqE6CzcQATrwCyYVN7Z4ThaPz35PZNEIYrSL8fTaTMvM13Q_dJiGu5F0CNRji5Im6MfYA2bYVE7Ffss-OWqOD5t2fWO6SQSc9DwlnDO39OGEfws9O5YEuYJuntQ6Ij6Src-qbxkzwLa__ya_9TvkOht-IfuJHbf1ZJbOsufpEfyCiN4fIVqfl5AeMqzRE"/>
-</div>
-</div>
-</div>
-</main>
-<!-- Footer -->
-<footer class="bg-[#0E0E0E] w-full py-12 px-8 border-t border-white/5">
-<div class="flex flex-col gap-8 max-w-7xl mx-auto">
-<div class="flex flex-col md:flex-row justify-between gap-8">
-<div class="text-lg font-black text-slate-300">KEPHLEX INSTITUTIONAL</div>
-<div class="flex flex-wrap gap-6">
-<a class="font-['Inter'] text-[11px] leading-relaxed text-slate-500 uppercase tracking-wider hover:text-white transition-colors" href="#">Privacy Policy</a>
-<a class="font-['Inter'] text-[11px] leading-relaxed text-slate-500 uppercase tracking-wider hover:text-white transition-colors" href="#">Terms of Service</a>
-<a class="font-['Inter'] text-[11px] leading-relaxed text-slate-500 uppercase tracking-wider hover:text-white transition-colors" href="#">Cookie Policy</a>
-<a class="font-['Inter'] text-[11px] leading-relaxed text-slate-500 uppercase tracking-wider hover:text-white transition-colors" href="#">Regulatory Disclosure</a>
-</div>
-</div>
-<div class="font-['Inter'] text-[11px] leading-relaxed text-slate-500 uppercase tracking-wider">
-                © 2024 KEPHLEX Institutional. All rights reserved. Regulatory Disclaimers: High-risk trading involves significant risk of loss.
-            </div>
-</div>
-</footer>
-</section><section id="systems" style="scroll-margin-top:64px">
-<!-- TopNavBar -->
+<!-- Hero -->
+<section class="hero">
+  <div class="badge">Backtested &amp; Validated — 92 Calls, 47 Days</div>
+  <h1>AI-Powered<br><span>Trading Signals</span></h1>
+  <p class="tagline">"Where Shardi meets the Machine"</p>
 
-<!-- Main Content Canvas -->
-<main class="flex-grow pt-24 pb-12 px-8 max-w-[1600px] mx-auto w-full">
-<!-- Header Section -->
-<header class="mb-12 border-l-4 border-primary-container pl-6 py-2">
-<div class="flex items-center gap-3 mb-2">
-<span class="label-sm text-secondary uppercase tracking-[0.2em] font-semibold">Institutional Command</span>
-<div class="h-px flex-grow bg-white/5"></div>
-</div>
-<h1 class="text-5xl font-extrabold tracking-tighter text-white uppercase leading-none mb-4">Systems Overview</h1>
-<p class="text-slate-400 max-w-2xl font-body text-sm leading-relaxed">Global surveillance and execution engine. Real-time telemetry across multi-asset classes. System operational status: <span class="text-emerald-500 font-bold">NOMINAL</span>.</p>
-</header>
-<!-- Bento Grid System -->
-<div class="grid grid-cols-12 gap-6 auto-rows-[280px]">
-<!-- Card 1: STOCK SCANNER (Col Span 7) -->
-<div class="col-span-12 lg:col-span-7 glass-card p-8 flex flex-col justify-between group hover:bg-white/[0.03] transition-all duration-300">
-<div class="flex justify-between items-start">
-<div class="flex flex-col gap-1">
-<div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-primary" data-icon="monitoring">monitoring</span>
-<h3 class="text-slate-400 font-semibold text-xs uppercase tracking-widest">STOCK SCANNER</h3>
-<div class="pulse-dot ml-2"></div>
-</div>
-<p class="text-white text-xl font-bold tracking-tight">Real-time pattern detection</p>
-</div>
-<span class="text-[10px] text-emerald-500 bg-emerald-500/10 px-2 py-1 font-mono">OPERATIONAL</span>
-</div>
-<div class="grid grid-cols-2 gap-4">
-<div class="bg-surface-container-lowest p-4 border-l-2 border-primary-container">
-<span class="block text-[10px] text-slate-500 font-bold mb-1">CIFR</span>
-<span class="text-2xl font-black text-white">+4.2%</span>
-</div>
-<div class="bg-surface-container-lowest p-4 border-l-2 border-primary-container">
-<span class="block text-[10px] text-slate-500 font-bold mb-1">NVDA</span>
-<span class="text-2xl font-black text-white">+2.4%</span>
-</div>
-</div>
-<div class="w-full h-12 bg-gradient-to-r from-primary-container/20 to-transparent flex items-end px-4 overflow-hidden">
-<div class="w-full flex justify-between gap-1 opacity-40">
-<div class="w-2 h-4 bg-primary"></div><div class="w-2 h-6 bg-primary"></div><div class="w-2 h-3 bg-primary"></div><div class="w-2 h-8 bg-primary"></div><div class="w-2 h-5 bg-primary"></div><div class="w-2 h-9 bg-primary"></div><div class="w-2 h-6 bg-primary"></div><div class="w-2 h-10 bg-primary"></div><div class="w-2 h-4 bg-primary"></div><div class="w-2 h-7 bg-primary"></div>
-</div>
-</div>
-</div>
-<!-- Card 2: CRYPTO ENGINE (Col Span 5) -->
-<div class="col-span-12 lg:col-span-5 glass-card p-8 flex flex-col justify-between group">
-<div class="flex justify-between items-start">
-<div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-primary" data-icon="currency_bitcoin">currency_bitcoin</span>
-<h3 class="text-slate-400 font-semibold text-xs uppercase tracking-widest">CRYPTO ENGINE</h3>
-<div class="pulse-dot ml-2"></div>
-</div>
-<span class="material-symbols-outlined text-slate-600" data-icon="more_vert">more_vert</span>
-</div>
-<div class="my-6">
-<p class="text-slate-500 text-xs mb-1 uppercase tracking-wider">Multi-strategy execution</p>
-<div class="flex items-baseline gap-2">
-<span class="text-4xl font-black text-white leading-none">+$12,847</span>
-<span class="text-emerald-500 text-sm font-bold">BTC P&amp;L</span>
-</div>
-</div>
-<div class="flex gap-2">
-<span class="px-3 py-1 bg-surface-container text-[10px] text-slate-300 font-mono">SCALPER_ACTIVE</span>
-<span class="px-3 py-1 bg-surface-container text-[10px] text-slate-300 font-mono">ARB_SYNCED</span>
-</div>
-</div>
-<!-- Card 3: OPTIONS INTEL (Col Span 4) -->
-<div class="col-span-12 md:col-span-6 lg:col-span-4 glass-card p-8 flex flex-col justify-between">
-<div class="flex items-center gap-2 mb-4">
-<span class="material-symbols-outlined text-primary" data-icon="hub">hub</span>
-<h3 class="text-slate-400 font-semibold text-xs uppercase tracking-widest">OPTIONS INTEL</h3>
-<div class="pulse-dot ml-2"></div>
-</div>
-<div class="space-y-4">
-<p class="text-white text-sm font-medium">DTE alerts and Greeks analysis</p>
-<div class="border-t border-white/5 pt-4">
-<div class="flex justify-between text-xs mb-2">
-<span class="text-slate-500">RKLB 85C</span>
-<span class="text-white font-mono">Delta 0.23</span>
-</div>
-<div class="w-full bg-white/5 h-1">
-<div class="bg-primary h-full w-[23%]"></div>
-</div>
-</div>
-</div>
-<button class="mt-6 w-full py-3 bg-white/5 hover:bg-white/10 text-slate-300 text-[10px] font-bold tracking-[0.2em] uppercase transition-colors">Launch Terminal</button>
-</div>
-<!-- Card 4: RISK SHIELD (Col Span 4) -->
-<div class="col-span-12 md:col-span-6 lg:col-span-4 glass-card p-8 flex flex-col justify-between border-t-2 border-primary-container/40">
-<div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-primary" data-icon="shield">shield</span>
-<h3 class="text-slate-400 font-semibold text-xs uppercase tracking-widest">RISK SHIELD</h3>
-<div class="pulse-dot ml-2"></div>
-</div>
-<div class="relative py-4 flex flex-col items-center">
-<div class="text-4xl font-black text-white mb-1">2.1%</div>
-<div class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Portfolio VaR</div>
-</div>
-<div class="flex justify-between items-center text-[10px] text-slate-400 font-mono">
-<span>95% CONFIDENCE</span>
-<span class="text-primary">SECURE</span>
-</div>
-</div>
-<!-- Card 5: MOMENTUM RADAR (Col Span 4) -->
-<div class="col-span-12 lg:col-span-4 glass-card p-8 flex flex-col justify-between overflow-hidden relative">
-<div class="relative z-10 flex items-center gap-2">
-<span class="material-symbols-outlined text-primary" data-icon="radar">radar</span>
-<h3 class="text-slate-400 font-semibold text-xs uppercase tracking-widest">MOMENTUM RADAR</h3>
-<div class="pulse-dot ml-2"></div>
-</div>
-<div class="relative z-10">
-<p class="text-slate-500 text-xs mb-1 uppercase tracking-wider">Volume detection</p>
-<div class="text-3xl font-black text-white">$2.3B</div>
-<div class="text-[10px] text-primary-fixed-dim mt-1 font-bold">24H AGGREGATE VOL</div>
-</div>
-<!-- Abstract Radar Visual -->
-<div class="absolute -right-12 -bottom-12 opacity-10">
-<span class="material-symbols-outlined text-[200px]" data-icon="track_changes">track_changes</span>
-</div>
-</div>
-</div>
-</main>
-<!-- Footer -->
-<footer class="w-full py-12 px-8 border-t border-white/5 bg-[#0E0E0E]">
-<div class="flex flex-col gap-8 max-w-7xl mx-auto">
-<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-<span class="text-lg font-black text-slate-300">KEPHLEX</span>
-<div class="flex flex-wrap gap-6">
-<a class="text-slate-500 hover:text-slate-300 font-['Inter'] text-[11px] leading-relaxed uppercase tracking-wider transition-colors" href="#">Privacy Policy</a>
-<a class="text-slate-500 hover:text-slate-300 font-['Inter'] text-[11px] leading-relaxed uppercase tracking-wider transition-colors" href="#">Terms of Service</a>
-<a class="text-slate-500 hover:text-slate-300 font-['Inter'] text-[11px] leading-relaxed uppercase tracking-wider transition-colors" href="#">Cookie Policy</a>
-<a class="text-slate-500 hover:text-slate-300 font-['Inter'] text-[11px] leading-relaxed uppercase tracking-wider transition-colors" href="#">Regulatory Disclosure</a>
-</div>
-</div>
-<div class="h-px w-full bg-white/5"></div>
-<p class="font-['Inter'] text-[11px] leading-relaxed text-slate-500 uppercase tracking-wider">
-                © 2024 KEPHLEX Institutional. All rights reserved. Regulatory Disclaimers: High-risk trading involves significant risk of loss.
-            </p>
-</div>
-</footer>
-</section><section id="terminal" style="scroll-margin-top:64px">
-<!-- TopNavBar -->
-
-<!-- Terminal Main Workspace -->
-<main class="flex-1 mt-16 flex overflow-hidden">
-<!-- Left Sidebar: Signal Feed -->
-<aside class="w-72 bg-surface-container-lowest flex flex-col border-r border-outline-variant/10">
-<div class="p-4 border-b border-outline-variant/10">
-<span class="text-[11px] font-bold text-secondary uppercase tracking-[0.15em]">Active Signals</span>
-</div>
-<div class="flex-1 overflow-y-auto no-scrollbar space-y-px">
-<!-- Signal Item -->
-<div class="p-4 bg-surface hover:bg-surface-container-high transition-colors cursor-pointer border-b border-outline-variant/5">
-<div class="flex justify-between items-start mb-1">
-<span class="text-xs font-bold text-primary tracking-tight">BTC/USD</span>
-<span class="text-[10px] text-tertiary font-bold px-1.5 py-0.5 bg-tertiary-container/20 rounded-sm">ALPHA</span>
-</div>
-<p class="text-[13px] leading-snug text-on-surface-variant font-medium">Whale accumulation detected at $64.2k support level.</p>
-<div class="flex justify-between items-center mt-3">
-<span class="text-[10px] text-outline font-medium uppercase">2m ago</span>
-<span class="text-[10px] text-on-background font-bold tracking-tighter">CONFIDENCE 88%</span>
-</div>
-</div>
-<!-- Signal Item -->
-<div class="p-4 bg-surface hover:bg-surface-container-high transition-colors cursor-pointer border-b border-outline-variant/5">
-<div class="flex justify-between items-start mb-1">
-<span class="text-xs font-bold text-white tracking-tight">AAPL</span>
-<span class="text-[10px] text-secondary font-bold px-1.5 py-0.5 bg-secondary-container/20 rounded-sm">INFO</span>
-</div>
-<p class="text-[13px] leading-snug text-on-surface-variant font-medium">Supply chain disruption in Shenzhen affects Q3 outlook.</p>
-<div class="flex justify-between items-center mt-3">
-<span class="text-[10px] text-outline font-medium uppercase">15m ago</span>
-<span class="text-[10px] text-on-background font-bold tracking-tighter">CONFIDENCE 42%</span>
-</div>
-</div>
-<!-- Signal Item -->
-<div class="p-4 bg-surface-container-high border-l-2 border-primary">
-<div class="flex justify-between items-start mb-1">
-<span class="text-xs font-bold text-primary tracking-tight">ETH/USD</span>
-<span class="text-[10px] text-tertiary font-bold px-1.5 py-0.5 bg-tertiary-container/20 rounded-sm">ALPHA</span>
-</div>
-<p class="text-[13px] leading-snug text-on-surface-variant font-medium">Network burn rate exceeding issuance. Deflationary spike imminent.</p>
-<div class="flex justify-between items-center mt-3">
-<span class="text-[10px] text-outline font-medium uppercase">42m ago</span>
-<span class="text-[10px] text-on-background font-bold tracking-tighter">CONFIDENCE 94%</span>
-</div>
-</div>
-</div>
-</aside>
-<!-- Central Analytics Hub -->
-<section class="flex-1 flex flex-col bg-surface overflow-hidden">
-<!-- Dashboard Top Ribbon -->
-<div class="h-12 bg-surface-container-lowest flex items-center px-6 gap-8 border-b border-outline-variant/10">
-<div class="flex gap-4 items-center">
-<span class="text-[11px] font-bold text-outline uppercase tracking-wider">NAV:</span>
-<span class="text-sm font-extrabold text-on-surface">$24,812,094.12</span>
-<span class="text-[11px] font-bold text-primary">+2.41%</span>
-</div>
-<div class="h-4 w-px bg-outline-variant/20"></div>
-<div class="flex gap-4 items-center">
-<span class="text-[11px] font-bold text-outline uppercase tracking-wider">MARG:</span>
-<span class="text-sm font-extrabold text-on-surface">$12.4M</span>
-</div>
-<div class="flex-1"></div>
-<div class="flex gap-2">
-<span class="material-symbols-outlined text-outline text-[18px]">grid_view</span>
-<span class="material-symbols-outlined text-outline text-[18px]">settings</span>
-<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">fullscreen</span>
-</div>
-</div>
-<!-- Content Canvas -->
-<div class="flex-1 p-6 grid grid-cols-12 grid-rows-6 gap-4 overflow-hidden">
-<!-- Main Chart (Candlestick Mockup) -->
-<div class="col-span-8 row-span-4 bg-surface-container rounded p-5 relative group overflow-hidden border border-outline-variant/10">
-<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary-container to-transparent opacity-50"></div>
-<div class="flex justify-between items-center mb-6">
-<div class="flex items-center gap-3">
-<h3 class="text-lg font-bold text-white">BTC/USD</h3>
-<span class="text-sm font-semibold text-secondary">Binance Perps</span>
-<div class="bg-surface-container-highest px-2 py-0.5 rounded text-[10px] font-black text-on-surface-variant">1H</div>
-</div>
-<div class="flex gap-2">
-<span class="text-xs font-bold text-on-surface-variant bg-surface-container-high px-3 py-1 rounded">Indicators</span>
-<span class="text-xs font-bold text-on-surface-white bg-primary-container px-3 py-1 rounded">Execution</span>
-</div>
-</div>
-<!-- Chart Graphic Mockup -->
-<div class="w-full h-full relative flex items-end gap-1 pb-16">
-<div class="absolute top-10 left-0 w-full h-px bg-outline-variant/10"></div>
-<div class="absolute top-24 left-0 w-full h-px bg-outline-variant/10"></div>
-<div class="absolute top-40 left-0 w-full h-px bg-outline-variant/20"></div>
-<div class="absolute top-56 left-0 w-full h-px bg-outline-variant/10"></div>
-<!-- Visualizing Candlesticks with Flex -->
-<div class="flex-1 flex items-end justify-between gap-px h-64 opacity-80">
-<div class="w-2 bg-error rounded-sm h-32 relative"><div class="absolute -top-4 left-1/2 w-px h-10 bg-error"></div></div>
-<div class="w-2 bg-error rounded-sm h-40 relative"><div class="absolute -top-2 left-1/2 w-px h-48 bg-error"></div></div>
-<div class="w-2 bg-primary rounded-sm h-48 relative"><div class="absolute -top-6 left-1/2 w-px h-60 bg-primary"></div></div>
-<div class="w-2 bg-primary rounded-sm h-56 relative"><div class="absolute -top-2 left-1/2 w-px h-64 bg-primary"></div></div>
-<div class="w-2 bg-error rounded-sm h-44 relative"><div class="absolute -top-4 left-1/2 w-px h-52 bg-error"></div></div>
-<div class="w-2 bg-primary rounded-sm h-64 relative border border-primary/50"><div class="absolute -top-8 left-1/2 w-px h-80 bg-primary"></div></div>
-<div class="w-2 bg-primary rounded-sm h-36 relative"><div class="absolute -top-2 left-1/2 w-px h-44 bg-primary"></div></div>
-<div class="w-2 bg-primary rounded-sm h-28 relative"><div class="absolute -top-4 left-1/2 w-px h-40 bg-primary"></div></div>
-<div class="w-2 bg-error rounded-sm h-48 relative"><div class="absolute -top-2 left-1/2 w-px h-52 bg-error"></div></div>
-<div class="w-2 bg-error rounded-sm h-60 relative"><div class="absolute -top-6 left-1/2 w-px h-72 bg-error"></div></div>
-<div class="w-2 bg-primary rounded-sm h-72 relative border border-primary/50"><div class="absolute -top-10 left-1/2 w-px h-96 bg-primary"></div></div>
-<div class="w-2 bg-primary rounded-sm h-52 relative"><div class="absolute -top-4 left-1/2 w-px h-60 bg-primary"></div></div>
-</div>
-</div>
-</div>
-<!-- Portfolio Heat Map -->
-<div class="col-span-4 row-span-2 bg-surface-container rounded p-5 border border-outline-variant/10">
-<div class="flex justify-between items-center mb-4">
-<span class="text-[11px] font-bold text-secondary uppercase tracking-widest">Portfolio Exposure</span>
-<span class="material-symbols-outlined text-[16px] text-outline">more_horiz</span>
-</div>
-<div class="grid grid-cols-4 grid-rows-4 gap-1 h-32">
-<div class="bg-primary/80 rounded-sm flex items-center justify-center text-[10px] font-black">SOL</div>
-<div class="bg-primary/60 rounded-sm flex items-center justify-center text-[10px] font-black">ETH</div>
-<div class="bg-primary/90 rounded-sm flex items-center justify-center text-[10px] font-black">BTC</div>
-<div class="bg-error/70 rounded-sm flex items-center justify-center text-[10px] font-black">ADA</div>
-<div class="bg-primary/40 rounded-sm flex items-center justify-center text-[10px] font-black">LINK</div>
-<div class="bg-primary/50 rounded-sm flex items-center justify-center text-[10px] font-black">DOT</div>
-<div class="bg-primary/70 rounded-sm flex items-center justify-center text-[10px] font-black">ARB</div>
-<div class="bg-error/40 rounded-sm flex items-center justify-center text-[10px] font-black">AVAX</div>
-<div class="bg-error/90 rounded-sm flex items-center justify-center text-[10px] font-black">LTC</div>
-<div class="bg-primary/30 rounded-sm flex items-center justify-center text-[10px] font-black">UNI</div>
-<div class="bg-primary/60 rounded-sm flex items-center justify-center text-[10px] font-black">PEPE</div>
-<div class="bg-primary/40 rounded-sm flex items-center justify-center text-[10px] font-black">OP</div>
-<div class="bg-error/30 rounded-sm flex items-center justify-center text-[10px] font-black">MATIC</div>
-<div class="bg-primary/80 rounded-sm flex items-center justify-center text-[10px] font-black">NEAR</div>
-<div class="bg-error/50 rounded-sm flex items-center justify-center text-[10px] font-black">XRP</div>
-<div class="bg-primary/20 rounded-sm flex items-center justify-center text-[10px] font-black">AAVE</div>
-</div>
-</div>
-<!-- Live Dashboard Stats -->
-<div class="col-span-4 row-span-2 bg-surface-container rounded p-5 border border-outline-variant/10">
-<div class="space-y-4">
-<div>
-<span class="text-[10px] font-bold text-outline uppercase">Daily P&amp;L</span>
-<div class="text-2xl font-extrabold text-primary">+$542,109.40</div>
-</div>
-<div class="h-px bg-outline-variant/10"></div>
-<div class="grid grid-cols-2 gap-4">
-<div>
-<span class="text-[10px] font-bold text-outline uppercase">Win Rate</span>
-<div class="text-lg font-bold">68.4%</div>
-</div>
-<div>
-<span class="text-[10px] font-bold text-outline uppercase">Sharpe Ratio</span>
-<div class="text-lg font-bold">3.12</div>
-</div>
-</div>
-</div>
-</div>
-<!-- Trade Blotter -->
-<div class="col-span-12 row-span-2 bg-surface-container rounded border border-outline-variant/10 overflow-hidden">
-<table class="w-full text-left border-collapse">
-<thead class="bg-surface-container-lowest border-b border-outline-variant/10">
-<tr>
-<th class="px-6 py-3 text-[10px] font-bold text-outline uppercase tracking-wider">Asset</th>
-<th class="px-6 py-3 text-[10px] font-bold text-outline uppercase tracking-wider">Side</th>
-<th class="px-6 py-3 text-[10px] font-bold text-outline uppercase tracking-wider">Size</th>
-<th class="px-6 py-3 text-[10px] font-bold text-outline uppercase tracking-wider">Fill Price</th>
-<th class="px-6 py-3 text-[10px] font-bold text-outline uppercase tracking-wider">P&amp;L (U)</th>
-<th class="px-6 py-3 text-[10px] font-bold text-outline uppercase tracking-wider">Status</th>
-</tr>
-</thead>
-<tbody class="divide-y divide-outline-variant/5">
-<tr class="hover:bg-surface-variant group">
-<td class="px-6 py-4 text-sm font-bold text-white">BTC/USD</td>
-<td class="px-6 py-4 text-xs font-black text-primary uppercase">LONG</td>
-<td class="px-6 py-4 text-sm font-medium">12.5 BTC</td>
-<td class="px-6 py-4 text-sm font-medium">$64,120.00</td>
-<td class="px-6 py-4 text-sm font-bold text-primary">+$12,410.00</td>
-<td class="px-6 py-4"><span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold rounded">OPEN</span></td>
-</tr>
-<tr class="hover:bg-surface-variant group">
-<td class="px-6 py-4 text-sm font-bold text-white">AAPL</td>
-<td class="px-6 py-4 text-xs font-black text-error uppercase">SHORT</td>
-<td class="px-6 py-4 text-sm font-medium">5,000 SHARES</td>
-<td class="px-6 py-4 text-sm font-medium">$191.45</td>
-<td class="px-6 py-4 text-sm font-bold text-error">-$2,120.00</td>
-<td class="px-6 py-4"><span class="px-2 py-0.5 bg-surface-container-highest text-secondary text-[10px] font-bold rounded">FILLED</span></td>
-</tr>
-<tr class="hover:bg-surface-variant group">
-<td class="px-6 py-4 text-sm font-bold text-white">ETH/USD</td>
-<td class="px-6 py-4 text-xs font-black text-primary uppercase">LONG</td>
-<td class="px-6 py-4 text-sm font-medium">150.0 ETH</td>
-<td class="px-6 py-4 text-sm font-medium">$3,420.50</td>
-<td class="px-6 py-4 text-sm font-bold text-primary">+$4,820.00</td>
-<td class="px-6 py-4"><span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold rounded">OPEN</span></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
+  <div class="stats-bar">
+    <div class="stat-card">
+      <div class="number green mono">65%</div>
+      <div class="label">Win Rate — SHORT Signals</div>
+    </div>
+    <div class="stat-card">
+      <div class="number accent mono">+$645</div>
+      <div class="label">Best Config P&amp;L (71 trades)</div>
+    </div>
+    <div class="stat-card">
+      <div class="number yellow mono">0.58</div>
+      <div class="label">Sharpe Ratio — Strategy G</div>
+    </div>
+  </div>
 </section>
-</main>
-<!-- Footer -->
-<footer class="bg-[#0E0E0E] w-full py-4 px-8 border-t border-white/5 flex flex-row items-center justify-between z-50">
-<div class="flex gap-6">
-<span class="font-['Inter'] text-[11px] leading-relaxed text-slate-500 uppercase tracking-wider">© 2024 KEPHLEX Institutional</span>
-<div class="flex gap-4">
-<a class="font-['Inter'] text-[11px] leading-relaxed text-slate-500 uppercase tracking-wider hover:text-white transition-colors" href="#">Privacy Policy</a>
-<a class="font-['Inter'] text-[11px] leading-relaxed text-slate-500 uppercase tracking-wider hover:text-white transition-colors" href="#">Regulatory Disclosure</a>
-</div>
-</div>
-<div class="flex items-center gap-4">
-<div class="flex items-center gap-2">
-<div class="w-1.5 h-1.5 rounded-full bg-primary"></div>
-<span class="text-[10px] font-bold text-outline">NY ENCLAVE</span>
-</div>
-<div class="flex items-center gap-2">
-<div class="w-1.5 h-1.5 rounded-full bg-primary"></div>
-<span class="text-[10px] font-bold text-outline">LDN ENCLAVE</span>
-</div>
-<div class="h-4 w-px bg-outline-variant/20 mx-2"></div>
-<span class="text-[10px] font-mono text-outline">LATENCY: 4.2ms</span>
-</div>
-</footer>
-</section><section id="pricing" style="scroll-margin-top:64px">
-<!-- Top Navigation Bar -->
 
-<main class="pt-32 pb-24 px-8 max-w-7xl mx-auto">
-<!-- Header Section -->
-<div class="text-center mb-16">
-<div class="inline-flex items-center gap-2 mb-6 px-3 py-1 bg-surface-container-low border border-outline-variant/20 rounded-full">
-<span class="w-2 h-2 rounded-full bg-[#1D4ED8]"></span>
-<span class="text-[10px] font-bold uppercase tracking-[0.2em] text-secondary">Institutional Intelligence</span>
-</div>
-<h1 class="text-5xl md:text-7xl font-extrabold tracking-tighter mb-6 text-white leading-tight">
-                PRECISION PRICING <br/>FOR THE SOVEREIGN ANALYST
-            </h1>
-<p class="text-secondary max-w-2xl mx-auto text-lg leading-relaxed mb-10">
-                Uncompromising data density. Real-time telemetry. Institutional-grade security. Select your operational tier.
-            </p>
-<!-- Billing Toggle -->
-<div class="flex justify-center items-center gap-4">
-<span class="text-sm font-medium text-secondary">Monthly</span>
-<div class="w-12 h-6 bg-surface-container-high rounded-full relative p-1 cursor-pointer">
-<div class="w-4 h-4 bg-[#1D4ED8] rounded-full absolute right-1"></div>
-</div>
-<span class="text-sm font-bold text-white">Annual <span class="text-primary-fixed-dim text-xs ml-1">(Save 20%)</span></span>
-</div>
-</div>
-<!-- Pricing Grid -->
-<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24">
-<!-- SCOUT -->
-<div class="glass-card p-8 flex flex-col h-full border border-outline-variant/10">
-<div class="mb-8">
-<h3 class="text-xs font-bold tracking-[0.2em] uppercase text-secondary mb-2">SCOUT</h3>
-<div class="flex items-baseline gap-1"><span class="text-sm font-bold text-secondary">$</span><span class="text-4xl font-extrabold text-white">0</span><span class="text-secondary text-sm">/mo</span></div>
-<p class="text-secondary text-sm mt-4">Essential telemetry for emerging analysts.</p>
-</div>
-<div class="flex-grow space-y-4 mb-8">
-<div class="flex items-start gap-3 text-sm">
-<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
-<span class="text-on-surface-variant">L1 Market Feed (Delayed)</span>
-</div>
-<div class="flex items-start gap-3 text-sm">
-<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
-<span class="text-on-surface-variant">3 Saved Workspaces</span>
-</div>
-<div class="flex items-start gap-3 text-sm">
-<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
-<span class="text-on-surface-variant">Community Support</span>
-</div>
-</div>
-<button class="w-full py-3 bg-surface-container-highest text-white font-bold text-sm hover:bg-surface-bright transition-colors">
-                    Start Exploration
-                </button>
-</div>
-<!-- EDGE (Highlighted) -->
-<div class="glass-card p-8 flex flex-col h-full edge-highlight relative overflow-hidden">
-<div class="absolute top-0 right-0 px-4 py-1 bg-[#1D4ED8] text-[10px] font-black text-white uppercase tracking-widest">
-                    RECOMMENDED
-                </div>
-<div class="mb-8">
-<h3 class="text-xs font-bold tracking-[0.2em] uppercase text-[#1D4ED8] mb-2">EDGE</h3>
-<div class="flex items-baseline gap-1">
-<span class="text-sm font-bold text-secondary">$</span>
-<span class="text-4xl font-extrabold text-white">299</span>
-<span class="text-secondary text-sm">/mo</span>
-</div>
-<p class="text-secondary text-sm mt-4">Full institutional access for active operations.</p>
-</div>
-<div class="flex-grow space-y-4 mb-8">
-<div class="flex items-start gap-3 text-sm">
-<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-<span class="text-white font-medium">Real-time L2 Data Pipeline</span>
-</div>
-<div class="flex items-start gap-3 text-sm">
-<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-<span class="text-white font-medium">Advanced Algorithmic Alerts</span>
-</div>
-<div class="flex items-start gap-3 text-sm">
-<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-<span class="text-white font-medium">Priority API Access</span>
-</div>
-<div class="flex items-start gap-3 text-sm">
-<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-<span class="text-white font-medium">Custom Reporting Suite</span>
-</div>
-</div>
-<button class="w-full py-4 bg-[#1D4ED8] text-white font-black text-sm active:scale-95 transition-transform shadow-[0_0_20px_rgba(29,78,216,0.4)]">
-                    DEPLOY EDGE
-                </button>
-</div>
-<!-- APEX -->
-<div class="glass-card p-8 flex flex-col h-full border border-outline-variant/10">
-<div class="mb-8">
-<div class="flex justify-between items-start">
-<h3 class="text-xs font-bold tracking-[0.2em] uppercase text-tertiary mb-2">APEX</h3>
-<span class="bg-tertiary-container text-on-tertiary-container px-2 py-0.5 text-[9px] font-black uppercase rounded tracking-wider">Elite Tier</span>
-</div>
-<div class="flex items-baseline gap-1">
-<span class="text-sm font-bold text-secondary">$</span>
-<span class="text-4xl font-extrabold text-white">999</span>
-<span class="text-secondary text-sm">/mo</span>
-</div>
-<p class="text-secondary text-sm mt-4">For top-tier firms requiring absolute dominance.</p>
-</div>
-<div class="flex-grow space-y-4 mb-8"><div class="flex items-start gap-3 text-sm">
-<span class="material-symbols-outlined text-tertiary text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="text-on-surface font-semibold text-tertiary">White-glove onboarding</span>
-</div>
-<div class="flex items-start gap-3 text-sm">
-<span class="material-symbols-outlined text-tertiary text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="text-on-surface font-semibold text-tertiary">Dedicated Analyst</span>
-</div>
-<div class="flex items-start gap-3 text-sm">
-<span class="material-symbols-outlined text-on-surface-variant text-lg">check_circle</span>
-<span class="text-on-surface-variant">Full API Access</span>
-</div>
-<div class="flex items-start gap-3 text-sm">
-<span class="material-symbols-outlined text-on-surface-variant text-lg">check_circle</span>
-<span class="text-on-surface-variant">On-premise Deployment Options</span>
-</div></div>
-<button class="w-full py-3 bg-white text-black font-black text-sm hover:bg-slate-200 transition-colors">
-                    Request Integration
-                </button>
-</div>
-</div>
-<!-- Comparison Table Section -->
-<div class="mb-24">
-<h2 class="text-2xl font-bold tracking-tight mb-10 flex items-center gap-3">
-<span class="w-8 h-[1px] bg-[#1D4ED8]"></span>
-                COMPREHENSIVE CAPABILITIES
-            </h2>
-<div class="bg-surface-container-lowest overflow-hidden">
-<table class="w-full text-left border-collapse">
-<thead>
-<tr class="bg-surface-container-high/50">
-<th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-secondary">Operational Feature</th>
-<th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-secondary text-center">Scout</th>
-<th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-[#1D4ED8] text-center">Edge</th>
-<th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-tertiary text-center">Apex</th>
-</tr>
-</thead>
-<tbody class="divide-y divide-white/5">
-<tr class="hover:bg-surface-variant transition-colors group">
-<td class="px-6 py-5 text-sm font-semibold text-on-surface">Data Latency</td>
-<td class="px-6 py-5 text-sm text-center text-slate-500">15 min delay</td>
-<td class="px-6 py-5 text-sm text-center text-white">&lt;5ms (Real-time)</td>
-<td class="px-6 py-5 text-sm text-center text-white">&lt;1ms (Raw Feed)</td>
-</tr>
-<tr class="hover:bg-surface-variant transition-colors group">
-<td class="px-6 py-5 text-sm font-semibold text-on-surface">Compute Units / Month</td>
-<td class="px-6 py-5 text-sm text-center text-slate-500">1,000</td>
-<td class="px-6 py-5 text-sm text-center text-white">50,000</td>
-<td class="px-6 py-5 text-sm text-center text-white text-tertiary font-bold">Unlimited</td>
-</tr>
-<tr class="hover:bg-surface-variant transition-colors group">
-<td class="px-6 py-5 text-sm font-semibold text-on-surface">Neural Analysis Modules</td>
-<td class="px-6 py-5 text-sm text-center text-slate-500">Basic</td>
-<td class="px-6 py-5 text-sm text-center text-white">Advanced Suite</td>
-<td class="px-6 py-5 text-sm text-center text-white">Full Custom Train</td>
-</tr>
-<tr class="hover:bg-surface-variant transition-colors group">
-<td class="px-6 py-5 text-sm font-semibold text-on-surface">Multi-user RBAC</td>
-<td class="px-6 py-5 text-sm text-center text-slate-500">—</td>
-<td class="px-6 py-5 text-sm text-center text-white">Up to 5 seats</td>
-<td class="px-6 py-5 text-sm text-center text-white">Enterprise Wide</td>
-</tr>
-<tr class="hover:bg-surface-variant transition-colors group">
-<td class="px-6 py-5 text-sm font-semibold text-on-surface">Compliance Logging</td>
-<td class="px-6 py-5 text-sm text-center text-slate-500">30 Days</td>
-<td class="px-6 py-5 text-sm text-center text-white">2 Years</td>
-<td class="px-6 py-5 text-sm text-center text-white">Immutable (Forever)</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<!-- Compliance Badges -->
-<div class="border-t border-white/5 pt-12">
-<div class="flex flex-wrap justify-center md:justify-between items-center gap-12 opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500">
-<div class="flex flex-col items-center gap-2">
-<span class="text-xl font-black text-white">ISO 27001</span>
-<span class="text-[9px] uppercase tracking-widest text-secondary">Information Security</span>
-</div>
-<div class="flex flex-col items-center gap-2">
-<span class="text-xl font-black text-white">SOC 2 TYPE II</span>
-<span class="text-[9px] uppercase tracking-widest text-secondary">Trust Services</span>
-</div>
-<div class="flex flex-col items-center gap-2">
-<span class="text-xl font-black text-white">GDPR</span>
-<span class="text-[9px] uppercase tracking-widest text-secondary">Data Protection</span>
-</div>
-<div class="flex flex-col items-center gap-2">
-<span class="text-xl font-black text-white">PCI DSS</span>
-<span class="text-[9px] uppercase tracking-widest text-secondary">Payment Security</span>
-</div>
-</div>
-</div>
-</main>
-<!-- Footer -->
-<footer class="bg-[#0E0E0E]">
-<div class="w-full py-12 px-8 border-t border-white/5 flex flex-col gap-8 max-w-7xl mx-auto">
-<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-<div class="text-lg font-black text-slate-300">KEPHLEX</div>
-<div class="flex flex-wrap gap-8">
-<a class="font-['Inter'] text-[11px] leading-relaxed text-slate-500 uppercase tracking-wider hover:text-white transition-colors" href="#">Privacy Policy</a>
-<a class="font-['Inter'] text-[11px] leading-relaxed text-slate-500 uppercase tracking-wider hover:text-white transition-colors" href="#">Terms of Service</a>
-<a class="font-['Inter'] text-[11px] leading-relaxed text-slate-500 uppercase tracking-wider hover:text-white transition-colors" href="#">Cookie Policy</a>
-<a class="font-['Inter'] text-[11px] leading-relaxed text-slate-500 uppercase tracking-wider hover:text-white transition-colors" href="#">Regulatory Disclosure</a>
-</div>
-</div>
-<div class="text-[11px] font-['Inter'] leading-relaxed text-slate-500 uppercase tracking-wider max-w-3xl">
-                © 2024 KEPHLEX Institutional. All rights reserved. Regulatory Disclaimers: High-risk trading involves significant risk of loss. Data provided without warranty.
-            </div>
-</div>
-</footer>
-</section><section id="footer" style="scroll-margin-top:64px">
-<!-- Main Content Simulation for Context -->
-<main class="min-h-screen bg-surface flex items-center justify-center p-8">
-<div class="max-w-4xl w-full border border-outline-variant/15 p-12 bg-surface-container-low">
-<h1 class="text-display-lg font-extrabold tracking-tighter mb-6">INSTITUTIONAL INTELLIGENCE.</h1>
-<p class="text-secondary max-w-xl text-body-md leading-relaxed">
-                Experience the terminal of the future. High-density data modules, real-time telemetry, and sovereign analysis for global finance operations.
-            </p>
-</div>
-</main>
-<!-- Institutional Footer Section -->
-<footer class="w-full py-16 px-8 border-t border-white/5 bg-[#0E0E0E]">
-<div class="flex flex-col gap-12 max-w-7xl mx-auto">
-<!-- Top Segment: Identity & Newsletter -->
-<div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
-<!-- Brand Anchor -->
-<div class="md:col-span-4 space-y-6">
-<div class="text-xl font-black text-slate-300 tracking-tighter">KEPHLEX</div>
-<p class="text-secondary text-sm leading-relaxed max-w-xs">
-                        The sovereign analyst's terminal for high-stakes intelligence and institutional capital management.
-                    </p>
-<div class="flex gap-4 items-center opacity-80">
-<a class="hover:text-white transition-colors" href="#">
-<span class="material-symbols-outlined text-[20px]" data-icon="terminal">terminal</span>
-</a>
-<a class="hover:text-white transition-colors" href="#">
-<span class="material-symbols-outlined text-[20px]" data-icon="database">database</span>
-</a>
-<a class="hover:text-white transition-colors" href="#">
-<span class="material-symbols-outlined text-[20px]" data-icon="language">language</span>
-</a>
-</div>
-</div>
-<!-- Navigation Clusters -->
-<div class="md:col-span-4 grid grid-cols-2 gap-8">
-<div class="space-y-4">
-<span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Platform</span>
-<ul class="space-y-3 text-sm text-secondary">
-<li><a class="hover:text-white transition-colors" href="#">Solutions</a></li>
-<li><a class="hover:text-white transition-colors" href="#">Platform</a></li>
-<li><a class="hover:text-white transition-colors" href="#">Research</a></li>
-<li><a class="hover:text-white transition-colors" href="#">Pricing</a></li>
-</ul>
-</div>
-<div class="space-y-4">
-<span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Legal</span>
-<ul class="space-y-3 text-sm text-secondary">
-<li><a class="hover:text-white transition-colors" href="#">Privacy Policy</a></li>
-<li><a class="hover:text-white transition-colors" href="#">Terms of Service</a></li>
-<li><a class="hover:text-white transition-colors" href="#">Cookie Policy</a></li>
-<li><a class="hover:text-white transition-colors" href="#">Regulatory Disclosure</a></li>
-</ul>
-</div>
-</div>
-<!-- Newsletter / Lead Gen -->
-<div class="md:col-span-4 space-y-6">
-<span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Stay Ahead of the Curve</span>
-<div class="flex flex-col gap-3">
-<div class="relative group">
-<input class="w-full bg-surface-container-lowest border-none text-on-surface text-sm py-3 px-4 rounded focus:ring-0 focus:border-b focus:border-primary transition-all duration-300" placeholder="Institutional Email" type="email"/>
-<div class="absolute bottom-0 left-0 w-0 h-[1px] bg-primary transition-all duration-500 group-focus-within:w-full"></div>
-</div>
-<button class="w-full bg-primary-container text-xs font-bold uppercase tracking-widest py-3 rounded active:scale-95 transition-all duration-200 text-white">
-                            Request Access
-                        </button>
-</div>
-<div class="flex items-center gap-6 pt-2">
-<a class="text-slate-500 hover:text-white transition-colors text-[11px] font-medium flex items-center gap-2" href="#">
-                            LINKEDIN
-                        </a>
-<a class="text-slate-500 hover:text-white transition-colors text-[11px] font-medium flex items-center gap-2" href="#">
-                            X.COM
-                        </a>
-</div>
-</div>
-</div>
-<!-- Divider (Implicit through background shift but using a very subtle visual hint) -->
-<div class="w-full h-px bg-white/5"></div>
-<!-- Bottom Segment: Regulatory & Copyright -->
-<div class="flex flex-col gap-6">
-<div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
-<div class="md:col-span-8">
-<p class="text-[10px] leading-relaxed text-slate-600 uppercase tracking-widest max-w-4xl">
-                            REGULATORY DISCLAIMER: HIGH-RISK TRADING INVOLVES SIGNIFICANT RISK OF LOSS. KEPHLEX INSTITUTIONAL INTELLIGENCE LLC IS A MEMBER OF FINRA AND SIPC. ALL MARKET DATA IS DELAYED UNLESS OTHERWISE SPECIFIED. THE CONTENT PROVIDED HEREIN IS FOR INFORMATIONAL PURPOSES ONLY AND DOES NOT CONSTITUTE FINANCIAL ADVICE OR A SOLICITATION TO BUY OR SELL ANY SECURITIES OR DERIVATIVES.
-                        </p>
-</div>
-<div class="md:col-span-4 text-right">
-<p class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">
-                            © 2025 KEPHLEX Institutional Intelligence LLC.
-                        </p>
-</div>
-</div>
-</div>
-</div>
-</footer>
+<!-- Performance -->
+<section id="performance">
+  <div class="divider"></div>
+  <h2 class="section-title">Real Performance</h2>
+  <p class="section-subtitle">Backtest: Feb 3 — Apr 2, 2026 · $1,000/trade · -2% stop / +4% target · 1-week holding</p>
+
+  <div class="perf-grid">
+    <div class="perf-row">
+      <div class="strat">Strategy B<small>Shardi Only</small></div>
+      <div class="metrics">
+        <div class="pnl pos mono">+$350</div>
+        <div class="sub">71 trades · 49% WR · Sharpe 0.19</div>
+      </div>
+    </div>
+    <div class="perf-row">
+      <div class="strat">Strategy F<small>Shardi SHORT Only</small></div>
+      <div class="metrics">
+        <div class="pnl pos mono">+$301</div>
+        <div class="sub">28 trades · 57% WR · Sharpe 0.41</div>
+      </div>
+    </div>
+    <div class="perf-row">
+      <div class="strat">Strategy G<small>Contrarian — Follow Shardi SHORT on Disagree</small></div>
+      <div class="metrics">
+        <div class="pnl pos mono">+$275</div>
+        <div class="sub">17 trades · 65% WR · Sharpe 0.58</div>
+      </div>
+    </div>
+    <div class="perf-row">
+      <div class="strat">Strategy C<small>Confluence (AI + Shardi)</small></div>
+      <div class="metrics">
+        <div class="pnl pos mono">+$79</div>
+        <div class="sub">37 trades · 43% WR · Sharpe 0.09</div>
+      </div>
+    </div>
+    <div class="perf-row">
+      <div class="strat">Strategy D<small>Confluence + 4H Confirmation</small></div>
+      <div class="metrics">
+        <div class="pnl pos mono">+$74</div>
+        <div class="sub">26 trades · 46% WR · Sharpe 0.12</div>
+      </div>
+    </div>
+    <div class="perf-row">
+      <div class="strat">Optimized Config<small>Shardi Only · 1W · 1% Stop · All Conviction</small></div>
+      <div class="metrics">
+        <div class="pnl pos mono">+$645</div>
+        <div class="sub">71 trades · 49% WR · Sharpe 0.43 · Walk-forward ✅</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:2.5rem;text-align:center">
+    <p style="color:var(--text-dim);font-size:.82rem">209 of 504 tested configurations are profitable · Walk-forward validated on out-of-sample data</p>
+  </div>
 </section>
+
+<!-- How It Works -->
+<section id="how">
+  <div class="divider"></div>
+  <h2 class="section-title">How It Works</h2>
+  <p class="section-subtitle">Three stages. Zero manual charting required.</p>
+
+  <div class="flow">
+    <div class="flow-step">
+      <div class="icon">📡</div>
+      <h3>Data Sources</h3>
+      <p>Shardi's real-time calls, TradingView Desktop indicators (TradingAlpha suite), yfinance price data, and 4H chart confirmation signals.</p>
+      <span class="flow-arrow">→</span>
+    </div>
+    <div class="flow-step">
+      <div class="icon">🧠</div>
+      <h3>AI Brain</h3>
+      <p>Claude analyzes confluence between Shardi's directional bias and our AI's independent technical read — scoring conviction across 7 strategy variants.</p>
+      <span class="flow-arrow">→</span>
+    </div>
+    <div class="flow-step">
+      <div class="icon">⚡</div>
+      <h3>Smart Alerts</h3>
+      <p>4-tier signal cards delivered instantly via Telegram — ticker, direction, entry zone, stop loss, target, and full reasoning chain.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Signal Example -->
+<section id="signal">
+  <div class="divider"></div>
+  <h2 class="section-title">Signal Format</h2>
+  <p class="section-subtitle">Every alert follows a 4-tier structure — from conviction to execution.</p>
+
+  <div class="signal-card">
+    <div class="header">
+      <div>
+        <div class="ticker mono">MU</div>
+        <div style="font-size:.75rem;color:var(--text-dim)">Micron Technology · Mar 14, 2026</div>
+      </div>
+      <div class="direction short">SHORT</div>
+    </div>
+    <div class="tiers">
+      <div class="tier">
+        <div class="tier-num t1">1</div>
+        <div>
+          <div class="tier-label">Shardi's Call</div>
+          <div class="tier-body">SHORT bias — bearish divergence on daily, distribution pattern forming at resistance.</div>
+        </div>
+      </div>
+      <div class="tier">
+        <div class="tier-num t2">2</div>
+        <div>
+          <div class="tier-label">AI Confluence</div>
+          <div class="tier-body">Brain agrees SHORT · 4H red dot confirmed · Stage 4 markdown detected · Conviction: <strong style="color:var(--green)">HIGH</strong></div>
+        </div>
+      </div>
+      <div class="tier">
+        <div class="tier-num t3">3</div>
+        <div>
+          <div class="tier-label">Execution Levels</div>
+          <div class="tier-body"><span class="mono" style="color:var(--text)">Entry: $98.40</span> · <span class="mono" style="color:var(--red)">Stop: $100.37 (-2%)</span> · <span class="mono" style="color:var(--green)">Target: $94.46 (+4%)</span></div>
+        </div>
+      </div>
+      <div class="tier">
+        <div class="tier-num t4">4</div>
+        <div>
+          <div class="tier-label">Risk Parameters</div>
+          <div class="tier-body">Position: $1,000 · R:R = 2:1 · Holding: 1 week · Strategy G (Contrarian)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tech Stack -->
+<section id="tech">
+  <div class="divider"></div>
+  <h2 class="section-title">Built With</h2>
+  <p class="section-subtitle">Purpose-built stack. No bloat. Every component earns its place.</p>
+
+  <div class="tech-grid">
+    <div class="tech-pill"><span class="dot" style="background:#3776ab"></span>Python</div>
+    <div class="tech-pill"><span class="dot" style="background:#2962ff"></span>TradingView Desktop</div>
+    <div class="tech-pill"><span class="dot" style="background:#d4a574"></span>Anthropic Claude</div>
+    <div class="tech-pill"><span class="dot" style="background:#ff6b35"></span>yfinance</div>
+    <div class="tech-pill"><span class="dot" style="background:#0088cc"></span>Telegram Bot API</div>
+    <div class="tech-pill"><span class="dot" style="background:#00d4ff"></span>TradingAlpha Indicators</div>
+    <div class="tech-pill"><span class="dot" style="background:#8b5cf6"></span>OpenClaw Runtime</div>
+  </div>
+</section>
+
+<!-- Key Insights -->
+<section>
+  <div class="divider"></div>
+  <h2 class="section-title">Key Discoveries</h2>
+  <p class="section-subtitle">What the backtest revealed — data over opinions.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem">
+    <div class="stat-card" style="text-align:left">
+      <div style="font-size:1.1rem;margin-bottom:.5rem">🎯 Shardi's SHORT calls are the edge</div>
+      <div style="font-size:.82rem;color:var(--text-dim)">SHORT-specific win rate consistently outperforms LONG across every timeframe and strategy.</div>
+    </div>
+    <div class="stat-card" style="text-align:left">
+      <div style="font-size:1.1rem;margin-bottom:.5rem">⏳ 1-day exits are too early</div>
+      <div style="font-size:.82rem;color:var(--text-dim)">Most winning trades need 1 week or more to develop. Patience is alpha.</div>
+    </div>
+    <div class="stat-card" style="text-align:left">
+      <div style="font-size:1.1rem;margin-bottom:.5rem">🛡️ Tight stops save capital</div>
+      <div style="font-size:.82rem;color:var(--text-dim)">1% stop turns Strategy B from $350 → $645 profit. Risk management > stock picking.</div>
+    </div>
+    <div class="stat-card" style="text-align:left">
+      <div style="font-size:1.1rem;margin-bottom:.5rem">🔄 Walk-forward validated</div>
+      <div style="font-size:.82rem;color:var(--text-dim)">Best config profitable in both training (Feb–Mar) and validation (Mar–Apr) periods. Not overfitted.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p><strong style="color:var(--text)">Kephlex Intelligence</strong></p>
+  <p style="margin-top:.5rem">Built in Edmonton, Alberta · Powered by <a href="https://anthropic.com" target="_blank">Anthropic Claude</a> + <a href="https://tradingalpha.io" target="_blank">TradingAlpha</a></p>
+  <p style="margin-top:1rem;font-size:.7rem;color:#555">Past performance does not guarantee future results. All data from backtested simulations on historical data (Feb 3 — Apr 2, 2026). Not financial advice.</p>
+</footer>
+
 </body>
 </html>
