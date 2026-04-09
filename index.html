@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Kephlex Capital Research — Institutional Signal Intelligence</title>
 <meta name="description" content="Multi-source signal confluence across 80+ instruments. Regime-aware. Conviction-weighted. Proprietary.">
 
@@ -36,7 +36,8 @@
   .mono{font-family:var(--mono);font-size:.9em;letter-spacing:-.01em}
 
   /* ── Nav ── */
-  nav{position:fixed;top:0;width:100%;background:rgba(10,10,15,.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);z-index:100;padding:.75rem 2rem;display:flex;justify-content:space-between;align-items:center}
+  nav{position:fixed;top:0;width:100%;background:rgba(10,10,15,.96);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);z-index:100;padding:.75rem 2rem;padding-top:calc(.75rem + env(safe-area-inset-top, 0px));display:flex;justify-content:space-between;align-items:center}
+  .nav-hamburger:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
   nav .logo{font-weight:700;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:.6rem;font-family:var(--mono);color:var(--text)}
   nav .logo-mark{width:24px;height:24px;border-radius:3px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.65rem;color:#000;font-family:var(--mono)}
   nav .nav-links{display:flex;gap:1.75rem;align-items:center}
@@ -149,7 +150,7 @@
   .cta-note{font-size:.72rem;color:var(--text-dim);margin-top:.85rem;position:relative;z-index:1;letter-spacing:.02em}
 
   /* ── Footer ── */
-  footer{background:#080810;border-top:1px solid var(--border);padding:1.5rem 2rem;text-align:center;color:var(--text-dim);font-size:.68rem}
+  footer{background:#080810;border-top:1px solid var(--border);padding:1.5rem 2rem;padding-bottom:calc(1.5rem + env(safe-area-inset-bottom, 0px));text-align:center;color:var(--text-dim);font-size:.68rem}
   footer .firm-footer{text-transform:uppercase;letter-spacing:.08em;font-family:var(--mono);color:var(--text-dim)}
   footer .firm-footer span{margin:0 .6rem;opacity:.4}
   footer a{color:var(--text-dim);text-decoration:none}
@@ -170,7 +171,7 @@
   .mi-dot.cyan{background:var(--accent)}
 
   /* ── Hamburger nav ── */
-  .nav-hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;cursor:pointer;background:transparent;border:none;padding:.35rem .25rem;flex-shrink:0}
+  .nav-hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;cursor:pointer;background:transparent;border:none;padding:.6rem .5rem;flex-shrink:0;min-width:44px;min-height:44px;-webkit-tap-highlight-color:transparent}
   .nav-hamburger span{display:block;width:22px;height:2px;background:var(--text-dim);border-radius:1px;transition:transform .2s,opacity .2s}
   nav.nav-open .nav-hamburger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
   nav.nav-open .nav-hamburger span:nth-child(2){opacity:0;transform:scaleX(0)}
@@ -188,13 +189,13 @@
   }
   @media(max-width:768px){
     .nav-hamburger{display:flex}
-    nav .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(10,10,15,.98);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);flex-direction:column;padding:.5rem 1rem 1rem;gap:0;z-index:99}
+    nav .nav-links{display:none;position:fixed;top:49px;left:0;right:0;background:rgba(10,10,15,.99);border-bottom:1px solid var(--border);flex-direction:column;padding:.5rem 1rem 1rem;gap:0;z-index:200}
     nav.nav-open .nav-links{display:flex}
-    nav .nav-links a{padding:.65rem .5rem;font-size:.82rem;border-bottom:1px solid rgba(255,255,255,.04)}
+    nav .nav-links a{padding:1rem .5rem;font-size:.82rem;border-bottom:1px solid rgba(255,255,255,.04);min-height:44px;display:flex;align-items:center}
     nav .nav-links a:last-of-type{border-bottom:none}
     nav .nav-divider{display:none}
     #nav-refresh-time{display:none}
-    nav{padding:.7rem 1rem;position:relative}
+    nav{padding:.7rem 1rem}
   }
   @media(max-width:600px){
     .features-grid{grid-template-columns:1fr}
@@ -915,21 +916,27 @@ window.addEventListener('beforeunload', function() { clearInterval(_refreshInter
   var btn = document.getElementById('nav-toggle');
   var nav = document.getElementById('main-nav');
   if (!btn || !nav) return;
+  function closeNav() {
+    nav.classList.remove('nav-open');
+    btn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
   btn.addEventListener('click', function(e) {
     e.stopPropagation();
     var open = nav.classList.toggle('nav-open');
     btn.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
   });
   document.querySelectorAll('#nav-links a').forEach(function(a) {
-    a.addEventListener('click', function() {
-      nav.classList.remove('nav-open');
-      btn.setAttribute('aria-expanded', 'false');
-    });
+    a.addEventListener('click', closeNav);
   });
   document.addEventListener('click', function(e) {
-    if (!nav.contains(e.target)) {
-      nav.classList.remove('nav-open');
-      btn.setAttribute('aria-expanded', 'false');
+    if (!nav.contains(e.target)) closeNav();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && nav.classList.contains('nav-open')) {
+      closeNav();
+      btn.focus();
     }
   });
 })();
