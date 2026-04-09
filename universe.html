@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kephlex — Universe Scanner</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+<meta property="og:title" content="Kephlex — Universe Scanner">
+<meta property="og:description" content="Full universe analysis across all tracked instruments. Bloomberg-style signal scanner.">
+<meta property="og:type" content="website">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#0a0a0f;--surface:#0d0e17;--surface2:#12131e;--border:#1a1c2e;
+    --accent:#00c4f0;--accent-dim:rgba(0,196,240,.06);--accent-glow:rgba(0,196,240,.12);
+    --green:#00c853;--red:#ff1744;--yellow:#ffc107;--orange:#ff6d00;
+    --text:#dde1ef;--text-dim:#58607a;--text-mono:#8890aa;
+    --long-bg:rgba(0,200,83,.08);--short-bg:rgba(255,23,68,.08);--setup-bg:rgba(255,193,7,.08);
+    --mono:'JetBrains Mono','SF Mono','Fira Code','Cascadia Code',monospace;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.5;overflow-x:hidden;font-size:14px}
+  .mono{font-family:var(--mono);font-size:.9em;letter-spacing:-.01em}
+
+  /* Nav */
+  nav{position:fixed;top:0;width:100%;background:rgba(10,10,15,.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);z-index:100;padding:.75rem 2rem;display:flex;justify-content:space-between;align-items:center}
+  nav .logo{font-weight:700;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:.6rem;font-family:var(--mono);color:var(--text)}
+  nav .logo-mark{width:24px;height:24px;border-radius:3px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.65rem;color:#000;font-family:var(--mono)}
+  nav .nav-links{display:flex;gap:1.75rem;align-items:center}
+  nav a{color:var(--text-dim);text-decoration:none;font-size:.75rem;transition:color .15s;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+  nav a:hover{color:var(--text)}
+  nav .nav-divider{width:1px;height:14px;background:var(--border)}
+
+  /* Section labels */
+  .section-label{font-size:.65rem;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);font-weight:700;margin-bottom:.4rem;font-family:var(--mono)}
+  h1{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:700;letter-spacing:-.03em;line-height:1.1;color:var(--text)}
+  h1 .hl{color:var(--accent)}
+
+  /* Signal badges */
+  .signal-badge{display:inline-block;padding:.2rem .55rem;border-radius:2px;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-family:var(--mono)}
+  .signal-badge.long{background:var(--long-bg);color:var(--green);border:1px solid rgba(0,200,83,.2)}
+  .signal-badge.short{background:var(--short-bg);color:var(--red);border:1px solid rgba(255,23,68,.2)}
+  .signal-badge.wait{background:var(--setup-bg);color:var(--yellow);border:1px solid rgba(255,193,7,.2)}
+  .signal-badge.strong{border-width:2px;font-weight:800}
+  .signal-badge.strong.long{border-color:rgba(0,200,83,.45);background:rgba(0,200,83,.12)}
+  .signal-badge.strong.short{border-color:rgba(255,23,68,.45);background:rgba(255,23,68,.12)}
+
+  /* Skeleton loading */
+  @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+  .skeleton-bar{height:14px;border-radius:2px;background:linear-gradient(90deg,var(--surface) 25%,var(--surface2) 50%,var(--surface) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite}
+
+  /* Footer */
+  footer{background:#080810;border-top:1px solid var(--border);padding:1.5rem 2rem;text-align:center;color:var(--text-dim);font-size:.68rem}
+  footer .firm-footer{text-transform:uppercase;letter-spacing:.08em;font-family:var(--mono);color:var(--text-dim)}
+  footer .firm-footer span{margin:0 .6rem;opacity:.4}
+  footer a{color:var(--text-dim);text-decoration:none}
+  footer .disclaimer{margin-top:.75rem;font-size:.62rem;color:#3a3d4e;line-height:1.7}
+
+  /* Utility */
+  .text-green{color:var(--green)}
+  .text-red{color:var(--red)}
+  .text-accent{color:var(--accent)}
+  .text-dim{color:var(--text-dim)}
+
+  /* Universe-specific: filter buttons */
+  .filter-btn{
+    background:transparent;
+    border:1px solid var(--border);
+    color:var(--text-dim);
+    padding:.3rem .7rem;
+    font-family:var(--mono);
+    font-size:.68rem;
+    letter-spacing:.05em;
+    cursor:pointer;
+    border-radius:3px;
+    transition:border-color .15s, color .15s;
+  }
+  .filter-btn:hover,.filter-btn.active{
+    border-color:var(--accent);
+    color:var(--accent);
+  }
+
+  /* Universe table */
+  #universe-table{width:100%;border-collapse:collapse;border:1px solid var(--border)}
+  #universe-table th{
+    padding:.45rem .75rem;
+    font-family:var(--mono);
+    font-size:.6rem;
+    letter-spacing:.08em;
+    color:var(--text-dim);
+    text-align:left;
+    font-weight:600;
+    white-space:nowrap;
+  }
+  #universe-table td{vertical-align:middle}
+
+  /* Select / input controls */
+  select#grade-filter, select#sort-select{
+    background:var(--surface);
+    border:1px solid var(--border);
+    color:var(--text-dim);
+    padding:.3rem .6rem;
+    font-family:var(--mono);
+    font-size:.68rem;
+    cursor:pointer;
+    border-radius:3px;
+  }
+  input#search-input{
+    background:var(--surface);
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:.3rem .7rem;
+    font-family:var(--mono);
+    font-size:.72rem;
+    border-radius:3px;
+    width:140px;
+  }
+  input#search-input:focus{
+    outline:none;
+    border-color:var(--accent);
+  }
+
+  /* Responsive */
+  @media(max-width:900px){
+    #summary-bar{flex-wrap:wrap}
+    #summary-bar > div{flex:1 1 80px!important}
+  }
+  @media(max-width:600px){
+    nav{padding:.8rem 1rem}
+    nav .nav-links{gap:.75rem}
+    nav a{font-size:.75rem}
+    .control-bar{flex-direction:column;align-items:stretch!important}
+  }
+</style>
+</head>
+<body>
+<noscript><div style="position:fixed;top:0;left:0;right:0;background:#ff4466;color:#fff;text-align:center;padding:0.75rem;font-size:0.9rem;z-index:9999;">JavaScript is required for live data. Please enable it to view the scanner.</div></noscript>
+
+<!-- Nav -->
+<nav>
+  <div class="logo">
+    <div class="logo-mark">K</div>
+    Kephlex
+  </div>
+  <div class="nav-links">
+    <a href="index.html">Signals</a>
+    <a href="index.html#positions">Positions</a>
+    <a href="index.html#performance">Performance</a>
+    <div class="nav-divider"></div>
+    <a href="universe.html" style="color:var(--accent)">Universe</a>
+    <div class="nav-divider"></div>
+    <span id="nav-refresh-time" style="font-size:.65rem;color:var(--text-dim);font-family:var(--mono);letter-spacing:.03em;"></span>
+  </div>
+</nav>
+
+<!-- Page header -->
+<div style="padding:7rem 2rem 0;max-width:1140px;margin:0 auto">
+  <div class="section-label">KEPHLEX CAPITAL RESEARCH</div>
+  <h1>Universe <span class="hl">Scanner</span></h1>
+  <p style="color:var(--text-dim);margin:.5rem 0 2rem;font-size:.9rem">End-to-end Kephlex analysis across all tracked instruments. Click any row to expand the full signal breakdown.</p>
+</div>
+
+<!-- Summary stats bar -->
+<div id="summary-bar" style="display:flex;gap:0;border:1px solid var(--border);border-radius:4px;overflow:hidden;margin:0 2rem 1.5rem;max-width:1140px;margin-left:auto;margin-right:auto;margin-bottom:1.5rem">
+  <!-- populated by JS -->
+</div>
+
+<!-- Control bar -->
+<div class="control-bar" style="padding:0 2rem;margin-bottom:1rem;display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;max-width:1140px;margin-left:auto;margin-right:auto;margin-bottom:1rem">
+  <input id="search-input" placeholder="Search ticker..." />
+  <div id="signal-filters" style="display:flex;gap:.4rem">
+    <button class="filter-btn active" data-signal="ALL">ALL</button>
+    <button class="filter-btn" data-signal="LONG" style="color:var(--green)">LONG</button>
+    <button class="filter-btn" data-signal="SHORT" style="color:var(--red)">SHORT</button>
+    <button class="filter-btn" data-signal="WAIT">WAIT</button>
+    <button class="filter-btn" data-signal="STRONG">STRONG ONLY</button>
+  </div>
+  <select id="grade-filter">
+    <option value="ALL">All Grades</option>
+    <option value="A">Grade A</option>
+    <option value="B">Grade B</option>
+    <option value="C">Grade C</option>
+    <option value="D">Grade D</option>
+  </select>
+  <select id="sort-select">
+    <option value="confidence">Sort: Conviction</option>
+    <option value="grade">Sort: Grade</option>
+    <option value="trend_score">Sort: Trend Score</option>
+    <option value="ics_score">Sort: ICS Score</option>
+    <option value="ticker">Sort: Ticker A-Z</option>
+  </select>
+  <button id="confirmed-toggle" class="filter-btn" data-active="false">Confirmed Only</button>
+  <div style="flex:1"></div>
+  <button id="refresh-btn" onclick="runAnalysis()" style="background:var(--accent);color:#000;border:none;padding:.45rem 1.1rem;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.06em;cursor:pointer;border-radius:3px">RUN ANALYSIS</button>
+  <span id="result-count" style="font-family:var(--mono);font-size:.7rem;color:var(--text-dim)">&mdash; tickers</span>
+</div>
+
+<!-- Universe table -->
+<div style="padding:0 2rem 4rem;overflow-x:auto;max-width:1140px;margin:0 auto">
+<table id="universe-table">
+  <thead>
+    <tr style="background:var(--surface2);border-bottom:1px solid var(--border)">
+      <th>TICKER</th>
+      <th>SIGNAL</th>
+      <th>GRD</th>
+      <th>CONV</th>
+      <th>STG</th>
+      <th>TREND</th>
+      <th>ICS</th>
+      <th>PATTERN</th>
+      <th>PRICE</th>
+      <th>STOP%</th>
+      <th>R:R</th>
+      <th>SRC</th>
+      <th>MOM</th>
+    </tr>
+  </thead>
+  <tbody id="universe-tbody">
+  </tbody>
+</table>
+</div>
+
+<footer>
+  <p class="firm-footer">Kephlex Capital Research<span>|</span>Proprietary &amp; Confidential<span>|</span>&copy; <span id="footer-year">2026</span></p>
+  <p class="disclaimer">Past performance does not guarantee future results. Paper trading results shown. Live tracking began April 2026. This is not financial advice. For informational purposes only. Not an offer to buy or sell any security.</p>
+  <p style="font-size:.62rem;color:#3a3d4e;margin-top:.35rem;font-family:monospace;">Data last updated: <span id="footer-updated">&mdash;</span></p>
+</footer>
+
+<script>
+let allTickers = [];
+let activeSignalFilter = 'ALL';
+let activeGradeFilter = 'ALL';
+let activeSort = 'confidence';
+let confirmedOnly = false;
+let searchQuery = '';
+
+async function runAnalysis() {
+  const btn = document.getElementById('refresh-btn');
+  btn.textContent = 'SCANNING...';
+  btn.disabled = true;
+  renderSkeleton();
+
+  try {
+    const res = await fetch('data/universe.json?t=' + Date.now());
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    allTickers = data.universe || [];
+    updateSummaryBar(data.summary);
+    updateNavTime(data.last_updated);
+    document.getElementById('footer-updated').textContent = data.last_updated ? new Date(data.last_updated).toLocaleString() : '—';
+    applyFiltersAndRender();
+    btn.textContent = 'RUN ANALYSIS';
+    btn.disabled = false;
+  } catch(e) {
+    console.error('Universe fetch failed:', e);
+    btn.textContent = 'RUN ANALYSIS';
+    btn.disabled = false;
+    document.getElementById('universe-tbody').innerHTML = '<tr><td colspan="13" style="text-align:center;padding:2rem;color:var(--text-dim)">Unable to load universe data</td></tr>';
+  }
+}
+
+function applyFiltersAndRender() {
+  let filtered = allTickers.filter(function(t) {
+    var sig = (t.signal || '').toUpperCase();
+    var matchesSignal =
+      activeSignalFilter === 'ALL' ||
+      (activeSignalFilter === 'LONG' && sig.includes('LONG')) ||
+      (activeSignalFilter === 'SHORT' && sig.includes('SHORT')) ||
+      (activeSignalFilter === 'WAIT' && sig.includes('WAIT')) ||
+      (activeSignalFilter === 'STRONG' && sig.startsWith('STRONG'));
+    var matchesGrade = activeGradeFilter === 'ALL' || t.grade === activeGradeFilter;
+    var matchesSearch = !searchQuery || t.ticker.toUpperCase().includes(searchQuery.toUpperCase());
+    var matchesConfirmed = !confirmedOnly || t.dual_source_label === 'CONFIRMED';
+    return matchesSignal && matchesGrade && matchesSearch && matchesConfirmed;
+  });
+
+  filtered.sort(function(a, b) {
+    if (activeSort === 'confidence') return (b.confidence || 0) - (a.confidence || 0);
+    if (activeSort === 'grade') { var go = {A:0,B:1,C:2,D:3,'':4}; return (go[a.grade]||4) - (go[b.grade]||4); }
+    if (activeSort === 'trend_score') return (b.trend_score || 0) - (a.trend_score || 0);
+    if (activeSort === 'ics_score') return (b.ics_score || 0) - (a.ics_score || 0);
+    if (activeSort === 'ticker') return a.ticker.localeCompare(b.ticker);
+    return 0;
+  });
+
+  renderTable(filtered);
+  document.getElementById('result-count').textContent = filtered.length + ' tickers';
+}
+
+function renderTable(tickers) {
+  var tbody = document.getElementById('universe-tbody');
+  if (!tickers.length) {
+    tbody.innerHTML = '<tr><td colspan="13" style="text-align:center;padding:2rem;color:var(--text-dim)">No tickers match current filters</td></tr>';
+    return;
+  }
+  tbody.innerHTML = tickers.map(function(t) { return renderRow(t); }).join('');
+  tbody.querySelectorAll('tr.ticker-row').forEach(function(tr) {
+    tr.addEventListener('click', function() { toggleExpand(tr.dataset.ticker); });
+  });
+}
+
+function renderRow(t) {
+  var sig = t.signal || 'WAIT';
+  var sigUpper = sig.toUpperCase();
+  var sigClass = sigUpper.includes('STRONG LONG') ? 'long strong' : sigUpper.includes('LONG') ? 'long' : sigUpper.includes('STRONG SHORT') ? 'short strong' : sigUpper.includes('SHORT') ? 'short' : 'wait';
+  var gradeColor = {A:'var(--green)',B:'var(--accent)',C:'var(--yellow)',D:'var(--red)'}[t.grade] || 'var(--text-dim)';
+  var confBar = buildConfBar(t.confidence);
+  var momIcon = t.signal_momentum === 'RISING' ? '\u25B2' : t.signal_momentum === 'FALLING' ? '\u25BC' : '\u2014';
+  var momColor = t.signal_momentum === 'RISING' ? 'var(--green)' : t.signal_momentum === 'FALLING' ? 'var(--red)' : 'var(--text-dim)';
+  var srcLabel = t.dual_source_label === 'CONFIRMED' ? '\u2713' : t.dual_source_label === 'CONFLICT' ? '\u26A1' : '\u00B7';
+  var srcColor = t.dual_source_label === 'CONFIRMED' ? 'var(--green)' : t.dual_source_label === 'CONFLICT' ? 'var(--yellow)' : 'var(--text-dim)';
+  var stageName = t.stage ? 'S' + t.stage : '\u2014';
+  var pattern = t.pattern ? t.pattern.replace(/_/g,' ').substring(0,10) : '\u2014';
+  var trendBar = t.trend_score != null ? buildMiniBar(t.trend_score) : '\u2014';
+  var icsBar = t.ics_score != null ? buildMiniBar(t.ics_score) : '\u2014';
+  var blueSky = t.blue_sky ? ' <span title="Blue Sky Breakout" style="color:var(--accent);font-size:.6rem">BSB</span>' : '';
+
+  return '<tr class="ticker-row" data-ticker="' + t.ticker + '" style="border-bottom:1px solid var(--border);cursor:pointer;transition:background .1s" onmouseover="this.style.background=\'var(--surface)\'" onmouseout="if(!this.classList.contains(\'expanded\'))this.style.background=\'\'">' +
+    '<td class="mono" style="padding:.5rem .75rem;font-weight:700;font-size:.8rem;color:var(--text)">' + t.ticker + blueSky + '</td>' +
+    '<td style="padding:.5rem .75rem"><span class="signal-badge ' + sigClass + '" style="font-size:.65rem;padding:.2rem .45rem">' + sig + '</span></td>' +
+    '<td class="mono" style="padding:.5rem .75rem;font-weight:700;color:' + gradeColor + ';font-size:.82rem">' + (t.grade || '\u2014') + '</td>' +
+    '<td style="padding:.5rem .75rem;font-family:var(--mono);font-size:.75rem">' + confBar + '</td>' +
+    '<td class="mono" style="padding:.5rem .75rem;font-size:.72rem;color:var(--text-dim)">' + stageName + '</td>' +
+    '<td style="padding:.5rem .75rem;font-family:var(--mono);font-size:.72rem">' + trendBar + '</td>' +
+    '<td style="padding:.5rem .75rem;font-family:var(--mono);font-size:.72rem">' + icsBar + '</td>' +
+    '<td class="mono" style="padding:.5rem .75rem;font-size:.65rem;color:var(--text-dim)">' + pattern + '</td>' +
+    '<td class="mono" style="padding:.5rem .75rem;font-size:.75rem;color:var(--text)">' + (t.price != null ? '$'+t.price : '\u2014') + '</td>' +
+    '<td class="mono" style="padding:.5rem .75rem;font-size:.72rem;color:var(--red)">' + (t.stop_pct || '\u2014') + '</td>' +
+    '<td class="mono" style="padding:.5rem .75rem;font-size:.72rem">' + (t.rr_ratio ? t.rr_ratio+'x' : '\u2014') + '</td>' +
+    '<td style="padding:.5rem .75rem;font-family:var(--mono);font-size:.8rem;color:' + srcColor + ';font-weight:700">' + srcLabel + '</td>' +
+    '<td style="padding:.5rem .75rem;font-family:var(--mono);font-size:.75rem;color:' + momColor + ';font-weight:700">' + momIcon + '</td>' +
+  '</tr>' +
+  '<tr id="expand-' + t.ticker + '" class="expand-row" style="display:none;background:var(--surface)">' +
+    '<td colspan="13" style="padding:1rem 1.5rem;border-bottom:1px solid var(--border)">' +
+      renderExpandDetail(t) +
+    '</td>' +
+  '</tr>';
+}
+
+function renderExpandDetail(t) {
+  var jwDir = t.johnwick_direction;
+  var jw = jwDir ? 'JohnWick: <strong style="color:' + (jwDir==='LONG'?'var(--green)':'var(--red)') + '">' + jwDir + '</strong> \u2014 ' + (t.johnwick_conviction || 'LOW') + ' conviction' : 'JohnWick: no signal';
+  var sizeHint = t.position_size_hint ? (t.position_size_hint*100).toFixed(0)+'%' : '\u2014';
+  return '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;font-size:.75rem">' +
+    '<div>' +
+      '<div style="color:var(--text-dim);font-size:.6rem;letter-spacing:.08em;margin-bottom:.3rem">TRADE LEVELS</div>' +
+      '<div class="mono">Entry: $' + (t.entry || '\u2014') + ' &nbsp;|&nbsp; Stop: $' + (t.stop || '\u2014') + ' (' + (t.stop_pct || '\u2014') + ')</div>' +
+      '<div class="mono">Target: $' + (t.target || '\u2014') + ' &nbsp;|&nbsp; R:R ' + (t.rr_ratio || '\u2014') + 'x &nbsp;|&nbsp; Size: ' + sizeHint + '</div>' +
+    '</div>' +
+    '<div>' +
+      '<div style="color:var(--text-dim);font-size:.6rem;letter-spacing:.08em;margin-bottom:.3rem">SIGNAL CONTEXT</div>' +
+      '<div class="mono">' + (t.merge_reason || 'No merge reason') + '</div>' +
+      '<div class="mono" style="margin-top:.3rem">' + jw + '</div>' +
+    '</div>' +
+    '<div>' +
+      '<div style="color:var(--text-dim);font-size:.6rem;letter-spacing:.08em;margin-bottom:.3rem">INDICATORS</div>' +
+      '<div class="mono">Stage ' + (t.stage || '\u2014') + ' (' + (t.stage_name || '\u2014') + ') &nbsp;|&nbsp; Trend: ' + (t.trend_score || '\u2014') + '/100</div>' +
+      '<div class="mono">ICS: ' + (t.ics_score || '\u2014') + ' \u2014 ' + (t.ics_label || '\u2014') + ' &nbsp;|&nbsp; Pattern: ' + (t.pattern ? t.pattern.replace(/_/g,' ') : 'none') + '</div>' +
+      '<div class="mono">TA Green Dot: ' + (t.ta_green_dot ? '\u2713' : '\u2717') + ' &nbsp;|&nbsp; Age: ' + (t.signal_age_bars != null ? t.signal_age_bars+' bars' : '\u2014') + '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function toggleExpand(ticker) {
+  var expandRow = document.getElementById('expand-' + ticker);
+  if (!expandRow) return;
+  var isVisible = expandRow.style.display !== 'none';
+  document.querySelectorAll('.expand-row').forEach(function(r) { r.style.display = 'none'; });
+  document.querySelectorAll('.ticker-row').forEach(function(r) { r.style.background = ''; r.classList.remove('expanded'); });
+  if (!isVisible) {
+    expandRow.style.display = 'table-row';
+    var mainRow = document.querySelector('[data-ticker="'+ticker+'"]');
+    if (mainRow) { mainRow.style.background = 'var(--surface2)'; mainRow.classList.add('expanded'); }
+  }
+}
+
+function buildConfBar(conf) {
+  if (conf == null) return '\u2014';
+  var filled = Math.round((conf / 100) * 10);
+  var color = conf >= 80 ? 'var(--green)' : conf >= 65 ? 'var(--accent)' : 'var(--text-dim)';
+  return '<span style="color:' + color + '">' + '\u2588'.repeat(filled) + '\u2591'.repeat(10-filled) + '</span> <span style="color:var(--text-dim)">' + conf + '</span>';
+}
+
+function buildMiniBar(score) {
+  if (score == null) return '\u2014';
+  var filled = Math.round((score / 100) * 5);
+  var color = score >= 70 ? 'var(--green)' : score >= 40 ? 'var(--yellow)' : 'var(--red)';
+  return '<span style="color:' + color + '">' + '\u2588'.repeat(filled) + '\u2591'.repeat(5-filled) + '</span>';
+}
+
+function updateSummaryBar(summary) {
+  if (!summary) return;
+  var bar = document.getElementById('summary-bar');
+  if (!bar) return;
+  var cells = [
+    {label:'STR LONG', count: summary.strong_long, color:'var(--green)'},
+    {label:'LONG', count: summary.long_bias, color:'rgba(0,200,83,.6)'},
+    {label:'WAIT', count: summary.wait, color:'var(--text-dim)'},
+    {label:'SHORT', count: summary.short_bias, color:'rgba(255,23,68,.6)'},
+    {label:'STR SHORT', count: summary.strong_short, color:'var(--red)'},
+    {label:'CONFIRMED', count: summary.confirmed, color:'var(--accent)'},
+    {label:'PATTERNS', count: summary.patterns, color:'var(--yellow)'}
+  ];
+  bar.innerHTML = cells.map(function(c, i) {
+    return '<div style="flex:1;padding:.6rem .75rem;border-right:' + (i < cells.length-1 ? '1px solid var(--border)' : 'none') + ';text-align:center">' +
+      '<div style="font-family:var(--mono);font-size:1rem;font-weight:700;color:' + c.color + '">' + c.count + '</div>' +
+      '<div style="font-family:var(--mono);font-size:.58rem;color:var(--text-dim);letter-spacing:.07em;margin-top:.15rem">' + c.label + '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function renderSkeleton() {
+  var tbody = document.getElementById('universe-tbody');
+  var rows = '';
+  for (var i = 0; i < 15; i++) {
+    rows += '<tr style="border-bottom:1px solid var(--border)">';
+    for (var j = 0; j < 13; j++) {
+      rows += '<td style="padding:.5rem .75rem"><div class="skeleton-bar"></div></td>';
+    }
+    rows += '</tr>';
+  }
+  tbody.innerHTML = rows;
+}
+
+function updateNavTime(ts) {
+  var el = document.getElementById('nav-refresh-time');
+  if (el && ts) el.textContent = 'UPDATED ' + new Date(ts).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+}
+
+// Wire up controls
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('#signal-filters .filter-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('#signal-filters .filter-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      activeSignalFilter = btn.dataset.signal;
+      applyFiltersAndRender();
+    });
+  });
+  document.getElementById('grade-filter').addEventListener('change', function(e) { activeGradeFilter = e.target.value; applyFiltersAndRender(); });
+  document.getElementById('sort-select').addEventListener('change', function(e) { activeSort = e.target.value; applyFiltersAndRender(); });
+  document.getElementById('search-input').addEventListener('input', function(e) { searchQuery = e.target.value; applyFiltersAndRender(); });
+  document.getElementById('confirmed-toggle').addEventListener('click', function() {
+    confirmedOnly = !confirmedOnly;
+    this.dataset.active = confirmedOnly;
+    this.style.borderColor = confirmedOnly ? 'var(--accent)' : 'var(--border)';
+    this.style.color = confirmedOnly ? 'var(--accent)' : 'var(--text-dim)';
+    applyFiltersAndRender();
+  });
+  runAnalysis();
+});
+</script>
+</body>
+</html>
