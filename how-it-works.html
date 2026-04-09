@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kephlex — How It Works</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+<meta property="og:title" content="Kephlex — How It Works">
+<meta property="og:description" content="Five layers of institutional signal intelligence. See the technology behind the edge.">
+<meta property="og:type" content="website">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#0a0a0f;--surface:#0d0e17;--surface2:#12131e;--border:#1a1c2e;
+    --accent:#00c4f0;--accent-dim:rgba(0,196,240,.06);--accent-glow:rgba(0,196,240,.12);
+    --green:#00c853;--red:#ff1744;--yellow:#ffc107;--orange:#ff6d00;
+    --text:#dde1ef;--text-dim:#58607a;--text-mono:#8890aa;
+    --long-bg:rgba(0,200,83,.08);--short-bg:rgba(255,23,68,.08);--setup-bg:rgba(255,193,7,.08);
+    --mono:'JetBrains Mono','SF Mono','Fira Code','Cascadia Code',monospace;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.5;overflow-x:hidden;font-size:14px}
+  .mono{font-family:var(--mono);font-size:.9em;letter-spacing:-.01em}
+
+  /* Nav */
+  nav{position:fixed;top:0;width:100%;background:rgba(10,10,15,.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);z-index:100;padding:.75rem 2rem;display:flex;justify-content:space-between;align-items:center}
+  nav .logo{font-weight:700;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:.6rem;font-family:var(--mono);color:var(--text)}
+  nav .logo-mark{width:24px;height:24px;border-radius:3px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.65rem;color:#000;font-family:var(--mono)}
+  nav .nav-links{display:flex;gap:1.75rem;align-items:center}
+  nav a{color:var(--text-dim);text-decoration:none;font-size:.75rem;transition:color .15s;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+  nav a:hover{color:var(--text)}
+  nav .nav-divider{width:1px;height:14px;background:var(--border)}
+
+  /* Section labels */
+  .section-label{font-size:.65rem;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);font-weight:700;margin-bottom:.4rem;font-family:var(--mono)}
+  h1{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:700;letter-spacing:-.03em;line-height:1.1;color:var(--text)}
+  h1 .hl{color:var(--accent)}
+  h2{font-size:1.6rem;font-weight:700;letter-spacing:-.02em;line-height:1.2;color:var(--text)}
+
+  /* Footer */
+  footer{background:#080810;border-top:1px solid var(--border);padding:1.5rem 2rem;text-align:center;color:var(--text-dim);font-size:.68rem}
+  footer .firm-footer{text-transform:uppercase;letter-spacing:.08em;font-family:var(--mono);color:var(--text-dim)}
+  footer .firm-footer span{margin:0 .6rem;opacity:.4}
+  footer a{color:var(--text-dim);text-decoration:none}
+  footer .disclaimer{margin-top:.75rem;font-size:.62rem;color:#3a3d4e;line-height:1.7}
+
+  /* Hero */
+  .hero{padding:8rem 2rem 4rem;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:1000px;height:600px;background:radial-gradient(ellipse,rgba(0,196,240,.04) 0%,rgba(0,80,200,.02) 50%,transparent 70%);pointer-events:none}
+  .hero .tagline{font-size:.95rem;color:var(--text-dim);margin:.8rem auto 2.5rem;font-weight:400;max-width:620px;line-height:1.7;letter-spacing:.01em}
+  .stat-pills{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}
+  .stat-pill{padding:.35rem .85rem;border-radius:3px;font-size:.7rem;font-weight:600;letter-spacing:.06em;font-family:var(--mono);text-transform:uppercase;background:rgba(0,196,240,.06);color:var(--accent);border:1px solid rgba(0,196,240,.15)}
+
+  /* Pipeline */
+  .pipeline{max-width:900px;margin:0 auto;padding:0 2rem 4rem;position:relative}
+  .pipeline-header{text-align:center;margin-bottom:3rem}
+
+  /* Stage card */
+  .stage-card{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:2rem 2.25rem;position:relative;overflow:hidden;transition:box-shadow .3s}
+  .stage-card:hover{box-shadow:0 0 40px rgba(0,196,240,.04)}
+  .stage-card .border-accent{position:absolute;top:0;left:0;bottom:0;width:3px}
+  .stage-card .stage-label{font-size:.6rem;text-transform:uppercase;letter-spacing:.14em;color:var(--text-dim);font-family:var(--mono);font-weight:600;margin-bottom:.5rem}
+  .stage-card .stage-title{font-size:1.2rem;font-weight:700;letter-spacing:-.01em;margin-bottom:.6rem;color:var(--text)}
+  .stage-card .stage-desc{font-size:.85rem;color:var(--text-dim);line-height:1.7;max-width:700px}
+  .stage-card .proprietary-badge{position:absolute;top:1rem;right:1.25rem;font-size:.55rem;font-family:var(--mono);font-weight:700;letter-spacing:.1em;color:var(--accent);background:rgba(0,196,240,.08);border:1px solid rgba(0,196,240,.2);padding:.2rem .6rem;border-radius:2px;text-transform:uppercase}
+
+  /* Screener card special glow */
+  .stage-card.screener{background:radial-gradient(ellipse at 30% 50%,rgba(0,196,240,.04) 0%,var(--surface) 60%);border-color:rgba(0,196,240,.15);padding:2.5rem 2.5rem}
+  .stage-card.screener .stage-title{font-size:1.35rem}
+
+  /* Source tags */
+  .source-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1.2rem}
+  .source-tag{padding:.25rem .6rem;border-radius:2px;font-size:.62rem;font-weight:600;letter-spacing:.06em;font-family:var(--mono);text-transform:uppercase;background:var(--surface2);color:var(--text-mono);border:1px solid var(--border)}
+
+  /* Stage stats */
+  .stage-stats{display:flex;gap:1.5rem;margin-top:1.2rem;flex-wrap:wrap}
+  .stage-stat{text-align:center}
+  .stage-stat .stat-num{font-family:var(--mono);font-size:1.1rem;font-weight:700;color:var(--accent)}
+  .stage-stat .stat-label{font-size:.58rem;font-family:var(--mono);color:var(--text-dim);letter-spacing:.07em;text-transform:uppercase;margin-top:.15rem}
+
+  /* Confluence bars */
+  .confluence-factors{margin-top:1.2rem;display:flex;flex-direction:column;gap:.55rem}
+  .factor-row{display:flex;align-items:center;gap:.75rem}
+  .factor-bar{flex:0 0 120px;height:6px;background:var(--surface2);border-radius:3px;overflow:hidden;position:relative}
+  .factor-bar-fill{height:100%;border-radius:3px;transition:width .6s ease}
+  .factor-label{font-size:.72rem;color:var(--text-dim);font-family:var(--mono);min-width:0}
+
+  /* Regime cards */
+  .regime-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:1.2rem}
+  .regime-card{background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:1rem 1.1rem;text-align:center}
+  .regime-card .regime-name{font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.3rem}
+  .regime-card .regime-status{font-size:.68rem;color:var(--text-dim);line-height:1.5}
+
+  /* Mini trade card */
+  .trade-card{margin-top:1.2rem;background:var(--surface2);border:1px solid var(--border);border-radius:4px;overflow:hidden}
+  .trade-card-header{display:flex;background:rgba(255,255,255,.02);border-bottom:1px solid var(--border)}
+  .trade-card-header span{flex:1;padding:.45rem .75rem;font-family:var(--mono);font-size:.58rem;letter-spacing:.08em;color:var(--text-dim);font-weight:600}
+  .trade-card-body{display:flex}
+  .trade-card-body span{flex:1;padding:.6rem .75rem;font-family:var(--mono);font-size:.78rem;color:var(--text)}
+
+  /* Delivery modes */
+  .delivery-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:1.2rem}
+  .delivery-mode{background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:1rem 1.1rem}
+  .delivery-mode .mode-name{font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.3rem}
+  .delivery-mode .mode-desc{font-size:.68rem;color:var(--text-dim);line-height:1.5}
+
+  /* Connector */
+  .connector{display:flex;justify-content:center;align-items:center;height:48px;position:relative}
+  .connector-line{width:1px;height:100%;background:rgba(0,196,240,.15);position:relative}
+  .connector-dot{position:absolute;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--accent);animation:flow-down 1.8s infinite ease-in-out}
+  .connector-dot:nth-child(2){animation-delay:.5s}
+  .connector-dot:nth-child(3){animation-delay:1s}
+  @keyframes flow-down{
+    0%{top:-8px;opacity:0}
+    15%{opacity:1}
+    85%{opacity:1}
+    100%{top:calc(100% + 8px);opacity:0}
+  }
+
+  /* Edge section */
+  .edge-section{max-width:1100px;margin:0 auto;padding:4rem 2rem}
+  .edge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.5rem}
+  .edge-card{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:1.5rem 1.6rem;transition:border-color .2s,box-shadow .3s}
+  .edge-card:hover{border-color:rgba(0,196,240,.2);box-shadow:0 0 30px rgba(0,196,240,.03)}
+  .edge-card h3{font-size:.95rem;font-weight:700;margin-bottom:.5rem;color:var(--text);letter-spacing:-.01em}
+  .edge-card p{font-size:.8rem;color:var(--text-dim);line-height:1.7}
+
+  /* Stats strip */
+  .stats-strip{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--surface)}
+  .stats-strip .stat-cell{padding:2rem 1rem;text-align:center;border-right:1px solid var(--border)}
+  .stats-strip .stat-cell:last-child{border-right:none}
+  .stats-strip .stat-number{font-family:var(--mono);font-size:1.8rem;font-weight:700;color:var(--accent);letter-spacing:-.02em}
+  .stats-strip .stat-desc{font-size:.68rem;color:var(--text-dim);margin-top:.3rem;font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+
+  /* CTA */
+  .cta-section{text-align:center;padding:5rem 2rem;position:relative}
+  .cta-section::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:800px;height:400px;background:radial-gradient(ellipse,rgba(0,196,240,.03) 0%,transparent 70%);pointer-events:none}
+  .cta-section h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;letter-spacing:-.02em;margin-bottom:.6rem;position:relative;z-index:1}
+  .cta-section .cta-sub{font-size:.9rem;color:var(--text-dim);margin-bottom:2rem;position:relative;z-index:1}
+  .cta-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+  .cta-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.6rem;border-radius:4px;font-size:.78rem;font-weight:700;text-decoration:none;letter-spacing:.04em;text-transform:uppercase;font-family:var(--mono);transition:all .2s}
+  .cta-btn.primary{background:var(--accent);color:#000}
+  .cta-btn.primary:hover{background:#33d4ff;box-shadow:0 0 20px rgba(0,196,240,.3)}
+  .cta-btn.secondary{background:transparent;color:var(--accent);border:1px solid rgba(0,196,240,.3)}
+  .cta-btn.secondary:hover{border-color:var(--accent);background:rgba(0,196,240,.06)}
+
+  /* Responsive */
+  @media(max-width:768px){
+    nav{padding:.8rem 1rem}
+    nav .nav-links{gap:.75rem}
+    nav a{font-size:.7rem}
+    .hero{padding:6rem 1.5rem 3rem}
+    .pipeline{padding:0 1.5rem 3rem}
+    .stage-card{padding:1.5rem 1.5rem}
+    .stage-card.screener{padding:1.75rem 1.75rem}
+    .regime-cards,.delivery-modes{grid-template-columns:1fr}
+    .edge-grid{grid-template-columns:1fr}
+    .stats-strip{grid-template-columns:repeat(3,1fr)}
+    .stats-strip .stat-cell:nth-child(3){border-right:none}
+    .confluence-factors .factor-row{flex-direction:column;align-items:flex-start;gap:.3rem}
+    .factor-bar{flex:0 0 100%;width:100%}
+    .trade-card-header,.trade-card-body{flex-wrap:wrap}
+    .trade-card-header span,.trade-card-body span{flex:0 0 33%;min-width:80px}
+  }
+  @media(max-width:480px){
+    .stat-pills{flex-direction:column;align-items:center}
+    .stats-strip{grid-template-columns:repeat(2,1fr)}
+    .stats-strip .stat-cell:nth-child(2n){border-right:none}
+    .stats-strip .stat-cell:nth-child(3){border-right:1px solid var(--border)}
+  }
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <div class="logo">
+    <div class="logo-mark">K</div>
+    Kephlex
+  </div>
+  <div class="nav-links">
+    <a href="index.html">Signals</a>
+    <a href="index.html#positions">Positions</a>
+    <a href="index.html#performance">Performance</a>
+    <div class="nav-divider"></div>
+    <a href="universe.html">Universe</a>
+    <a href="how-it-works.html" style="color:var(--accent)">How It Works</a>
+    <div class="nav-divider"></div>
+    <span style="font-size:.65rem;color:var(--text-dim);font-family:var(--mono);letter-spacing:.03em;">METHODOLOGY</span>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!-- HERO -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="section-label">KEPHLEX CAPITAL RESEARCH</div>
+  <h1>The Technology<br><span class="hl">Behind the Edge</span></h1>
+  <p class="tagline">Five layers of institutional signal intelligence, working in concert to identify high-conviction opportunities before the market catches on.</p>
+  <div class="stat-pills">
+    <div class="stat-pill">83+ Instruments</div>
+    <div class="stat-pill">3x Daily Scans</div>
+    <div class="stat-pill">5-Factor Scoring</div>
+    <div class="stat-pill">Sub-60s Delivery</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!-- THE PIPELINE -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<section class="pipeline">
+  <div class="pipeline-header">
+    <div class="section-label">THE SIGNAL PIPELINE</div>
+    <h2>From Raw Data to <span class="hl">High-Conviction Signal</span></h2>
+  </div>
+
+  <!-- STAGE 1: DATA INGESTION -->
+  <div class="stage-card">
+    <div class="border-accent" style="background:var(--accent)"></div>
+    <div class="stage-label">Layer 01 &mdash; Data Ingestion</div>
+    <div class="stage-title">Multi-Source Market Intelligence</div>
+    <div class="stage-desc">Kephlex aggregates data across six independent input streams, ensuring no single source of truth creates blind spots.</div>
+    <div class="source-tags">
+      <div class="source-tag">Price Action</div>
+      <div class="source-tag">Options Flow</div>
+      <div class="source-tag">Macro Indicators</div>
+      <div class="source-tag">Earnings Calendar</div>
+      <div class="source-tag">Technical Signals</div>
+      <div class="source-tag">Market Sentiment</div>
+    </div>
+  </div>
+
+  <!-- Connector -->
+  <div class="connector">
+    <div class="connector-line">
+      <div class="connector-dot"></div>
+      <div class="connector-dot"></div>
+      <div class="connector-dot"></div>
+    </div>
+  </div>
+
+  <!-- STAGE 2: PROPRIETARY SCREENER -->
+  <div class="stage-card screener">
+    <div class="border-accent" style="background:var(--accent)"></div>
+    <div class="proprietary-badge">Proprietary</div>
+    <div class="stage-label">Layer 02 &mdash; Screening Engine</div>
+    <div class="stage-title">Patent-Pending Multi-Dimensional Screener</div>
+    <div class="stage-desc">Our proprietary screening engine continuously evaluates every instrument against a dynamic set of institutional-grade criteria. Three full scans per trading day. Zero instruments missed.</div>
+    <div class="stage-stats">
+      <div class="stage-stat">
+        <div class="stat-num">83</div>
+        <div class="stat-label">Instruments</div>
+      </div>
+      <div class="stage-stat">
+        <div class="stat-num">3x</div>
+        <div class="stat-label">Daily</div>
+      </div>
+      <div class="stage-stat">
+        <div class="stat-num">~2,400</div>
+        <div class="stat-label">Evaluations / Day</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Connector -->
+  <div class="connector">
+    <div class="connector-line">
+      <div class="connector-dot"></div>
+      <div class="connector-dot"></div>
+      <div class="connector-dot"></div>
+    </div>
+  </div>
+
+  <!-- STAGE 3: MULTI-FACTOR CONFLUENCE -->
+  <div class="stage-card">
+    <div class="border-accent" style="background:var(--green)"></div>
+    <div class="stage-label">Layer 03 &mdash; Confluence Scoring</div>
+    <div class="stage-title">Five-Factor Signal Validation</div>
+    <div class="stage-desc">Each candidate signal must pass a five-factor confluence test before advancing. Weak signals are suppressed. Only multi-confirmed opportunities proceed.</div>
+    <div class="confluence-factors">
+      <div class="factor-row">
+        <div class="factor-bar"><div class="factor-bar-fill" style="width:92%;background:var(--green)"></div></div>
+        <div class="factor-label">Stage Analysis (Minervini methodology)</div>
+      </div>
+      <div class="factor-row">
+        <div class="factor-bar"><div class="factor-bar-fill" style="width:85%;background:var(--green)"></div></div>
+        <div class="factor-label">Trend Strength Score</div>
+      </div>
+      <div class="factor-row">
+        <div class="factor-bar"><div class="factor-bar-fill" style="width:78%;background:var(--accent)"></div></div>
+        <div class="factor-label">Institutional Sentiment (ICS)</div>
+      </div>
+      <div class="factor-row">
+        <div class="factor-bar"><div class="factor-bar-fill" style="width:88%;background:var(--green)"></div></div>
+        <div class="factor-label">Technical Pattern Recognition</div>
+      </div>
+      <div class="factor-row">
+        <div class="factor-bar"><div class="factor-bar-fill" style="width:70%;background:var(--accent)"></div></div>
+        <div class="factor-label">Dual-Source Confirmation</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Connector -->
+  <div class="connector">
+    <div class="connector-line">
+      <div class="connector-dot"></div>
+      <div class="connector-dot"></div>
+      <div class="connector-dot"></div>
+    </div>
+  </div>
+
+  <!-- STAGE 4: REGIME INTELLIGENCE -->
+  <div class="stage-card">
+    <div class="border-accent" style="background:var(--yellow)"></div>
+    <div class="stage-label">Layer 04 &mdash; Regime Filter</div>
+    <div class="stage-title">Market-Aware Signal Gating</div>
+    <div class="stage-desc">No signal reaches delivery without clearing the regime intelligence layer. Bull markets, bear markets, risk-off environments, and crisis regimes each have different signal thresholds.</div>
+    <div class="regime-cards">
+      <div class="regime-card">
+        <div class="regime-name" style="color:var(--green)">Bull Market</div>
+        <div class="regime-status">Signals amplified. Full exposure thresholds active.</div>
+      </div>
+      <div class="regime-card">
+        <div class="regime-name" style="color:var(--accent)">Neutral</div>
+        <div class="regime-status">Standard conviction thresholds. Normal position sizing.</div>
+      </div>
+      <div class="regime-card">
+        <div class="regime-name" style="color:var(--red)">Risk-Off / Crisis</div>
+        <div class="regime-status">Circuit breaker active. Elevated conviction required.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Connector -->
+  <div class="connector">
+    <div class="connector-line">
+      <div class="connector-dot"></div>
+      <div class="connector-dot"></div>
+      <div class="connector-dot"></div>
+    </div>
+  </div>
+
+  <!-- STAGE 5: RISK CALIBRATION -->
+  <div class="stage-card">
+    <div class="border-accent" style="background:var(--orange)"></div>
+    <div class="stage-label">Layer 05 &mdash; Risk Engine</div>
+    <div class="stage-title">Precision Entry, Stop &amp; Target Calculation</div>
+    <div class="stage-desc">Every signal that clears the regime filter is automatically assigned an entry zone, stop-loss level, and price target &mdash; calibrated to the instrument's volatility profile and the current market regime.</div>
+    <div class="trade-card">
+      <div class="trade-card-header">
+        <span>TICKER</span>
+        <span>ENTRY</span>
+        <span>STOP</span>
+        <span>TARGET</span>
+        <span>R:R</span>
+        <span>SIZE</span>
+      </div>
+      <div class="trade-card-body">
+        <span style="font-weight:700">EXAMPLE</span>
+        <span style="color:var(--text)">$142.50</span>
+        <span style="color:var(--red)">$134.80</span>
+        <span style="color:var(--green)">$158.00</span>
+        <span style="color:var(--accent)">2.0x</span>
+        <span style="color:var(--text-dim)">0.75x</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Connector -->
+  <div class="connector">
+    <div class="connector-line">
+      <div class="connector-dot"></div>
+      <div class="connector-dot"></div>
+      <div class="connector-dot"></div>
+    </div>
+  </div>
+
+  <!-- STAGE 6: SIGNAL DELIVERY -->
+  <div class="stage-card">
+    <div class="border-accent" style="background:var(--accent)"></div>
+    <div class="stage-label">Layer 06 &mdash; Delivery</div>
+    <div class="stage-title">Instant Multi-Channel Alert Delivery</div>
+    <div class="stage-desc">High-conviction signals are delivered in real time. Priority tiering ensures STRONG signals bypass queuing entirely. Consolidated batch delivery prevents alert fatigue.</div>
+    <div class="delivery-modes">
+      <div class="delivery-mode">
+        <div class="mode-name" style="color:var(--green)">Immediate</div>
+        <div class="mode-desc">Strong signals with confidence &ge;70. Delivered instantly with full trade levels.</div>
+      </div>
+      <div class="delivery-mode">
+        <div class="mode-name" style="color:var(--accent)">Digest</div>
+        <div class="mode-desc">Bias signals queued for consolidated batch delivery at scan completion.</div>
+      </div>
+      <div class="delivery-mode">
+        <div class="mode-name" style="color:var(--text-dim)">Suppressed</div>
+        <div class="mode-desc">Below conviction threshold. Logged internally but never delivered.</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!-- THE EDGE -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<section class="edge-section">
+  <div style="text-align:center">
+    <div class="section-label">DIFFERENTIATION</div>
+    <h2>What Makes It <span class="hl">Different</span></h2>
+  </div>
+  <div class="edge-grid">
+    <div class="edge-card">
+      <h3>No Noise, Only Signal</h3>
+      <p>Conviction scoring filters eliminate sub-threshold signals before they reach you. The 60-point minimum isn't arbitrary &mdash; it's calibrated from live trade data.</p>
+    </div>
+    <div class="edge-card">
+      <h3>Regime-Aware Intelligence</h3>
+      <p>Most systems ignore macro context. Ours doesn't. Every signal is weighted against the current market regime, BTC macro cycle, and fear &amp; greed index.</p>
+    </div>
+    <div class="edge-card">
+      <h3>Self-Calibrating</h3>
+      <p>The system tracks its own accuracy. Confidence scores are continuously recalibrated against real trade outcomes, improving signal quality over time.</p>
+    </div>
+    <div class="edge-card">
+      <h3>Institutional Methodology</h3>
+      <p>Built on Minervini's Stage Analysis, institutional crowd sentiment scoring, and multi-timeframe technical confluence &mdash; the same frameworks used by professional fund managers.</p>
+    </div>
+    <div class="edge-card">
+      <h3>Zero Emotion</h3>
+      <p>Rules-based signal generation eliminates emotional decision-making. Circuit breakers engage automatically in crisis regimes. No overrides. No exceptions.</p>
+    </div>
+    <div class="edge-card">
+      <h3>Full Transparency</h3>
+      <p>Every signal comes with a grade, confidence score, merge reason, and full trade levels. You always know WHY a signal was generated.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!-- BY THE NUMBERS -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<section class="stats-strip">
+  <div class="stat-cell">
+    <div class="stat-number">83+</div>
+    <div class="stat-desc">Instruments Tracked</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-number">72%+</div>
+    <div class="stat-desc">Historical Win Rate</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-number">2.0x</div>
+    <div class="stat-desc">Average R:R Ratio</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-number">&lt; 60s</div>
+    <div class="stat-desc">Alert Delivery Time</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-number">5</div>
+    <div class="stat-desc">Confluence Factors</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-number">3x</div>
+    <div class="stat-desc">Daily Full Scans</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!-- CTA -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<section class="cta-section">
+  <h2>Ready to Trade with an <span class="hl">Edge</span>?</h2>
+  <p class="cta-sub">Access the live signal dashboard and see Kephlex intelligence in real time.</p>
+  <div class="cta-buttons">
+    <a href="index.html" class="cta-btn primary">View Live Signals &rarr;</a>
+    <a href="universe.html" class="cta-btn secondary">Universe Scanner &rarr;</a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!-- FOOTER -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<footer>
+  <p class="firm-footer">Kephlex Capital Research<span>|</span>Proprietary &amp; Confidential<span>|</span>&copy; <span id="footer-year">2026</span></p>
+  <p class="disclaimer">Past performance does not guarantee future results. Paper trading results shown. Live tracking began April 2026. This is not financial advice. For informational purposes only. Not an offer to buy or sell any security.</p>
+</footer>
+
+<script>
+// Animate confluence bars on scroll
+(function() {
+  var observed = false;
+  var bars = document.querySelectorAll('.factor-bar-fill');
+  if (!bars.length) return;
+  // Store original widths, set to 0
+  var widths = [];
+  bars.forEach(function(b) {
+    widths.push(b.style.width);
+    b.style.width = '0%';
+  });
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting && !observed) {
+        observed = true;
+        bars.forEach(function(b, i) {
+          setTimeout(function() { b.style.width = widths[i]; }, i * 120);
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  var target = document.querySelector('.confluence-factors');
+  if (target) observer.observe(target);
+})();
+
+// Footer year
+(function() {
+  var fy = document.getElementById('footer-year');
+  if (fy) fy.textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
