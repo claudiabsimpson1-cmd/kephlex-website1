@@ -3,126 +3,178 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kephlex Intelligence — AI-Powered Trading Signals</title>
-<meta name="description" content="Institutional-grade AI signal generation for active traders. 80-ticker universe, multi-source confluence, real-time regime detection.">
+<title>Kephlex Capital Research — Institutional Signal Intelligence</title>
+<meta name="description" content="Multi-source signal confluence across 80+ instruments. Regime-aware. Conviction-weighted. Proprietary.">
+
+<!-- Fix 7: Inter font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Fix 8: Favicon -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+
+<!-- Fix 8: OG meta tags -->
+<meta property="og:title" content="Kephlex Capital Research — Institutional Signal Intelligence">
+<meta property="og:description" content="Multi-source signal confluence across 80+ instruments. Regime-aware. Conviction-weighted. Proprietary.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kephlex.com/api/og-preview.png">
+<meta property="og:url" content="https://kephlex.com">
+<meta name="twitter:card" content="summary">
+
 <style>
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   :root{
-    --bg:#0a0a0f;--surface:#10111a;--surface2:#161825;--border:#1e2035;
-    --accent:#00d4ff;--accent-dim:rgba(0,212,255,.08);--accent-glow:rgba(0,212,255,.15);
-    --green:#00e87b;--red:#ff4466;--yellow:#ffc53d;--orange:#ff8c42;
-    --text:#e4e4ef;--text-dim:#6b6f8a;--text-mono:#9ca0bd;
-    --long-bg:rgba(0,232,123,.1);--short-bg:rgba(255,68,102,.1);
+    --bg:#0a0a0f;--surface:#0d0e17;--surface2:#12131e;--border:#1a1c2e;
+    --accent:#00c4f0;--accent-dim:rgba(0,196,240,.06);--accent-glow:rgba(0,196,240,.12);
+    --green:#00c853;--red:#ff1744;--yellow:#ffc107;--orange:#ff6d00;
+    --text:#dde1ef;--text-dim:#58607a;--text-mono:#8890aa;
+    --long-bg:rgba(0,200,83,.08);--short-bg:rgba(255,23,68,.08);--setup-bg:rgba(255,193,7,.08);
+    --mono:'JetBrains Mono','SF Mono','Fira Code','Cascadia Code',monospace;
   }
   html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6;overflow-x:hidden}
-  .mono{font-family:'SF Mono','JetBrains Mono','Fira Code','Cascadia Code',monospace;font-size:.92em}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.5;overflow-x:hidden;font-size:14px}
+  .mono{font-family:var(--mono);font-size:.9em;letter-spacing:-.01em}
 
   /* ── Nav ── */
-  nav{position:fixed;top:0;width:100%;background:rgba(10,10,15,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);z-index:100;padding:.9rem 2rem;display:flex;justify-content:space-between;align-items:center}
-  nav .logo{font-weight:700;font-size:1.1rem;letter-spacing:-.02em;display:flex;align-items:center;gap:.5rem}
-  nav .logo-mark{width:28px;height:28px;border-radius:6px;background:linear-gradient(135deg,var(--accent),#0066ff);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.75rem;color:#fff}
-  nav .nav-links{display:flex;gap:1.5rem}
-  nav a{color:var(--text-dim);text-decoration:none;font-size:.82rem;transition:color .2s;font-weight:500}
-  nav a:hover{color:var(--accent)}
+  nav{position:fixed;top:0;width:100%;background:rgba(10,10,15,.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);z-index:100;padding:.75rem 2rem;display:flex;justify-content:space-between;align-items:center}
+  nav .logo{font-weight:700;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:.6rem;font-family:var(--mono);color:var(--text)}
+  nav .logo-mark{width:24px;height:24px;border-radius:3px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.65rem;color:#000;font-family:var(--mono)}
+  nav .nav-links{display:flex;gap:1.75rem;align-items:center}
+  nav a{color:var(--text-dim);text-decoration:none;font-size:.75rem;transition:color .15s;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+  nav a:hover{color:var(--text)}
+  nav .nav-divider{width:1px;height:14px;background:var(--border)}
 
   /* ── Hero ── */
   .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:7rem 2rem 4rem;position:relative;overflow:hidden}
-  .hero::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:800px;height:800px;background:radial-gradient(circle,rgba(0,212,255,.06) 0%,rgba(0,102,255,.03) 40%,transparent 70%);pointer-events:none}
-  .hero::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");pointer-events:none;opacity:.5}
-  .hero h1{font-size:clamp(2.4rem,5.5vw,4rem);font-weight:800;letter-spacing:-.04em;line-height:1.08;margin-bottom:.75rem;position:relative;z-index:1}
-  .hero h1 span{background:linear-gradient(135deg,var(--accent),#3388ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-  .hero .tagline{font-size:1.15rem;color:var(--text-dim);margin-bottom:2.5rem;position:relative;z-index:1;font-weight:400}
-  .hero .status-bar{display:inline-flex;gap:.6rem;margin-bottom:2rem;flex-wrap:wrap;justify-content:center;position:relative;z-index:1}
-  .status-pill{padding:.4rem .9rem;border-radius:8px;font-size:.75rem;font-weight:600;letter-spacing:.02em;border:1px solid transparent}
+  .hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:1000px;height:600px;background:radial-gradient(ellipse,rgba(0,196,240,.04) 0%,rgba(0,80,200,.02) 50%,transparent 70%);pointer-events:none}
+  .hero::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.012'%3E%3Cpath d='M0 0h1v1H0zm20 0h1v1h-1zM0 20h1v1H0zm20 20h1v1h-1z'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+  .hero h1{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:.6rem;position:relative;z-index:1;color:var(--text)}
+  .hero h1 .hl{color:var(--accent)}
+  .hero .tagline{font-size:.95rem;color:var(--text-dim);margin-bottom:2.5rem;position:relative;z-index:1;font-weight:400;max-width:520px;line-height:1.6;letter-spacing:.01em}
+  .hero .status-bar{display:inline-flex;gap:.5rem;margin-bottom:2rem;flex-wrap:wrap;justify-content:center;position:relative;z-index:1}
+  .status-pill{padding:.3rem .75rem;border-radius:3px;font-size:.68rem;font-weight:600;letter-spacing:.06em;border:1px solid transparent;font-family:var(--mono);text-transform:uppercase}
+  /* Fix 4: regime pill classes */
   .status-pill.regime{background:rgba(0,212,255,.08);color:var(--accent);border-color:rgba(0,212,255,.15)}
+  .status-pill.regime.bullish{background:rgba(0,232,123,.08);color:var(--green);border-color:rgba(0,232,123,.15)}
+  .status-pill.regime.bearish{background:rgba(255,68,102,.08);color:var(--red);border-color:rgba(255,68,102,.15)}
+  .status-pill.regime.risk-off{background:rgba(255,140,66,.08);color:var(--orange);border-color:rgba(255,140,66,.15)}
+  .status-pill.regime.crisis{background:rgba(255,68,102,.08);color:var(--red);border-color:rgba(255,68,102,.2);font-weight:800}
+  /* Fix 5: F&G pill classes */
   .status-pill.fear{background:rgba(255,68,102,.08);color:var(--red);border-color:rgba(255,68,102,.15)}
+  .status-pill.fear.fear-greed-neutral{background:rgba(255,197,61,.08);color:var(--yellow);border-color:rgba(255,197,61,.15)}
+  .status-pill.fear.fear-greed-greed{background:rgba(0,232,123,.08);color:var(--green);border-color:rgba(0,232,123,.15)}
+  .status-pill.fear.fear-greed-extreme-greed{background:rgba(0,232,123,.1);color:var(--green);border-color:rgba(0,232,123,.2);font-weight:800}
+  .status-pill.fear.fear-greed-fear{background:rgba(255,140,66,.08);color:var(--orange);border-color:rgba(255,140,66,.15)}
   .status-pill.btc{background:rgba(255,204,61,.08);color:var(--yellow);border-color:rgba(255,204,61,.15)}
   .status-pill.live{background:rgba(0,232,123,.08);color:var(--green);border-color:rgba(0,232,123,.15);animation:pulse 2s ease-in-out infinite}
+  /* Fix 9: cached state */
+  .status-pill.cached{background:rgba(107,111,138,.08);color:var(--text-dim);border-color:rgba(107,111,138,.15);animation:none}
+  /* Fix 9: error banner */
+  .data-error-banner{display:none;position:fixed;bottom:1rem;right:1rem;background:rgba(30,32,53,.95);border:1px solid var(--border);border-radius:8px;padding:.5rem 1rem;font-size:.72rem;color:var(--text-dim);z-index:200;backdrop-filter:blur(8px)}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.7}}
 
   /* ── Stats bar ── */
-  .stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;max-width:900px;width:100%;padding:0 2rem;position:relative;z-index:1}
-  .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.4rem;text-align:center;transition:border-color .3s,transform .3s}
-  .stat-card:hover{border-color:rgba(0,212,255,.3);transform:translateY(-2px)}
-  .stat-card .number{font-size:1.8rem;font-weight:800;letter-spacing:-.02em}
+  .stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;max-width:920px;width:100%;position:relative;z-index:1;border:1px solid var(--border);border-radius:4px;overflow:hidden}
+  .stat-card{background:var(--surface);padding:1.25rem 1.5rem;text-align:left;border-right:1px solid var(--border)}
+  .stat-card:last-child{border-right:none}
+  .stat-card .number{font-size:1.6rem;font-weight:700;letter-spacing:-.02em;font-family:var(--mono)}
   .stat-card .number.green{color:var(--green)}
   .stat-card .number.accent{color:var(--accent)}
   .stat-card .number.yellow{color:var(--yellow)}
-  .stat-card .label{font-size:.72rem;color:var(--text-dim);margin-top:.3rem;text-transform:uppercase;letter-spacing:.06em;font-weight:500}
+  .stat-card .label{font-size:.65rem;color:var(--text-dim);margin-top:.25rem;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
 
   /* ── Sections ── */
-  section{padding:5rem 2rem;max-width:1100px;margin:0 auto}
-  .section-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-weight:600;margin-bottom:.5rem}
-  .section-title{font-size:1.8rem;font-weight:700;margin-bottom:.5rem;letter-spacing:-.02em}
-  .section-subtitle{color:var(--text-dim);margin-bottom:2.5rem;font-size:.9rem}
-  .divider{width:40px;height:3px;background:linear-gradient(90deg,var(--accent),#0066ff);border-radius:2px;margin-bottom:1.5rem}
+  section{padding:4.5rem 2rem;max-width:1140px;margin:0 auto}
+  .section-label{font-size:.65rem;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);font-weight:700;margin-bottom:.4rem;font-family:var(--mono)}
+  .section-title{font-size:1.5rem;font-weight:700;margin-bottom:.4rem;letter-spacing:-.025em;color:var(--text)}
+  .section-subtitle{color:var(--text-dim);margin-bottom:2rem;font-size:.82rem;line-height:1.6}
+  .divider{width:28px;height:2px;background:var(--accent);margin-bottom:1.25rem}
 
   /* ── Features ── */
-  .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
-  .feature-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.75rem;transition:border-color .3s}
-  .feature-card:hover{border-color:rgba(0,212,255,.25)}
-  .feature-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:1rem}
-  .feature-card h3{font-size:.95rem;font-weight:700;margin-bottom:.4rem;letter-spacing:-.01em}
-  .feature-card p{font-size:.82rem;color:var(--text-dim);line-height:1.55}
+  .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border:1px solid var(--border);border-radius:4px;overflow:hidden}
+  .feature-card{background:var(--surface);border-right:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.5rem;transition:background .15s}
+  .feature-card:nth-child(3n){border-right:none}
+  .feature-card:nth-last-child(-n+3){border-bottom:none}
+  .feature-card:hover{background:var(--surface2)}
+  .feature-icon{width:32px;height:32px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:1rem;margin-bottom:.85rem;background:rgba(255,255,255,.04)}
+  .feature-card h3{font-size:.85rem;font-weight:700;margin-bottom:.3rem;letter-spacing:-.01em;color:var(--text)}
+  .feature-card p{font-size:.78rem;color:var(--text-dim);line-height:1.55}
 
   /* ── Signals table ── */
-  .signals-table{width:100%;border-collapse:collapse;font-size:.85rem}
-  .signals-table thead{background:var(--surface)}
-  .signals-table th{text-align:left;padding:.85rem 1rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);font-weight:600;border-bottom:1px solid var(--border)}
-  .signals-table td{padding:.85rem 1rem;border-bottom:1px solid var(--border);vertical-align:middle}
-  .signals-table tbody tr{transition:background .15s}
-  .signals-table tbody tr:hover{background:var(--surface)}
-  .signal-badge{display:inline-block;padding:.25rem .65rem;border-radius:6px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
-  .signal-badge.long{background:var(--long-bg);color:var(--green)}
-  .signal-badge.short{background:var(--short-bg);color:var(--red)}
-  .grade-badge{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:6px;font-size:.72rem;font-weight:800}
-  .grade-badge.a{background:rgba(0,232,123,.12);color:var(--green)}
-  .grade-badge.b{background:rgba(0,212,255,.12);color:var(--accent)}
-  .pattern-tag{display:inline-block;padding:.2rem .5rem;border-radius:4px;font-size:.68rem;background:var(--surface2);color:var(--text-mono);font-weight:500}
+  .signals-table{width:100%;border-collapse:collapse;font-size:.82rem}
+  .signals-table thead{background:var(--surface2)}
+  .signals-table th{text-align:left;padding:.65rem .9rem;font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim);font-weight:700;border-bottom:1px solid var(--border);font-family:var(--mono)}
+  .signals-table td{padding:.7rem .9rem;border-bottom:1px solid var(--border);vertical-align:middle;font-family:var(--mono)}
+  .signals-table td:first-child{font-family:var(--mono);font-weight:700}
+  .signals-table tbody tr{transition:background .1s}
+  .signals-table tbody tr:hover{background:rgba(255,255,255,.02)}
+  .signal-badge{display:inline-block;padding:.2rem .55rem;border-radius:2px;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-family:var(--mono)}
+  .signal-badge.long{background:var(--long-bg);color:var(--green);border:1px solid rgba(0,200,83,.2)}
+  .signal-badge.short{background:var(--short-bg);color:var(--red);border:1px solid rgba(255,23,68,.2)}
+  .signal-badge.setup{background:var(--setup-bg);color:var(--yellow);border:1px solid rgba(255,193,7,.2)}
+  .grade-badge{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:2px;font-size:.68rem;font-weight:800;font-family:var(--mono)}
+  .grade-badge.a{background:rgba(0,200,83,.1);color:var(--green);border:1px solid rgba(0,200,83,.2)}
+  .grade-badge.b{background:rgba(0,196,240,.1);color:var(--accent);border:1px solid rgba(0,196,240,.2)}
+  .pattern-tag{display:inline-block;padding:.15rem .45rem;border-radius:2px;font-size:.65rem;background:rgba(255,255,255,.04);color:var(--text-mono);font-weight:500;border:1px solid var(--border)}
 
   /* ── Open positions ── */
-  .positions-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}
-  .position-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;display:flex;flex-direction:column;gap:.75rem}
+  .positions-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;border:1px solid var(--border);border-radius:4px;overflow:hidden}
+  .position-card{background:var(--surface);border-right:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.1rem 1.25rem;display:flex;flex-direction:column;gap:.6rem}
   .position-card .pos-header{display:flex;justify-content:space-between;align-items:center}
-  .position-card .pos-ticker{font-size:1.15rem;font-weight:800;letter-spacing:-.01em}
-  .position-card .pos-type{font-size:.7rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.04em}
-  .position-card .pos-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;font-size:.78rem}
-  .position-card .pos-level{text-align:center;padding:.5rem;border-radius:8px;background:var(--surface2)}
-  .position-card .pos-level .val{font-weight:700;font-size:.85rem}
-  .position-card .pos-level .lbl{font-size:.65rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.04em;margin-top:.15rem}
-  .position-card .pos-meta{display:flex;justify-content:space-between;font-size:.75rem;color:var(--text-dim)}
+  .position-card .pos-ticker{font-size:1rem;font-weight:700;letter-spacing:.02em;font-family:var(--mono)}
+  .position-card .pos-type{font-size:.65rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.06em;font-family:var(--mono)}
+  .position-card .pos-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;font-size:.75rem}
+  .position-card .pos-level{text-align:center;padding:.4rem;border-radius:2px;background:rgba(255,255,255,.03);border:1px solid var(--border)}
+  .position-card .pos-level .val{font-weight:700;font-size:.8rem;font-family:var(--mono)}
+  .position-card .pos-level .lbl{font-size:.6rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.06em;margin-top:.12rem}
+  .position-card .pos-meta{display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-dim);font-family:var(--mono)}
 
   /* ── Performance ── */
-  .perf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}
-  .perf-row{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem 1.5rem;display:flex;justify-content:space-between;align-items:center;transition:border-color .2s}
-  .perf-row:hover{border-color:rgba(0,212,255,.2)}
-  .perf-row .ticker-info{display:flex;align-items:center;gap:.75rem}
-  .perf-row .ticker-name{font-weight:700;font-size:.95rem}
-  .perf-row .ticker-detail{font-size:.75rem;color:var(--text-dim)}
-  .perf-row .pnl{font-weight:800;font-size:1.05rem}
+  .perf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;border:1px solid var(--border);border-radius:4px;overflow:hidden}
+  .perf-row{background:var(--surface);border-right:1px solid var(--border);border-bottom:1px solid var(--border);padding:1rem 1.25rem;display:flex;justify-content:space-between;align-items:center}
+  .perf-row:hover{background:var(--surface2)}
+  .perf-row .ticker-info{display:flex;align-items:center;gap:.65rem}
+  .perf-row .ticker-name{font-weight:700;font-size:.88rem;font-family:var(--mono)}
+  .perf-row .ticker-detail{font-size:.7rem;color:var(--text-dim);font-family:var(--mono)}
+  .perf-row .pnl{font-weight:700;font-size:.95rem;font-family:var(--mono)}
   .perf-row .pnl.pos{color:var(--green)}
   .perf-row .pnl.neg{color:var(--red)}
-  .perf-row .exit-reason{font-size:.7rem;color:var(--text-dim);margin-top:.1rem;text-align:right}
+  .perf-row .exit-reason{font-size:.65rem;color:var(--text-dim);margin-top:.1rem;text-align:right;text-transform:uppercase;letter-spacing:.04em;font-family:var(--mono)}
 
   /* ── How it works ── */
-  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;position:relative}
-  .flow-step{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.75rem 1.25rem;text-align:center;position:relative}
-  .flow-step .step-num{width:28px;height:28px;border-radius:50%;background:var(--accent-glow);color:var(--accent);display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;margin-bottom:1rem}
-  .flow-step h3{font-size:.9rem;font-weight:700;margin-bottom:.4rem}
-  .flow-step p{font-size:.8rem;color:var(--text-dim);line-height:1.5}
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;border:1px solid var(--border);border-radius:4px;overflow:hidden;position:relative}
+  .flow-step{background:var(--surface);border-right:1px solid var(--border);padding:1.5rem 1.1rem;text-align:left;position:relative}
+  .flow-step:last-child{border-right:none}
+  .flow-step .step-num{display:inline-block;font-size:.65rem;font-weight:800;font-family:var(--mono);color:var(--accent);letter-spacing:.08em;margin-bottom:.75rem;text-transform:uppercase}
+  .flow-step h3{font-size:.83rem;font-weight:700;margin-bottom:.3rem;color:var(--text)}
+  .flow-step p{font-size:.76rem;color:var(--text-dim);line-height:1.55}
 
   /* ── CTA ── */
-  .cta-section{text-align:center;padding:5rem 2rem;position:relative}
-  .cta-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(0,212,255,.06),transparent 70%);pointer-events:none}
-  .cta-btn{display:inline-block;background:linear-gradient(135deg,var(--accent),#0066ff);color:#fff;padding:.85rem 2.5rem;border-radius:10px;font-size:.95rem;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s;position:relative;z-index:1}
-  .cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,212,255,.25)}
-  .cta-note{font-size:.78rem;color:var(--text-dim);margin-top:1rem;position:relative;z-index:1}
+  .cta-section{text-align:center;padding:4rem 2rem;position:relative;border-top:1px solid var(--border)}
+  .cta-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:300px;background:radial-gradient(ellipse,rgba(0,196,240,.03),transparent 70%);pointer-events:none}
+  .cta-btn{display:inline-block;background:var(--accent);color:#000;padding:.75rem 2rem;border-radius:3px;font-size:.8rem;font-weight:700;text-decoration:none;transition:opacity .15s;position:relative;z-index:1;letter-spacing:.04em;text-transform:uppercase;font-family:var(--mono)}
+  .cta-btn:hover{opacity:.85}
+  .cta-note{font-size:.72rem;color:var(--text-dim);margin-top:.85rem;position:relative;z-index:1;letter-spacing:.02em}
 
   /* ── Footer ── */
-  footer{border-top:1px solid var(--border);padding:3rem 2rem;text-align:center;color:var(--text-dim);font-size:.78rem;max-width:800px;margin:0 auto}
-  footer a{color:var(--accent);text-decoration:none}
-  footer .disclaimer{margin-top:1.5rem;font-size:.68rem;color:#444;line-height:1.6}
+  footer{background:#080810;border-top:1px solid var(--border);padding:1.5rem 2rem;text-align:center;color:var(--text-dim);font-size:.68rem}
+  footer .firm-footer{text-transform:uppercase;letter-spacing:.08em;font-family:var(--mono);color:var(--text-dim)}
+  footer .firm-footer span{margin:0 .6rem;opacity:.4}
+  footer a{color:var(--text-dim);text-decoration:none}
+  footer .disclaimer{margin-top:.75rem;font-size:.62rem;color:#3a3d4e;line-height:1.7}
+
+  /* ── Market Intelligence strip ── */
+  .market-intel{border:1px solid var(--border);border-radius:4px;overflow:hidden;margin-bottom:1.5rem}
+  .market-intel-header{background:var(--surface2);padding:.4rem 1rem;font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);font-family:var(--mono);border-bottom:1px solid var(--border)}
+  .market-intel-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+  .market-intel-cell{padding:.85rem 1rem;border-right:1px solid var(--border);background:var(--surface)}
+  .market-intel-cell:last-child{border-right:none}
+  .market-intel-cell .mi-label{font-size:.6rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);font-family:var(--mono);margin-bottom:.3rem}
+  .market-intel-cell .mi-value{font-size:.82rem;font-weight:700;font-family:var(--mono);display:flex;align-items:center;gap:.35rem}
+  .mi-dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex-shrink:0}
+  .mi-dot.green{background:var(--green)}
+  .mi-dot.red{background:var(--red)}
+  .mi-dot.yellow{background:var(--yellow)}
+  .mi-dot.cyan{background:var(--accent)}
 
   /* ── Responsive ── */
   @media(max-width:900px){
@@ -149,51 +201,73 @@
   .text-yellow{color:var(--yellow)}
   .text-dim{color:var(--text-dim)}
   .overflow-x{overflow-x:auto}
+
+  /* ── Skeleton loading ── */
+  .skeleton-row td { padding: 0.6rem 1rem; }
+  .skeleton-bar { height: 18px; border-radius: 4px; background: linear-gradient(90deg, var(--surface) 25%, var(--surface2) 50%, var(--surface) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+  /* ── Data timestamp ── */
+  .data-timestamp { font-size: .72rem; color: var(--text-dim); font-family: monospace; margin-left: 0.75rem; font-weight: 400; }
+
+  /* ── Positions table ── */
+  #positions-table{width:100%;border-collapse:collapse;font-size:.82rem}
+  #positions-table thead{background:var(--surface2)}
+  #positions-table th{text-align:left;padding:.65rem .9rem;font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim);font-weight:700;border-bottom:1px solid var(--border);font-family:var(--mono)}
+  #positions-table td{padding:.7rem .9rem;border-bottom:1px solid var(--border);vertical-align:middle;font-family:var(--mono)}
+  #positions-table tbody tr{transition:background .1s}
+  #positions-table tbody tr:hover{background:rgba(255,255,255,.02)}
 </style>
 </head>
 <body>
+
+<!-- Fix 9: error banner -->
+<div id="data-error-banner" class="data-error-banner">Data refresh failed — showing cached data</div>
 
 <!-- Nav -->
 <nav>
   <div class="logo">
     <div class="logo-mark">K</div>
-    Kephlex Intelligence
+    Kephlex
   </div>
   <div class="nav-links">
     <a href="#signals">Signals</a>
     <a href="#positions">Positions</a>
     <a href="#performance">Performance</a>
-    <a href="#features">Features</a>
-    <a href="#how">How It Works</a>
+    <div class="nav-divider"></div>
+    <a href="#features">Research</a>
+    <a href="#market-intelligence">Intelligence</a>
+    <div class="nav-divider"></div>
+    <span id="nav-refresh-time" style="font-size:.65rem;color:var(--text-dim);font-family:var(--mono);letter-spacing:.03em;"></span>
   </div>
 </nav>
 
 <!-- Hero -->
 <section class="hero">
   <div class="status-bar">
-    <span class="status-pill live">LIVE</span>
-    <span class="status-pill regime">REGIME: NEUTRAL</span>
-    <span class="status-pill fear">F&amp;G: 14 &mdash; Extreme Fear</span>
-    <span class="status-pill btc">BTC: $71,124 &mdash; Stage 2</span>
+    <span id="pill-live" class="status-pill live">LIVE</span>
+    <span id="pill-regime" class="status-pill regime">REGIME: NEUTRAL</span>
+    <span id="pill-fg" class="status-pill fear">F&amp;G: 14 &mdash; EXTREME FEAR</span>
+    <span id="pill-btc" class="status-pill btc">BTC: $71,124 &mdash; STAGE 2</span>
   </div>
-  <h1>Kephlex <span>Intelligence</span></h1>
-  <p class="tagline">Institutional-grade signal generation for active traders</p>
+  <h1>Institutional <span class="hl">Signal Intelligence</span></h1>
+  <p class="tagline">Multi-source signal confluence across 80+ instruments. Regime-aware. Conviction-weighted. Proprietary.</p>
 
   <div class="stats-bar">
     <div class="stat-card">
-      <div class="number green mono">83.3%</div>
+      <div id="stat-winrate" class="number green mono">83.3%</div>
       <div class="label">Win Rate (Live)</div>
     </div>
     <div class="stat-card">
-      <div class="number accent mono">19</div>
+      <div id="stat-trades" class="number accent mono">19</div>
       <div class="label">Total Trades</div>
     </div>
     <div class="stat-card">
-      <div class="number green mono">+16.5%</div>
+      <div id="stat-pnl" class="number green mono">+16.5%</div>
       <div class="label">Cumulative P&amp;L</div>
     </div>
     <div class="stat-card">
-      <div class="number yellow mono">80</div>
+      <div id="stat-tickers" class="number yellow mono">80</div>
       <div class="label">Tickers Scanned</div>
     </div>
   </div>
@@ -202,113 +276,60 @@
 <!-- Top Signals -->
 <section id="signals">
   <div class="divider"></div>
-  <div class="section-label">Live Intelligence</div>
-  <h2 class="section-title">Top Signals</h2>
-  <p class="section-subtitle">High-conviction signals from the latest brain scan. Grade A/B only. Updated April 9, 2026.</p>
+  <div class="section-label">Active Signals</div>
+  <h2 class="section-title">Signal Board<span id="signals-updated" class="data-timestamp"></span></h2>
+  <p id="signals-subtitle" class="section-subtitle">High-conviction signals from the current scan cycle. Grade A/B conviction threshold.</p>
 
   <div class="overflow-x">
   <table class="signals-table">
     <thead>
       <tr>
-        <th>Ticker</th>
-        <th>Signal</th>
+        <th>Instrument</th>
+        <th>Rating</th>
         <th>Grade</th>
-        <th>Confidence</th>
+        <th>Conviction</th>
         <th>Entry</th>
         <th>Stop</th>
         <th>Target</th>
-        <th>R:R</th>
-        <th>Pattern</th>
+        <th>R/R</th>
+        <th>Setup</th>
         <th>Stage</th>
       </tr>
     </thead>
-    <tbody>
-      <tr>
-        <td><strong class="mono">BKSY</strong></td>
-        <td><span class="signal-badge long">Strong Long</span></td>
-        <td><span class="grade-badge a">A</span></td>
-        <td class="mono">84</td>
-        <td class="mono">$33.41</td>
-        <td class="mono text-red">$27.86</td>
-        <td class="mono text-green">$44.52</td>
-        <td class="mono">2.0</td>
-        <td><span class="pattern-tag">BULL FLAG</span></td>
-        <td class="text-dim">Advancing</td>
-      </tr>
-      <tr>
-        <td><strong class="mono">TSEM</strong></td>
-        <td><span class="signal-badge long">Strong Long</span></td>
-        <td><span class="grade-badge a">A</span></td>
-        <td class="mono">84</td>
-        <td class="mono">$203.68</td>
-        <td class="mono text-red">$178.00</td>
-        <td class="mono text-green">$255.04</td>
-        <td class="mono">2.0</td>
-        <td><span class="pattern-tag">CUP &amp; HANDLE</span></td>
-        <td class="text-dim">Advancing</td>
-      </tr>
-      <tr>
-        <td><strong class="mono">LWLG</strong></td>
-        <td><span class="signal-badge long">Strong Long</span></td>
-        <td><span class="grade-badge a">A</span></td>
-        <td class="mono">84</td>
-        <td class="mono">$8.39</td>
-        <td class="mono text-red">$7.00</td>
-        <td class="mono text-green">$11.18</td>
-        <td class="mono">2.0</td>
-        <td><span class="pattern-tag">&mdash;</span></td>
-        <td class="text-dim">Advancing</td>
-      </tr>
-      <tr>
-        <td><strong class="mono">GEV</strong></td>
-        <td><span class="signal-badge long">Strong Long</span></td>
-        <td><span class="grade-badge a">A</span></td>
-        <td class="mono">82</td>
-        <td class="mono">$936.07</td>
-        <td class="mono text-red">$866.45</td>
-        <td class="mono text-green">$1,075.31</td>
-        <td class="mono">2.0</td>
-        <td><span class="pattern-tag">CUP &amp; HANDLE</span></td>
-        <td class="text-dim">Advancing</td>
-      </tr>
-      <tr>
-        <td><strong class="mono">MOB</strong></td>
-        <td><span class="signal-badge short">Strong Short</span></td>
-        <td><span class="grade-badge a">A</span></td>
-        <td class="mono">82</td>
-        <td class="mono">$4.88</td>
-        <td class="mono text-red">$5.84</td>
-        <td class="mono text-green">$2.97</td>
-        <td class="mono">2.0</td>
-        <td><span class="pattern-tag">&mdash;</span></td>
-        <td class="text-dim">Declining</td>
-      </tr>
-      <tr>
-        <td><strong class="mono">SNDK</strong></td>
-        <td><span class="signal-badge long">Strong Long</span></td>
-        <td><span class="grade-badge a">A</span></td>
-        <td class="mono">82</td>
-        <td class="mono">$780.90</td>
-        <td class="mono text-red">$681.93</td>
-        <td class="mono text-green">$978.84</td>
-        <td class="mono">2.0</td>
-        <td><span class="pattern-tag">CUP &amp; HANDLE</span></td>
-        <td class="text-dim">Advancing</td>
-      </tr>
-      <tr>
-        <td><strong class="mono">EWY</strong></td>
-        <td><span class="signal-badge long">Strong Long</span></td>
-        <td><span class="grade-badge a">A</span></td>
-        <td class="mono">82</td>
-        <td class="mono">$140.07</td>
-        <td class="mono text-red">$129.18</td>
-        <td class="mono text-green">$161.85</td>
-        <td class="mono">2.0</td>
-        <td><span class="pattern-tag">&mdash;</span></td>
-        <td class="text-dim">Advancing</td>
-      </tr>
+    <tbody id="signals-tbody">
+      <tr class="skeleton-row"><td colspan="10"><div class="skeleton-bar"></div></td></tr>
+      <tr class="skeleton-row"><td colspan="10"><div class="skeleton-bar"></div></td></tr>
+      <tr class="skeleton-row"><td colspan="10"><div class="skeleton-bar"></div></td></tr>
     </tbody>
   </table>
+  </div>
+</section>
+
+<!-- Market Intelligence -->
+<section id="market-intelligence">
+  <div class="divider"></div>
+  <div class="section-label">Macro Context</div>
+  <h2 class="section-title">Market Intelligence</h2>
+  <div class="market-intel">
+    <div class="market-intel-header">KEPHLEX CAPITAL RESEARCH &mdash; MARKET SUMMARY STRIP</div>
+    <div class="market-intel-grid">
+      <div class="market-intel-cell">
+        <div class="mi-label">Market Regime</div>
+        <div class="mi-value" id="mi-regime"><span class="mi-dot red"></span><span id="mi-regime-text">BEAR CRISIS</span></div>
+      </div>
+      <div class="market-intel-cell">
+        <div class="mi-label">Fear &amp; Greed</div>
+        <div class="mi-value" id="mi-fg"><span class="mi-dot red"></span><span id="mi-fg-text">14 &mdash; EXT FEAR</span></div>
+      </div>
+      <div class="market-intel-cell">
+        <div class="mi-label">BTC Stage</div>
+        <div class="mi-value" id="mi-btc"><span class="mi-dot yellow"></span><span id="mi-btc-text">Stage 2 &#x25B2;</span></div>
+      </div>
+      <div class="market-intel-cell">
+        <div class="mi-label">Alt Season Phase</div>
+        <div class="mi-value" id="mi-alt"><span class="mi-dot cyan"></span><span id="mi-alt-text">BTC Dominance</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -317,298 +338,44 @@
   <div class="divider"></div>
   <div class="section-label">Paper Portfolio</div>
   <h2 class="section-title">Open Positions</h2>
-  <p class="section-subtitle">12 stock positions + 1 options overlay. $1,000 per position. Bankroll: $1,421.67</p>
+  <p id="positions-subtitle" class="section-subtitle">Active paper positions, ranked by conviction. $1,000 notional per position.</p>
 
-  <div class="positions-grid">
-    <div class="position-card">
-      <div class="pos-header">
-        <div>
-          <div class="pos-ticker">GEV</div>
-          <div class="pos-type">Stock &middot; Long</div>
-        </div>
-        <span class="signal-badge long">Long Bias</span>
-      </div>
-      <div class="pos-levels">
-        <div class="pos-level"><div class="val">$897.36</div><div class="lbl">Entry</div></div>
-        <div class="pos-level"><div class="val text-red">$829.97</div><div class="lbl">Stop</div></div>
-        <div class="pos-level"><div class="val text-green">$1,032.15</div><div class="lbl">Target</div></div>
-      </div>
-      <div class="pos-meta"><span>Conf: 82 | Stage 2</span><span>Trend: 85</span></div>
-    </div>
-
-    <div class="position-card">
-      <div class="pos-header">
-        <div>
-          <div class="pos-ticker">BKSY</div>
-          <div class="pos-type">Stock &middot; Long</div>
-        </div>
-        <span class="signal-badge long">Long Bias</span>
-      </div>
-      <div class="pos-levels">
-        <div class="pos-level"><div class="val">$30.93</div><div class="lbl">Entry</div></div>
-        <div class="pos-level"><div class="val text-red">$25.79</div><div class="lbl">Stop</div></div>
-        <div class="pos-level"><div class="val text-green">$41.21</div><div class="lbl">Target</div></div>
-      </div>
-      <div class="pos-meta"><span>Conf: 84 | Stage 2</span><span>Trend: 84</span></div>
-    </div>
-
-    <div class="position-card">
-      <div class="pos-header">
-        <div>
-          <div class="pos-ticker">TSEM</div>
-          <div class="pos-type">Stock &middot; Long</div>
-        </div>
-        <span class="signal-badge long">Strong Long</span>
-      </div>
-      <div class="pos-levels">
-        <div class="pos-level"><div class="val">$189.85</div><div class="lbl">Entry</div></div>
-        <div class="pos-level"><div class="val text-red">$165.42</div><div class="lbl">Stop</div></div>
-        <div class="pos-level"><div class="val text-green">$238.72</div><div class="lbl">Target</div></div>
-      </div>
-      <div class="pos-meta"><span>Conf: 84 | Stage 2</span><span>Trend: 85</span></div>
-    </div>
-
-    <div class="position-card">
-      <div class="pos-header">
-        <div>
-          <div class="pos-ticker">DOCN</div>
-          <div class="pos-type">Stock &middot; Long</div>
-        </div>
-        <span class="signal-badge long">Long Bias</span>
-      </div>
-      <div class="pos-levels">
-        <div class="pos-level"><div class="val">$87.07</div><div class="lbl">Entry</div></div>
-        <div class="pos-level"><div class="val text-red">$76.76</div><div class="lbl">Stop</div></div>
-        <div class="pos-level"><div class="val text-green">$107.69</div><div class="lbl">Target</div></div>
-      </div>
-      <div class="pos-meta"><span>Conf: 84 | Stage 2</span><span>Trend: 88</span></div>
-    </div>
-
-    <div class="position-card">
-      <div class="pos-header">
-        <div>
-          <div class="pos-ticker">LWLG</div>
-          <div class="pos-type">Stock &middot; Long</div>
-        </div>
-        <span class="signal-badge long">Long Bias</span>
-      </div>
-      <div class="pos-levels">
-        <div class="pos-level"><div class="val">$7.87</div><div class="lbl">Entry</div></div>
-        <div class="pos-level"><div class="val text-red">$6.46</div><div class="lbl">Stop</div></div>
-        <div class="pos-level"><div class="val text-green">$10.69</div><div class="lbl">Target</div></div>
-      </div>
-      <div class="pos-meta"><span>Conf: 80 | Stage 2</span><span>Trend: 92</span></div>
-    </div>
-
-    <div class="position-card">
-      <div class="pos-header">
-        <div>
-          <div class="pos-ticker">MOB</div>
-          <div class="pos-type">Stock &middot; Short</div>
-        </div>
-        <span class="signal-badge short">Short Bias</span>
-      </div>
-      <div class="pos-levels">
-        <div class="pos-level"><div class="val">$4.86</div><div class="lbl">Entry</div></div>
-        <div class="pos-level"><div class="val text-red">$5.82</div><div class="lbl">Stop</div></div>
-        <div class="pos-level"><div class="val text-green">$2.95</div><div class="lbl">Target</div></div>
-      </div>
-      <div class="pos-meta"><span>Conf: 82 | Stage 4</span><span>Trend: 25</span></div>
-    </div>
-
-    <div class="position-card">
-      <div class="pos-header">
-        <div>
-          <div class="pos-ticker">XRP</div>
-          <div class="pos-type">Crypto &middot; Short</div>
-        </div>
-        <span class="signal-badge short">Short Bias</span>
-      </div>
-      <div class="pos-levels">
-        <div class="pos-level"><div class="val">$1.35</div><div class="lbl">Entry</div></div>
-        <div class="pos-level"><div class="val text-red">$1.37</div><div class="lbl">Stop</div></div>
-        <div class="pos-level"><div class="val text-green">$1.32</div><div class="lbl">Target</div></div>
-      </div>
-      <div class="pos-meta"><span>Conf: 84 | Stage 4</span><span>Trend: 21</span></div>
-    </div>
-
-    <div class="position-card">
-      <div class="pos-header">
-        <div>
-          <div class="pos-ticker">SOL</div>
-          <div class="pos-type">Crypto &middot; Short</div>
-        </div>
-        <span class="signal-badge short">Short Bias</span>
-      </div>
-      <div class="pos-levels">
-        <div class="pos-level"><div class="val">$82.04</div><div class="lbl">Entry</div></div>
-        <div class="pos-level"><div class="val text-red">$86.39</div><div class="lbl">Stop</div></div>
-        <div class="pos-level"><div class="val text-green">$73.33</div><div class="lbl">Target</div></div>
-      </div>
-      <div class="pos-meta"><span>Conf: 84 | Stage 4</span><span>Trend: 19</span></div>
-    </div>
-
-    <div class="position-card">
-      <div class="pos-header">
-        <div>
-          <div class="pos-ticker">OPTX</div>
-          <div class="pos-type">Stock &middot; Long</div>
-        </div>
-        <span class="signal-badge long">Long Bias</span>
-      </div>
-      <div class="pos-levels">
-        <div class="pos-level"><div class="val">$9.43</div><div class="lbl">Entry</div></div>
-        <div class="pos-level"><div class="val text-red">$8.04</div><div class="lbl">Stop</div></div>
-        <div class="pos-level"><div class="val text-green">$12.22</div><div class="lbl">Target</div></div>
-      </div>
-      <div class="pos-meta"><span>Conf: 84 | Stage 2</span><span>Trend: 81</span></div>
-    </div>
-
-    <div class="position-card">
-      <div class="pos-header">
-        <div>
-          <div class="pos-ticker">SNDK</div>
-          <div class="pos-type">Stock &middot; Long</div>
-        </div>
-        <span class="signal-badge long">Strong Long</span>
-      </div>
-      <div class="pos-levels">
-        <div class="pos-level"><div class="val">$780.90</div><div class="lbl">Entry</div></div>
-        <div class="pos-level"><div class="val text-red">$681.93</div><div class="lbl">Stop</div></div>
-        <div class="pos-level"><div class="val text-green">$978.84</div><div class="lbl">Target</div></div>
-      </div>
-      <div class="pos-meta"><span>Conf: 82 | Stage 2</span><span>Trend: 86</span></div>
-    </div>
-
-    <div class="position-card">
-      <div class="pos-header">
-        <div>
-          <div class="pos-ticker">EWY</div>
-          <div class="pos-type">Stock &middot; Long</div>
-        </div>
-        <span class="signal-badge long">Strong Long</span>
-      </div>
-      <div class="pos-levels">
-        <div class="pos-level"><div class="val">$140.07</div><div class="lbl">Entry</div></div>
-        <div class="pos-level"><div class="val text-red">$129.18</div><div class="lbl">Stop</div></div>
-        <div class="pos-level"><div class="val text-green">$161.85</div><div class="lbl">Target</div></div>
-      </div>
-      <div class="pos-meta"><span>Conf: 82 | Stage 2</span><span>Trend: 70</span></div>
-    </div>
-
-    <div class="position-card">
-      <div class="pos-header">
-        <div>
-          <div class="pos-ticker">NOW</div>
-          <div class="pos-type">Stock &middot; Short</div>
-        </div>
-        <span class="signal-badge short">Short Bias</span>
-      </div>
-      <div class="pos-levels">
-        <div class="pos-level"><div class="val">$102.92</div><div class="lbl">Entry</div></div>
-        <div class="pos-level"><div class="val text-red">$109.94</div><div class="lbl">Stop</div></div>
-        <div class="pos-level"><div class="val text-green">$88.89</div><div class="lbl">Target</div></div>
-      </div>
-      <div class="pos-meta"><span>Conf: 82 | Stage 4</span><span>Trend: 25</span></div>
-    </div>
+  <div class="table-wrap overflow-x">
+  <table id="positions-table">
+    <thead>
+      <tr>
+        <th>Instrument</th><th>Rating</th><th>Conviction</th><th>Entry</th><th>Stop</th><th>Target</th><th>R:R</th>
+      </tr>
+    </thead>
+    <tbody id="positions-tbody">
+      <tr class="skeleton-row"><td colspan="7"><div class="skeleton-bar"></div></td></tr>
+      <tr class="skeleton-row"><td colspan="7"><div class="skeleton-bar"></div></td></tr>
+      <tr class="skeleton-row"><td colspan="7"><div class="skeleton-bar"></div></td></tr>
+    </tbody>
+  </table>
   </div>
 </section>
 
 <!-- Closed Trades / Performance -->
 <section id="performance">
   <div class="divider"></div>
-  <div class="section-label">Track Record</div>
+  <div class="section-label">Performance Record</div>
   <h2 class="section-title">Closed Trades</h2>
-  <p class="section-subtitle">6 closed trades: 5 wins, 1 loss. Average win: +4.60%. Average loss: -6.47%. All paper-tracked with real prices.</p>
+  <p id="closed-subtitle" class="section-subtitle">Forward-tested positions tracked at real market prices.</p>
 
-  <div class="perf-grid">
-    <div class="perf-row">
-      <div class="ticker-info">
-        <span class="signal-badge long" style="font-size:.65rem;padding:.2rem .5rem">LONG</span>
-        <div>
-          <div class="ticker-name">GLW</div>
-          <div class="ticker-detail">$146.50 &rarr; $163.14</div>
-        </div>
-      </div>
-      <div style="text-align:right">
-        <div class="pnl pos mono">+11.36%</div>
-        <div class="exit-reason">TARGET HIT</div>
-      </div>
-    </div>
-    <div class="perf-row">
-      <div class="ticker-info">
-        <span class="signal-badge short" style="font-size:.65rem;padding:.2rem .5rem">SHORT</span>
-        <div>
-          <div class="ticker-name">TSLA</div>
-          <div class="ticker-detail">$352.82 &rarr; $338.79</div>
-        </div>
-      </div>
-      <div style="text-align:right">
-        <div class="pnl pos mono">+3.98%</div>
-        <div class="exit-reason">DOTS RED BELOW TRACK</div>
-      </div>
-    </div>
-    <div class="perf-row">
-      <div class="ticker-info">
-        <span class="signal-badge short" style="font-size:.65rem;padding:.2rem .5rem">SHORT</span>
-        <div>
-          <div class="ticker-name">SOL</div>
-          <div class="ticker-detail">$82.04 &rarr; $78.92</div>
-        </div>
-      </div>
-      <div style="text-align:right">
-        <div class="pnl pos mono">+3.80%</div>
-        <div class="exit-reason">DOTS RED BELOW TRACK</div>
-      </div>
-    </div>
-    <div class="perf-row">
-      <div class="ticker-info">
-        <span class="signal-badge short" style="font-size:.65rem;padding:.2rem .5rem">SHORT</span>
-        <div>
-          <div class="ticker-name">NOW</div>
-          <div class="ticker-detail">$102.92 &rarr; $100.38</div>
-        </div>
-      </div>
-      <div style="text-align:right">
-        <div class="pnl pos mono">+2.47%</div>
-        <div class="exit-reason">DOTS RED BELOW TRACK</div>
-      </div>
-    </div>
-    <div class="perf-row">
-      <div class="ticker-info">
-        <span class="signal-badge short" style="font-size:.65rem;padding:.2rem .5rem">SHORT</span>
-        <div>
-          <div class="ticker-name">DDOG</div>
-          <div class="ticker-detail">$116.50 &rarr; $114.89</div>
-        </div>
-      </div>
-      <div style="text-align:right">
-        <div class="pnl pos mono">+1.38%</div>
-        <div class="exit-reason">DOTS RED BELOW TRACK</div>
-      </div>
-    </div>
-    <div class="perf-row">
-      <div class="ticker-info">
-        <span class="signal-badge long" style="font-size:.65rem;padding:.2rem .5rem">LONG</span>
-        <div>
-          <div class="ticker-name">OPTX</div>
-          <div class="ticker-detail">$9.43 &rarr; $8.82</div>
-        </div>
-      </div>
-      <div style="text-align:right">
-        <div class="pnl neg mono">-6.47%</div>
-        <div class="exit-reason">EMERGENCY BACKSTOP</div>
-      </div>
-    </div>
+  <div id="closed-grid" class="perf-grid">
+    <div class="skeleton-row" style="grid-column:1/-1"><div class="skeleton-bar"></div></div>
+    <div class="skeleton-row" style="grid-column:1/-1"><div class="skeleton-bar"></div></div>
+    <div class="skeleton-row" style="grid-column:1/-1"><div class="skeleton-bar"></div></div>
   </div>
 </section>
 
 <!-- Features -->
 <section id="features">
   <div class="divider"></div>
-  <div class="section-label">Capabilities</div>
-  <h2 class="section-title">What Powers the Signals</h2>
-  <p class="section-subtitle">A multi-layer intelligence stack that generates high-conviction trade ideas.</p>
+  <div class="section-label">Research Methodology</div>
+  <h2 class="section-title">Signal Generation Architecture</h2>
+  <p class="section-subtitle">A multi-layer intelligence stack producing conviction-weighted signals across 80+ instruments.</p>
 
   <div class="features-grid">
     <div class="feature-card">
@@ -659,9 +426,9 @@
 <!-- How It Works -->
 <section id="how">
   <div class="divider"></div>
-  <div class="section-label">Pipeline</div>
-  <h2 class="section-title">How It Works</h2>
-  <p class="section-subtitle">Four stages from raw data to actionable trade alert.</p>
+  <div class="section-label">Execution Pipeline</div>
+  <h2 class="section-title">Signal Generation Process</h2>
+  <p class="section-subtitle">Four-stage pipeline from raw market data to conviction-weighted signal delivery.</p>
 
   <div class="flow">
     <div class="flow-step">
@@ -689,50 +456,347 @@
 
 <!-- CTA -->
 <section class="cta-section">
-  <h2 class="section-title" style="margin-bottom:.5rem">Get Early Access</h2>
-  <p class="section-subtitle" style="margin-bottom:2rem">Kephlex Intelligence is in private beta. Request access to receive live signals.</p>
-  <a href="mailto:access@kephlex.com" class="cta-btn">Request Access</a>
-  <p class="cta-note">Limited to 50 beta users. Signals delivered via Telegram.</p>
+  <div class="section-label" style="margin-bottom:.4rem">Access</div>
+  <h2 class="section-title" style="margin-bottom:.5rem">Request Research Access</h2>
+  <p class="section-subtitle" style="margin-bottom:2rem">Kephlex Capital Research is currently in restricted access. Qualified inquiries welcome.</p>
+  <a href="mailto:access@kephlex.com" class="cta-btn">Submit Inquiry</a>
+  <p class="cta-note">Restricted to qualified participants. Signal delivery via secure Telegram channel.</p>
 </section>
 
 <!-- Footer -->
 <footer>
-  <p><strong style="color:var(--text)">Kephlex Intelligence</strong></p>
-  <p style="margin-top:.5rem">Built in Edmonton, Alberta &middot; Powered by <a href="https://anthropic.com" target="_blank">Anthropic Claude</a></p>
-  <p class="disclaimer">Past performance does not guarantee future results. Paper trading results shown. Live tracking began April 2026. This is not financial advice. Data last updated: April 9, 2026.</p>
+  <p class="firm-footer">Kephlex Capital Research<span>|</span>Proprietary &amp; Confidential<span>|</span>&copy; <span id="footer-year">2026</span></p>
+  <p class="disclaimer">Past performance does not guarantee future results. Paper trading results shown. Live tracking began April 2026. This is not financial advice. For informational purposes only. Not an offer to buy or sell any security.</p>
 </footer>
 
 <script>
-// Live data feed — reads from api/signals.json (written by kephlex-website-sync.py)
-async function loadLiveData() {
-  try {
-    const res = await fetch('api/signals.json?t=' + Date.now());
-    if (!res.ok) return;
-    const d = await res.json();
+// ── Helpers ──────────────────────────────────────────────────────────────────
 
-    // Status pills — skip the first pill (LIVE badge), update regime/fear/btc
-    const pills = document.querySelectorAll('.status-pill');
-    const regime = d.regime;
-    if (regime) {
-      if (regime.market_regime && pills[1]) pills[1].textContent = 'REGIME: ' + regime.market_regime;
-      if (regime.fear_greed && pills[2]) pills[2].textContent = 'F&G: ' + regime.fear_greed;
-      if (regime.btc_price && pills[3]) pills[3].textContent = 'BTC: $' + Number(regime.btc_price).toLocaleString() + (regime.btc_stage ? ' — Stage ' + regime.btc_stage : '');
-    }
+function fmtPrice(val) {
+  if (val == null) return '—';
+  const n = Number(val);
+  if (isNaN(n)) return '—';
+  return '$' + n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+}
 
-    // Stats bar — .number elements in order: win rate, total trades, P&L, tickers scanned
-    const stats = document.querySelectorAll('.stat-card .number');
-    if (d.performance && stats.length >= 4) {
-      if (d.performance.win_rate_pct != null) stats[0].textContent = d.performance.win_rate_pct + '%';
-      if (d.performance.total_trades != null) stats[1].textContent = d.performance.total_trades;
-      if (d.performance.cumulative_pnl_pct != null) stats[2].textContent = (d.performance.cumulative_pnl_pct >= 0 ? '+' : '') + d.performance.cumulative_pnl_pct + '%';
-    }
-    if (d.tickers_scanned != null && stats[3]) stats[3].textContent = d.tickers_scanned;
-  } catch(e) {
-    console.log('Live data unavailable:', e.message);
+function signalBadgeClass(signal) {
+  if (!signal) return 'setup';
+  const s = signal.toUpperCase();
+  if (s.includes('LONG')) return 'long';
+  if (s.includes('SHORT')) return 'short';
+  return 'setup'; // SETUP, WAIT, etc.
+}
+
+function signalBadgeEl(signal) {
+  const cls = signalBadgeClass(signal);
+  return `<span class="signal-badge ${cls}">${signal || '—'}</span>`;
+}
+
+// ── Fix 4: Regime pill color ──────────────────────────────────────────────────
+function applyRegimePill(regime) {
+  const pill = document.getElementById('pill-regime');
+  if (!pill) return;
+  pill.textContent = 'REGIME: ' + regime;
+  // Reset classes
+  pill.className = 'status-pill regime';
+  const r = regime.toUpperCase();
+  if (r === 'BULLISH') pill.classList.add('bullish');
+  else if (r === 'BEARISH') pill.classList.add('bearish');
+  else if (r === 'RISK-OFF') pill.classList.add('risk-off');
+  else if (r === 'CRISIS') pill.classList.add('crisis');
+  // NEUTRAL stays as default cyan
+
+  if (r === 'CRISIS') {
+    document.body.style.setProperty('--border', '#3a1520');
+    document.body.style.setProperty('--surface', '#150a0f');
+  } else {
+    document.body.style.removeProperty('--border');
+    document.body.style.removeProperty('--surface');
   }
 }
+
+// ── Fix 5: F&G pill color + severity label ────────────────────────────────────
+function applyFGPill(fg) {
+  const pill = document.getElementById('pill-fg');
+  if (!pill || fg == null) return;
+  const n = Number(fg);
+  let label, extraClass;
+  if (n <= 25)      { label = 'EXTREME FEAR'; extraClass = ''; }       // red default
+  else if (n <= 45) { label = 'FEAR';         extraClass = 'fear-greed-fear'; }
+  else if (n <= 55) { label = 'NEUTRAL';      extraClass = 'fear-greed-neutral'; }
+  else if (n <= 75) { label = 'GREED';        extraClass = 'fear-greed-greed'; }
+  else              { label = 'EXTREME GREED';extraClass = 'fear-greed-extreme-greed'; }
+  pill.className = 'status-pill fear' + (extraClass ? ' ' + extraClass : '');
+  pill.textContent = 'F\u0026G: ' + n + ' \u2014 ' + label;
+}
+
+// ── Fix 1: Render signals table ───────────────────────────────────────────────
+function renderSignalsTable(signals) {
+  const tbody = document.getElementById('signals-tbody');
+  if (!tbody) return;
+  if (!signals || !signals.length) {
+    tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;padding:2rem;color:var(--text-dim);">No active signals at this time</td></tr>';
+    return;
+  }
+  tbody.innerHTML = signals.map(function(s) {
+    const badgeCls = signalBadgeClass(s.signal);
+    const gradeLower = (s.grade || 'b').toLowerCase();
+    const pattern = s.pattern
+      ? `<span class="pattern-tag">${s.pattern.replace(/_/g,' ')}</span>`
+      : '<span class="pattern-tag">&mdash;</span>';
+    const stage = s.stage_name
+      ? `<span class="text-dim">${s.stage_name.charAt(0).toUpperCase() + s.stage_name.slice(1).toLowerCase()}</span>`
+      : '<span class="text-dim">—</span>';
+    const conf = s.confidence != null ? Number(s.confidence) : null;
+    const confPct = conf != null ? Math.min(100, conf) : 0;
+    const confColor = conf != null ? (conf >= 80 ? 'var(--green)' : conf >= 65 ? 'var(--yellow)' : 'var(--red)') : 'var(--text-dim)';
+    const confCell = conf != null
+      ? `<td><span class="mono">${conf}%</span><div style="height:3px;width:${confPct}%;background:${confColor};border-radius:2px;margin-top:3px;max-width:60px;"></div></td>`
+      : `<td><span class="mono">—</span></td>`;
+    return `<tr>
+      <td><strong class="mono">${s.ticker}</strong></td>
+      <td>${signalBadgeEl(s.signal)}</td>
+      <td><span class="grade-badge ${gradeLower}">${s.grade || '?'}</span></td>
+      ${confCell}
+      <td class="mono">${fmtPrice(s.entry)}</td>
+      <td class="mono text-red">${fmtPrice(s.stop)}</td>
+      <td class="mono text-green">${fmtPrice(s.target)}</td>
+      <td class="mono">${s.rr_ratio != null ? s.rr_ratio : '—'}</td>
+      <td>${pattern}</td>
+      <td>${stage}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ── Fix 2: Render positions grid ──────────────────────────────────────────────
+function renderPositions(positions, stats) {
+  const tbody = document.getElementById('positions-tbody');
+  const subtitle = document.getElementById('positions-subtitle');
+  if (!tbody || !positions) return;
+
+  // Sort by confidence desc, take top 12
+  const sorted = positions.slice().sort(function(a, b) {
+    return (b.confidence || 0) - (a.confidence || 0);
+  }).slice(0, 12);
+
+  const bankroll = (stats && stats.bankroll) ? '$' + Number(stats.bankroll).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) : '';
+  if (subtitle) {
+    subtitle.textContent = sorted.length + ' positions shown (top by confidence).' + (bankroll ? ' Bankroll: ' + bankroll : '');
+  }
+
+  if (!sorted.length) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--text-dim);">No open positions at this time.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = sorted.map(function(p) {
+    const dir = p.direction || (p.signal && p.signal.toUpperCase().includes('LONG') ? 'LONG' : 'SHORT');
+    const rr = (p.entry_price && p.stop && p.target)
+      ? (Math.abs(p.target - p.entry_price) / Math.abs(p.entry_price - p.stop)).toFixed(1)
+      : '—';
+    return `<tr>
+      <td><strong class="mono">${p.ticker}</strong></td>
+      <td>${signalBadgeEl(p.signal)}</td>
+      <td class="mono">${p.confidence != null ? p.confidence + '%' : '—'}</td>
+      <td class="mono">${fmtPrice(p.entry_price)}</td>
+      <td class="mono text-red">${fmtPrice(p.stop)}</td>
+      <td class="mono text-green">${fmtPrice(p.target)}</td>
+      <td class="mono">${rr}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ── Fix 3: Render closed trades ───────────────────────────────────────────────
+function renderClosedTrades(closedTrades, performance) {
+  const grid = document.getElementById('closed-grid');
+  const subtitle = document.getElementById('closed-subtitle');
+
+  // Update subtitle from performance stats
+  if (subtitle && performance) {
+    const ct = performance.closed_trades || 0;
+    const wins = performance.wins || 0;
+    const losses = performance.losses || 0;
+    const avgW = performance.avg_win_pct != null ? '+' + performance.avg_win_pct + '%' : '';
+    const avgL = performance.avg_loss_pct != null ? performance.avg_loss_pct + '%' : '';
+    subtitle.textContent = ct + ' closed trades: ' + wins + ' wins, ' + losses + ' losses.'
+      + (avgW ? ' Average win: ' + avgW + '.' : '')
+      + (avgL ? ' Average loss: ' + avgL + '.' : '')
+      + ' All paper-tracked with real prices.';
+  }
+
+  if (!grid || !closedTrades || !closedTrades.length) return;
+
+  grid.innerHTML = closedTrades.map(function(t) {
+    const pnl = t.realized_pnl_pct;
+    const pnlNum = Number(pnl);
+    const pnlCls = pnlNum >= 0 ? 'pos' : 'neg';
+    const pnlStr = pnl != null ? (pnlNum >= 0 ? '+' : '') + pnlNum.toFixed(2) + '%' : '—';
+    const sig = (t.signal || '').toUpperCase();
+    const dir = sig.includes('LONG') ? 'LONG' : (sig.includes('SHORT') ? 'SHORT' : (sig || '—'));
+    const badgeCls = dir === 'LONG' ? 'long' : 'short';
+    const exitReason = (t.exit_reason || '').toUpperCase() || '—';
+    const closeDate = t.close_date ? ' &middot; ' + t.close_date : '';
+    return `<div class="perf-row">
+      <div class="ticker-info">
+        <span class="signal-badge ${badgeCls}" style="font-size:.65rem;padding:.2rem .5rem">${dir}</span>
+        <div>
+          <div class="ticker-name">${t.ticker || '—'}</div>
+          <div class="ticker-detail">${t.signal || ''}${closeDate}</div>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <div class="pnl ${pnlCls} mono">${pnlStr}</div>
+        <div class="exit-reason">${exitReason}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── Main data loader ──────────────────────────────────────────────────────────
+async function loadLiveData() {
+  const errorBanner = document.getElementById('data-error-banner');
+  const livePill = document.getElementById('pill-live');
+
+  try {
+    const res = await fetch('api/signals.json?t=' + Date.now());
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const d = await res.json();
+
+    // Hide error state, restore LIVE badge
+    if (errorBanner) errorBanner.style.display = 'none';
+    if (livePill) {
+      livePill.textContent = 'LIVE';
+      livePill.className = 'status-pill live';
+    }
+
+    const regime = d.regime;
+    if (regime) {
+      // Fix 4: Regime pill
+      if (regime.market_regime) applyRegimePill(regime.market_regime);
+      // Fix 5: F&G pill
+      if (regime.fear_greed != null) applyFGPill(regime.fear_greed);
+      // BTC pill
+      const btcPill = document.getElementById('pill-btc');
+      if (btcPill && regime.btc_price) {
+        btcPill.textContent = 'BTC: $' + Number(regime.btc_price).toLocaleString() + (regime.btc_stage ? ' \u2014 Stage ' + regime.btc_stage : '');
+      }
+    }
+
+    // Stats bar
+    const perf = d.performance;
+    if (perf) {
+      const wr = document.getElementById('stat-winrate');
+      const tr = document.getElementById('stat-trades');
+      const pl = document.getElementById('stat-pnl');
+      if (wr && perf.win_rate_pct != null) wr.textContent = perf.win_rate_pct + '%';
+      if (tr && perf.total_trades != null) tr.textContent = perf.total_trades;
+      if (pl && perf.cumulative_pnl_pct != null) pl.textContent = (perf.cumulative_pnl_pct >= 0 ? '+' : '') + perf.cumulative_pnl_pct + '%';
+    }
+
+    // Fix 6: tickers_scanned
+    const tkEl = document.getElementById('stat-tickers');
+    if (tkEl && d.tickers_scanned != null) tkEl.textContent = d.tickers_scanned;
+
+    // Fix 4: last_updated timestamp
+    const updatedEl = document.getElementById('signals-updated');
+    if (updatedEl && d.last_updated) {
+      const dt = new Date(d.last_updated);
+      updatedEl.textContent = 'as of ' + dt.toUTCString().replace('GMT', 'UTC');
+    }
+
+    // Fix 4: nav refresh time
+    const navRefresh = document.getElementById('nav-refresh-time');
+    if (navRefresh) {
+      navRefresh.textContent = 'Last refresh: ' + new Date().toLocaleTimeString();
+    }
+
+    // Fix 2: Each render in its own try/catch
+    try { renderSignalsTable(d.top_signals); } catch(e) { console.error('[signals]', e); }
+    try { renderPositions(d.open_positions, perf); } catch(e) { console.error('[positions]', e); }
+    try { renderClosedTrades(d.closed_trades, perf); } catch(e) { console.error('[trades]', e); }
+    try { updateMarketIntel(d); } catch(e) { console.error('[market-intel]', e); }
+
+  } catch(e) {
+    console.warn('Live data unavailable:', e.message);
+    // Fix 9: Show error, dim LIVE badge
+    if (errorBanner) errorBanner.style.display = 'block';
+    if (livePill) {
+      livePill.textContent = 'CACHED';
+      livePill.className = 'status-pill cached';
+    }
+  }
+}
+
+// ── Market Intelligence strip update ──────────────────────────────────────────
+function updateMarketIntel(d) {
+  const regime = d && d.regime;
+  if (!regime) return;
+
+  // Regime
+  const miRegimeText = document.getElementById('mi-regime-text');
+  const miRegime = document.getElementById('mi-regime');
+  if (miRegimeText && regime.market_regime) {
+    miRegimeText.textContent = regime.market_regime.toUpperCase();
+    const dot = miRegime && miRegime.querySelector('.mi-dot');
+    if (dot) {
+      dot.className = 'mi-dot';
+      const r = regime.market_regime.toUpperCase();
+      if (r === 'BULLISH') dot.classList.add('green');
+      else if (r.includes('BEAR') || r.includes('CRISIS')) dot.classList.add('red');
+      else if (r === 'RISK-OFF') dot.classList.add('yellow');
+      else dot.classList.add('cyan');
+    }
+  }
+
+  // F&G
+  const miFgText = document.getElementById('mi-fg-text');
+  const miFg = document.getElementById('mi-fg');
+  if (miFgText && regime.fear_greed != null) {
+    const n = Number(regime.fear_greed);
+    let label;
+    if (n <= 25) label = 'EXT FEAR';
+    else if (n <= 45) label = 'FEAR';
+    else if (n <= 55) label = 'NEUTRAL';
+    else if (n <= 75) label = 'GREED';
+    else label = 'EXT GREED';
+    miFgText.textContent = n + ' \u2014 ' + label;
+    const dot = miFg && miFg.querySelector('.mi-dot');
+    if (dot) {
+      dot.className = 'mi-dot';
+      if (n <= 25) dot.classList.add('red');
+      else if (n <= 45) dot.classList.add('yellow');
+      else if (n <= 55) dot.classList.add('cyan');
+      else dot.classList.add('green');
+    }
+  }
+
+  // BTC
+  const miBtcText = document.getElementById('mi-btc-text');
+  if (miBtcText && regime.btc_stage) {
+    miBtcText.textContent = 'Stage ' + regime.btc_stage + ' \u25B2';
+  }
+
+  // Alt season phase (use btc_dominance if available, else static)
+  const miAltText = document.getElementById('mi-alt-text');
+  if (miAltText) {
+    if (regime.alt_season_phase) {
+      miAltText.textContent = regime.alt_season_phase.toUpperCase();
+    } else if (regime.btc_dominance_pct) {
+      miAltText.textContent = 'BTC DOM ' + Number(regime.btc_dominance_pct).toFixed(0) + '%';
+    }
+  }
+}
+
+// Set footer year
+(function() {
+  const fy = document.getElementById('footer-year');
+  if (fy) fy.textContent = new Date().getFullYear();
+})();
+
+// Fix 10: Capture interval ID and clean up on unload
 loadLiveData();
-setInterval(loadLiveData, 300000); // refresh every 5 min
+const _refreshInterval = setInterval(loadLiveData, 300000);
+window.addEventListener('beforeunload', function() { clearInterval(_refreshInterval); });
 </script>
 
 </body>
