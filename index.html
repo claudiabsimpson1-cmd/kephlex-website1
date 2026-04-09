@@ -43,10 +43,12 @@
   nav .nav-links{display:flex;gap:1.75rem;align-items:center}
   nav a{color:var(--text-dim);text-decoration:none;font-size:.75rem;transition:color .15s;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
   nav a:hover{color:var(--text)}
+  nav a.nav-active{color:var(--text)!important}
+  .new-badge{display:inline-block;background:var(--accent);color:#000;font-size:.52rem;font-weight:800;letter-spacing:.04em;border-radius:2px;padding:.05rem .28rem;margin-left:.3rem;vertical-align:middle;font-family:var(--mono)}
   nav .nav-divider{width:1px;height:14px;background:var(--border)}
 
   /* ── Hero ── */
-  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:7rem 2rem 4rem;position:relative;overflow:hidden}
+  .hero{min-height:65vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:7rem 2rem 3.5rem;position:relative;overflow:hidden}
   .hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:1000px;height:600px;background:radial-gradient(ellipse,rgba(0,196,240,.04) 0%,rgba(0,80,200,.02) 50%,transparent 70%);pointer-events:none}
   .hero::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.012'%3E%3Cpath d='M0 0h1v1H0zm20 0h1v1h-1zM0 20h1v1H0zm20 20h1v1h-1z'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
   .hero h1{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:.6rem;position:relative;z-index:1;color:var(--text)}
@@ -170,6 +172,22 @@
   .mi-dot.yellow{background:var(--yellow)}
   .mi-dot.cyan{background:var(--accent)}
 
+  /* ── Enhancements ── */
+  .ticker-link{color:var(--text);text-decoration:none;font-weight:700;transition:color .1s}
+  .ticker-link:hover{color:var(--accent)}
+  .sortable-th{cursor:pointer;user-select:none;white-space:nowrap}
+  .sortable-th:hover{color:var(--text)}
+  .sort-indicator{margin-left:.25rem;opacity:.5;font-size:.7em}
+  .sort-indicator.active{opacity:1;color:var(--accent)}
+  .refresh-btn{background:transparent;border:1px solid var(--border);color:var(--text-dim);cursor:pointer;padding:.28rem .55rem;border-radius:3px;font-size:.72rem;font-family:var(--mono);letter-spacing:.04em;transition:all .15s;display:inline-flex;align-items:center;gap:.3rem}
+  .refresh-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .refresh-btn.spinning{animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .time-ago-label{font-size:.65rem;color:var(--text-dim);font-family:var(--mono);opacity:.7}
+  #scroll-top-btn{position:fixed;bottom:1.5rem;right:1.5rem;width:38px;height:38px;border-radius:50%;background:var(--surface2);border:1px solid var(--border);color:var(--text-dim);cursor:pointer;font-size:1rem;display:none;align-items:center;justify-content:center;z-index:50;transition:all .2s;-webkit-tap-highlight-color:transparent}
+  #scroll-top-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--surface)}
+  #scroll-top-btn.visible{display:flex}
+
   /* ── Hamburger nav ── */
   .nav-hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;cursor:pointer;background:transparent;border:none;padding:.6rem .5rem;flex-shrink:0;min-width:44px;min-height:44px;-webkit-tap-highlight-color:transparent}
   .nav-hamburger span{display:block;width:22px;height:2px;background:var(--text-dim);border-radius:1px;transition:transform .2s,opacity .2s}
@@ -271,7 +289,9 @@
     <span id="pill-fg" class="status-pill fear">F&amp;G: —</span>
     <span id="pill-btc" class="status-pill btc">BTC: —</span>
     <span id="pill-live" class="status-pill live">● LIVE</span>
+    <button class="refresh-btn" id="refresh-btn" title="Refresh data now">↻ Refresh</button>
   </div>
+  <div style="margin-top:.5rem;position:relative;z-index:1"><span class="time-ago-label" id="time-ago-label"></span></div>
   <h1>Institutional <span class="hl">Signal Intelligence</span></h1>
   <p class="tagline">Multi-source signal confluence across 80+ instruments. Regime-aware. Conviction-weighted. Proprietary.</p>
 
@@ -306,14 +326,14 @@
   <table class="signals-table">
     <thead>
       <tr>
-        <th>Instrument</th>
+        <th class="sortable-th" data-sort="ticker">Instrument <span class="sort-indicator" id="sort-ticker">↕</span></th>
         <th>Rating</th>
-        <th>Grade</th>
-        <th>Conviction</th>
+        <th class="sortable-th" data-sort="grade">Grade <span class="sort-indicator" id="sort-grade">↕</span></th>
+        <th class="sortable-th" data-sort="confidence">Conviction <span class="sort-indicator active" id="sort-confidence">↓</span></th>
         <th>Entry</th>
         <th>Stop</th>
         <th>Target</th>
-        <th>R/R</th>
+        <th class="sortable-th" data-sort="rr_ratio">R/R <span class="sort-indicator" id="sort-rr_ratio">↕</span></th>
         <th>Setup</th>
         <th>Stage</th>
       </tr>
@@ -489,6 +509,8 @@
   <p class="cta-note">Restricted to qualified participants. Signal delivery via secure Telegram channel.</p>
 </section>
 
+<button id="scroll-top-btn" aria-label="Scroll to top" title="Back to top">↑</button>
+
 <!-- Footer -->
 <footer>
   <p class="firm-footer">Kephlex Capital Research<span>|</span>Proprietary &amp; Confidential<span>|</span>&copy; <span id="footer-year">2026</span></p>
@@ -497,7 +519,54 @@
 </footer>
 
 <script>
+// ── Time-ago helper ───────────────────────────────────────────────────────────
+function timeAgo(dateStr) {
+  if (!dateStr) return '';
+  var diff = Math.floor((Date.now() - new Date(dateStr)) / 1000);
+  if (diff < 60) return diff + 's ago';
+  if (diff < 3600) return Math.floor(diff / 60) + 'm ago';
+  if (diff < 86400) return Math.floor(diff / 3600) + 'h ago';
+  return Math.floor(diff / 86400) + 'd ago';
+}
+
+var _lastUpdatedStr = null;
+function startTimeAgoUpdater() {
+  clearInterval(window._timeAgoInterval);
+  window._timeAgoInterval = setInterval(function() {
+    var el = document.getElementById('time-ago-label');
+    if (el && _lastUpdatedStr) el.textContent = 'Data: ' + timeAgo(_lastUpdatedStr);
+  }, 30000);
+}
+
+// ── Sort state ────────────────────────────────────────────────────────────────
+var _signalsData = [];
+var _sortField = 'confidence';
+var _sortDir = 'desc';
+
+function sortAndRender() {
+  var sorted = _signalsData.slice().sort(function(a, b) {
+    var av = a[_sortField], bv = b[_sortField];
+    if (_sortField === 'ticker') { av = av||''; bv = bv||''; return _sortDir==='asc' ? av.localeCompare(bv) : bv.localeCompare(av); }
+    if (_sortField === 'grade') { var go={'A':0,'B':1,'C':2,'D':3}; av=go[av]??4; bv=go[bv]??4; }
+    av = av??-Infinity; bv = bv??-Infinity;
+    return _sortDir === 'asc' ? av - bv : bv - av;
+  });
+  renderSignalsTable(sorted);
+  // Update indicators
+  ['ticker','grade','confidence','rr_ratio'].forEach(function(f) {
+    var el = document.getElementById('sort-'+f);
+    if (!el) return;
+    el.className = 'sort-indicator' + (f===_sortField?' active':'');
+    el.textContent = f===_sortField ? (_sortDir==='asc'?'↑':'↓') : '↕';
+  });
+}
+
 // ── Helpers ──────────────────────────────────────────────────────────────────
+
+function escapeHtml(str) {
+  if (str == null) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
 
 function fmtPrice(val) {
   if (val == null) return '—';
@@ -569,10 +638,10 @@ function renderSignalsTable(signals) {
     const badgeCls = signalBadgeClass(s.signal);
     const gradeLower = (s.grade || 'b').toLowerCase();
     const pattern = s.pattern
-      ? `<span class="pattern-tag">${s.pattern.replace(/_/g,' ')}</span>`
+      ? `<span class="pattern-tag">${escapeHtml(s.pattern).replace(/_/g,' ')}</span>`
       : '<span class="pattern-tag">&mdash;</span>';
     const stage = s.stage_name
-      ? `<span class="text-dim">${s.stage_name.charAt(0).toUpperCase() + s.stage_name.slice(1).toLowerCase()}</span>`
+      ? `<span class="text-dim">${escapeHtml(s.stage_name.charAt(0).toUpperCase() + s.stage_name.slice(1).toLowerCase())}</span>`
       : '<span class="text-dim">—</span>';
     const conf = s.confidence != null ? Number(s.confidence) : null;
     const confPct = conf != null ? Math.min(100, conf) : 0;
@@ -581,9 +650,9 @@ function renderSignalsTable(signals) {
       ? `<td><span class="mono">${conf}%</span><div style="height:3px;width:${confPct}%;background:${confColor};border-radius:2px;margin-top:3px;max-width:60px;"></div></td>`
       : `<td><span class="mono">—</span></td>`;
     return `<tr>
-      <td><strong class="mono">${s.ticker}</strong></td>
+      <td><a href="universe.html?search=${encodeURIComponent(s.ticker)}" class="ticker-link mono">${escapeHtml(s.ticker)}</a></td>
       <td>${signalBadgeEl(s.signal)}</td>
-      <td><span class="grade-badge ${gradeLower}">${s.grade || '?'}</span></td>
+      <td><span class="grade-badge ${escapeHtml(gradeLower)}">${escapeHtml(s.grade) || '?'}</span></td>
       ${confCell}
       <td class="mono">${fmtPrice(s.entry)}</td>
       <td class="mono text-red">${fmtPrice(s.stop)}</td>
@@ -627,7 +696,7 @@ function renderPositions(positions, stats) {
       ? (Math.abs(p.target - p.entry_price) / rrDenom).toFixed(1) + 'x'
       : '—';
     return `<tr>
-      <td><strong class="mono">${p.ticker}</strong></td>
+      <td><a href="universe.html?search=${encodeURIComponent(p.ticker)}" class="ticker-link mono">${escapeHtml(p.ticker)}</a></td>
       <td>${signalBadgeEl(p.signal)}</td>
       <td class="mono">${p.confidence != null ? p.confidence + '%' : '—'}</td>
       <td class="mono">${fmtPrice(p.entry_price)}</td>
@@ -719,8 +788,8 @@ function renderClosedTrades(closedTrades, performance) {
       <div class="ticker-info">
         <span class="signal-badge ${badgeCls}" style="font-size:.65rem;padding:.2rem .5rem">${dir}</span>
         <div>
-          <div class="ticker-name">${t.ticker || '—'}</div>
-          <div class="ticker-detail">${t.signal || ''}${closeDate}</div>
+          <a href="universe.html?search=${encodeURIComponent(t.ticker||'')}" class="ticker-link"><div class="ticker-name">${escapeHtml(t.ticker) || '—'}</div></a>
+          <div class="ticker-detail">${escapeHtml(t.signal) || ''}${closeDate}</div>
         </div>
       </div>
       <div style="text-align:right">
@@ -777,18 +846,20 @@ async function loadLiveData() {
     const tkEl = document.getElementById('stat-tickers');
     if (tkEl && d.tickers_scanned != null) tkEl.textContent = d.tickers_scanned;
 
-    // Fix 4: last_updated timestamp
+    // Store + display last_updated with time-ago
+    _lastUpdatedStr = d.last_updated;
     const updatedEl = document.getElementById('signals-updated');
-    if (updatedEl && d.last_updated) {
-      const dt = new Date(d.last_updated);
-      updatedEl.textContent = 'as of ' + dt.toUTCString().replace('GMT', 'UTC');
+    const timeAgoEl = document.getElementById('time-ago-label');
+    if (d.last_updated) {
+      const ago = timeAgo(d.last_updated);
+      if (updatedEl) updatedEl.textContent = '— ' + ago;
+      if (timeAgoEl) timeAgoEl.textContent = 'Data: ' + ago;
+      startTimeAgoUpdater();
     }
 
-    // Fix 4: nav refresh time
+    // Nav refresh time
     const navRefresh = document.getElementById('nav-refresh-time');
-    if (navRefresh) {
-      navRefresh.textContent = 'Last refresh: ' + new Date().toLocaleTimeString();
-    }
+    if (navRefresh) navRefresh.textContent = new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
 
     // Footer last updated
     const footerEl = document.getElementById('footer-updated');
@@ -796,8 +867,11 @@ async function loadLiveData() {
       footerEl.textContent = new Date(d.last_updated).toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'});
     }
 
+    // Store signals for sort, initial render
+    _signalsData = d.top_signals || [];
+
     // Fix 2: Each render in its own try/catch
-    try { renderSignalsTable(d.top_signals); } catch(e) { console.error('[signals]', e); }
+    try { sortAndRender(); } catch(e) { console.error('[signals]', e); }
     try { renderPositions(d.open_positions, perf); } catch(e) { console.error('[positions]', e); }
     try { renderClosedTrades(d.closed_trades, perf); } catch(e) { console.error('[trades]', e); }
     try { updateMarketIntel(d); } catch(e) { console.error('[market-intel]', e); }
@@ -939,6 +1013,95 @@ window.addEventListener('beforeunload', function() { clearInterval(_refreshInter
       btn.focus();
     }
   });
+})();
+
+// ── Sort click handlers ────────────────────────────────────────────────────────
+document.querySelectorAll('.sortable-th').forEach(function(th) {
+  th.addEventListener('click', function() {
+    var field = th.dataset.sort;
+    if (_sortField === field) {
+      _sortDir = _sortDir === 'desc' ? 'asc' : 'desc';
+    } else {
+      _sortField = field;
+      _sortDir = (field === 'ticker') ? 'asc' : 'desc';
+    }
+    sortAndRender();
+  });
+});
+
+// ── Refresh button ─────────────────────────────────────────────────────────────
+(function() {
+  var rb = document.getElementById('refresh-btn');
+  if (!rb) return;
+  rb.addEventListener('click', function() {
+    rb.classList.add('spinning');
+    rb.disabled = true;
+    loadLiveData().then(function() {
+      rb.classList.remove('spinning');
+      rb.disabled = false;
+      if (window._applyNewBadge) window._applyNewBadge(_signalsData.length);
+    }).catch(function() {
+      rb.classList.remove('spinning');
+      rb.disabled = false;
+    });
+  });
+})();
+
+// ── Scroll-to-top button ───────────────────────────────────────────────────────
+(function() {
+  var stb = document.getElementById('scroll-top-btn');
+  if (!stb) return;
+  window.addEventListener('scroll', function() {
+    stb.classList.toggle('visible', window.scrollY > 400);
+  }, {passive: true});
+  stb.addEventListener('click', function() {
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+})();
+
+// ── Scrollspy ─────────────────────────────────────────────────────────────────
+(function() {
+  var sections = ['signals','market-intelligence','positions','performance','features'].map(function(id) {
+    return document.getElementById(id);
+  }).filter(Boolean);
+  var navLinks = document.querySelectorAll('#nav-links a[href^="#"]');
+  function onScroll() {
+    var scrollY = window.scrollY + 90;
+    var current = '';
+    sections.forEach(function(sec) {
+      if (sec.offsetTop <= scrollY) current = sec.id;
+    });
+    navLinks.forEach(function(a) {
+      var target = a.getAttribute('href').replace('#','');
+      a.classList.toggle('nav-active', target === current);
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive: true});
+  onScroll();
+})();
+
+// ── New-since-last-visit badge ─────────────────────────────────────────────────
+(function() {
+  var LS_KEY = 'kephlex_last_signal_count';
+  window._applyNewBadge = function(count) {
+    if (!count) return;
+    var stored = parseInt(localStorage.getItem(LS_KEY) || '0', 10);
+    localStorage.setItem(LS_KEY, String(count));
+    var link = document.querySelector('#nav-links a[href="#signals"]');
+    if (!link) return;
+    var existing = link.querySelector('.new-badge');
+    if (existing) existing.remove();
+    if (stored && count > stored) {
+      var diff = count - stored;
+      var badge = document.createElement('span');
+      badge.className = 'new-badge';
+      badge.textContent = '+' + diff + ' NEW';
+      link.appendChild(badge);
+      setTimeout(function() { badge.remove(); }, 60000);
+    }
+  };
+  // Check 2.5s after page load (initial fetch completes)
+  setTimeout(function() { window._applyNewBadge(_signalsData.length); }, 2500);
 })();
 </script>
 

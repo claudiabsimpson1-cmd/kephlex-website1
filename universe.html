@@ -160,6 +160,9 @@
     div[style*="padding:0 2rem 4rem"]{padding:0 1rem 3rem!important;-webkit-overflow-scrolling:touch}
     #summary-bar{margin-left:1rem!important;margin-right:1rem!important;flex-wrap:wrap!important}
   }
+  #scroll-top-btn{position:fixed;bottom:1.5rem;right:1.5rem;width:38px;height:38px;border-radius:50%;background:var(--surface2);border:1px solid var(--border);color:var(--text-dim);cursor:pointer;font-size:1rem;display:none;align-items:center;justify-content:center;z-index:50;transition:all .2s;-webkit-tap-highlight-color:transparent}
+  #scroll-top-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--surface)}
+  #scroll-top-btn.visible{display:flex}
 </style>
 </head>
 <body>
@@ -178,6 +181,9 @@
     <a href="index.html">Signals</a>
     <a href="index.html#positions">Positions</a>
     <a href="index.html#performance">Performance</a>
+    <div class="nav-divider"></div>
+    <a href="index.html#features">Research</a>
+    <a href="index.html#market-intelligence">Intelligence</a>
     <div class="nav-divider"></div>
     <a href="universe.html" style="color:var(--accent)">Universe</a>
     <a href="how-it-works.html">How It Works</a>
@@ -252,6 +258,8 @@
   </tbody>
 </table>
 </div>
+
+<button id="scroll-top-btn" aria-label="Scroll to top" title="Back to top">↑</button>
 
 <footer>
   <p class="firm-footer">Kephlex Capital Research<span>|</span>Proprietary &amp; Confidential<span>|</span>&copy; <span id="footer-year">2026</span></p>
@@ -475,6 +483,17 @@ document.addEventListener('DOMContentLoaded', function() {
   document.getElementById('grade-filter').addEventListener('change', function(e) { activeGradeFilter = e.target.value; applyFiltersAndRender(); });
   document.getElementById('sort-select').addEventListener('change', function(e) { activeSort = e.target.value; applyFiltersAndRender(); });
   document.getElementById('search-input').addEventListener('input', function(e) { searchQuery = e.target.value; applyFiltersAndRender(); });
+
+  // Pre-fill search from ?search= URL param (deep-link from signals page)
+  (function() {
+    var params = new URLSearchParams(window.location.search);
+    var q = params.get('search');
+    if (q) {
+      var si = document.getElementById('search-input');
+      if (si) { si.value = q; searchQuery = q; }
+    }
+  })();
+
   document.getElementById('confirmed-toggle').addEventListener('click', function() {
     confirmedOnly = !confirmedOnly;
     this.dataset.active = confirmedOnly;
@@ -512,6 +531,18 @@ document.addEventListener('DOMContentLoaded', function() {
       closeNav();
       btn.focus();
     }
+  });
+})();
+
+// ── Scroll-to-top button ───────────────────────────────────────────────────────
+(function() {
+  var stb = document.getElementById('scroll-top-btn');
+  if (!stb) return;
+  window.addEventListener('scroll', function() {
+    stb.classList.toggle('visible', window.scrollY > 400);
+  }, {passive: true});
+  stb.addEventListener('click', function() {
+    window.scrollTo({top: 0, behavior: 'smooth'});
   });
 })();
 </script>

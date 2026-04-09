@@ -186,6 +186,9 @@
     .hero{padding:5.5rem 1.25rem 2.5rem}
     .stage-stats{flex-wrap:wrap;gap:1rem}
   }
+  #scroll-top-btn{position:fixed;bottom:1.5rem;right:1.5rem;width:38px;height:38px;border-radius:50%;background:var(--surface2);border:1px solid var(--border);color:var(--text-dim);cursor:pointer;font-size:1rem;display:none;align-items:center;justify-content:center;z-index:50;transition:all .2s;-webkit-tap-highlight-color:transparent}
+  #scroll-top-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--surface)}
+  #scroll-top-btn.visible{display:flex}
 </style>
 </head>
 <body>
@@ -204,6 +207,9 @@
     <a href="index.html">Signals</a>
     <a href="index.html#positions">Positions</a>
     <a href="index.html#performance">Performance</a>
+    <div class="nav-divider"></div>
+    <a href="index.html#features">Research</a>
+    <a href="index.html#market-intelligence">Intelligence</a>
     <div class="nav-divider"></div>
     <a href="universe.html">Universe</a>
     <a href="how-it-works.html" style="color:var(--accent)">How It Works</a>
@@ -501,6 +507,8 @@
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<button id="scroll-top-btn" aria-label="Scroll to top" title="Back to top">↑</button>
+
 <!-- FOOTER -->
 <!-- ═══════════════════════════════════════════════════════════════════════════ -->
 <footer>
@@ -567,6 +575,18 @@
       closeNav();
       btn.focus();
     }
+  });
+})();
+
+// ── Scroll-to-top button ───────────────────────────────────────────────────────
+(function() {
+  var stb = document.getElementById('scroll-top-btn');
+  if (!stb) return;
+  window.addEventListener('scroll', function() {
+    stb.classList.toggle('visible', window.scrollY > 400);
+  }, {passive: true});
+  stb.addEventListener('click', function() {
+    window.scrollTo({top: 0, behavior: 'smooth'});
   });
 })();
 </script>
