@@ -78,8 +78,10 @@
   }
   .filter-btn:hover,.filter-btn.active{
     border-color:var(--accent);
-    color:var(--accent);
+    color:var(--accent)!important;
   }
+  .filter-btn[data-signal="LONG"]{color:var(--green)}
+  .filter-btn[data-signal="SHORT"]{color:var(--red)}
 
   /* Universe table */
   #universe-table{width:100%;border-collapse:collapse;border:1px solid var(--border)}
@@ -174,8 +176,8 @@
   <input id="search-input" placeholder="Search ticker..." />
   <div id="signal-filters" style="display:flex;gap:.4rem">
     <button class="filter-btn active" data-signal="ALL">ALL</button>
-    <button class="filter-btn" data-signal="LONG" style="color:var(--green)">LONG</button>
-    <button class="filter-btn" data-signal="SHORT" style="color:var(--red)">SHORT</button>
+    <button class="filter-btn" data-signal="LONG">LONG</button>
+    <button class="filter-btn" data-signal="SHORT">SHORT</button>
     <button class="filter-btn" data-signal="WAIT">WAIT</button>
     <button class="filter-btn" data-signal="STRONG">STRONG ONLY</button>
   </div>
