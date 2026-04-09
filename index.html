@@ -169,22 +169,43 @@
   .mi-dot.yellow{background:var(--yellow)}
   .mi-dot.cyan{background:var(--accent)}
 
+  /* ── Hamburger nav ── */
+  .nav-hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;cursor:pointer;background:transparent;border:none;padding:.35rem .25rem;flex-shrink:0}
+  .nav-hamburger span{display:block;width:22px;height:2px;background:var(--text-dim);border-radius:1px;transition:transform .2s,opacity .2s}
+  nav.nav-open .nav-hamburger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  nav.nav-open .nav-hamburger span:nth-child(2){opacity:0;transform:scaleX(0)}
+  nav.nav-open .nav-hamburger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
   /* ── Responsive ── */
   @media(max-width:900px){
     .features-grid{grid-template-columns:repeat(2,1fr)}
     .flow{grid-template-columns:repeat(2,1fr)}
     .stats-bar{grid-template-columns:repeat(2,1fr)}
+    .market-intel-grid{grid-template-columns:repeat(2,1fr)}
+    .market-intel-cell:nth-child(2){border-right:none}
+    .market-intel-cell:nth-child(3){border-top:1px solid var(--border)}
+    .market-intel-cell:nth-child(4){border-right:none;border-top:1px solid var(--border)}
+  }
+  @media(max-width:768px){
+    .nav-hamburger{display:flex}
+    nav .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(10,10,15,.98);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);flex-direction:column;padding:.5rem 1rem 1rem;gap:0;z-index:99}
+    nav.nav-open .nav-links{display:flex}
+    nav .nav-links a{padding:.65rem .5rem;font-size:.82rem;border-bottom:1px solid rgba(255,255,255,.04)}
+    nav .nav-links a:last-of-type{border-bottom:none}
+    nav .nav-divider{display:none}
+    #nav-refresh-time{display:none}
+    nav{padding:.7rem 1rem;position:relative}
   }
   @media(max-width:600px){
     .features-grid{grid-template-columns:1fr}
     .flow{grid-template-columns:1fr}
     .stats-bar{grid-template-columns:repeat(2,1fr)}
-    nav{padding:.8rem 1rem}
-    nav .nav-links{gap:.75rem}
-    nav a{font-size:.75rem}
     section{padding:3.5rem 1.25rem}
-    .signals-table{font-size:.78rem}
-    .signals-table th,.signals-table td{padding:.65rem .5rem}
+    .signals-table{font-size:.73rem}
+    .signals-table th,.signals-table td{padding:.5rem .4rem}
+    .hero{padding:5.5rem 1.25rem 3rem}
+    .hero h1{font-size:clamp(1.7rem,7vw,2.4rem)}
+    .perf-grid{grid-template-columns:1fr}
   }
 
   /* ── Utility ── */
@@ -219,12 +240,15 @@
 <div id="data-error-banner" class="data-error-banner">Data refresh failed — showing cached data</div>
 
 <!-- Nav -->
-<nav>
+<nav id="main-nav">
   <div class="logo">
     <div class="logo-mark">K</div>
     Kephlex
   </div>
-  <div class="nav-links">
+  <button class="nav-hamburger" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="nav-links">
     <a href="#signals">Signals</a>
     <a href="#positions">Positions</a>
     <a href="#performance">Performance</a>
@@ -885,6 +909,30 @@ function updateMarketIntel(d) {
 loadLiveData();
 const _refreshInterval = setInterval(loadLiveData, 300000);
 window.addEventListener('beforeunload', function() { clearInterval(_refreshInterval); });
+
+// Mobile hamburger nav
+(function(){
+  var btn = document.getElementById('nav-toggle');
+  var nav = document.getElementById('main-nav');
+  if (!btn || !nav) return;
+  btn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    var open = nav.classList.toggle('nav-open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  document.querySelectorAll('#nav-links a').forEach(function(a) {
+    a.addEventListener('click', function() {
+      nav.classList.remove('nav-open');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  });
+  document.addEventListener('click', function(e) {
+    if (!nav.contains(e.target)) {
+      nav.classList.remove('nav-open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+})();
 </script>
 
 </body>
