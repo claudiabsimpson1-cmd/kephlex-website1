@@ -131,6 +131,9 @@
     nav .nav-links{gap:.75rem}
     nav a{font-size:.75rem}
     .control-bar{flex-direction:column;align-items:stretch!important}
+    #universe-table th{font-size:.52rem;padding:.35rem .5rem}
+    #universe-table td{font-size:.7rem!important;padding:.35rem .5rem!important}
+    .expand-grid{grid-template-columns:1fr!important}
   }
 </style>
 </head>
@@ -224,7 +227,7 @@
 <footer>
   <p class="firm-footer">Kephlex Capital Research<span>|</span>Proprietary &amp; Confidential<span>|</span>&copy; <span id="footer-year">2026</span></p>
   <p class="disclaimer">Past performance does not guarantee future results. Paper trading results shown. Live tracking began April 2026. This is not financial advice. For informational purposes only. Not an offer to buy or sell any security.</p>
-  <p style="font-size:.62rem;color:#3a3d4e;margin-top:.35rem;font-family:monospace;">Data last updated: <span id="footer-updated">&mdash;</span></p>
+  <p style="font-size:.62rem;color:#3a3d4e;margin-top:.35rem;font-family:var(--mono);">Data last updated: <span id="footer-updated">&mdash;</span></p>
 </footer>
 
 <script>
@@ -246,6 +249,7 @@ async function runAnalysis() {
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
     allTickers = data.universe || [];
+    if (!allTickers.length && !data.universe) throw new Error('universe key missing from response');
     updateSummaryBar(data.summary);
     updateNavTime(data.last_updated);
     document.getElementById('footer-updated').textContent = data.last_updated ? new Date(data.last_updated).toLocaleString() : '—';
@@ -270,7 +274,7 @@ function applyFiltersAndRender() {
       (activeSignalFilter === 'WAIT' && sig.includes('WAIT')) ||
       (activeSignalFilter === 'STRONG' && sig.startsWith('STRONG'));
     var matchesGrade = activeGradeFilter === 'ALL' || t.grade === activeGradeFilter;
-    var matchesSearch = !searchQuery || t.ticker.toUpperCase().includes(searchQuery.toUpperCase());
+    var matchesSearch = !searchQuery || (t.ticker && t.ticker.toUpperCase().includes(searchQuery.toUpperCase()));
     var matchesConfirmed = !confirmedOnly || t.dual_source_label === 'CONFIRMED';
     return matchesSignal && matchesGrade && matchesSearch && matchesConfirmed;
   });
@@ -280,7 +284,7 @@ function applyFiltersAndRender() {
     if (activeSort === 'grade') { var go = {A:0,B:1,C:2,D:3,'':4}; return (go[a.grade]||4) - (go[b.grade]||4); }
     if (activeSort === 'trend_score') return (b.trend_score || 0) - (a.trend_score || 0);
     if (activeSort === 'ics_score') return (b.ics_score || 0) - (a.ics_score || 0);
-    if (activeSort === 'ticker') return a.ticker.localeCompare(b.ticker);
+    if (activeSort === 'ticker') return (a.ticker||'').localeCompare(b.ticker||'');
     return 0;
   });
 
@@ -311,7 +315,7 @@ function renderRow(t) {
   var srcLabel = t.dual_source_label === 'CONFIRMED' ? '\u2713' : t.dual_source_label === 'CONFLICT' ? '\u26A1' : '\u00B7';
   var srcColor = t.dual_source_label === 'CONFIRMED' ? 'var(--green)' : t.dual_source_label === 'CONFLICT' ? 'var(--yellow)' : 'var(--text-dim)';
   var stageName = t.stage ? 'S' + t.stage : '\u2014';
-  var pattern = t.pattern ? t.pattern.replace(/_/g,' ').substring(0,10) : '\u2014';
+  var pattern = t.pattern ? t.pattern.replace(/_/g,' ').substring(0,14) : '\u2014';
   var trendBar = t.trend_score != null ? buildMiniBar(t.trend_score) : '\u2014';
   var icsBar = t.ics_score != null ? buildMiniBar(t.ics_score) : '\u2014';
   var blueSky = t.blue_sky ? ' <span title="Blue Sky Breakout" style="color:var(--accent);font-size:.6rem">BSB</span>' : '';
@@ -340,9 +344,10 @@ function renderRow(t) {
 
 function renderExpandDetail(t) {
   var jwDir = t.johnwick_direction;
-  var jw = jwDir ? 'JohnWick: <strong style="color:' + (jwDir==='LONG'?'var(--green)':'var(--red)') + '">' + jwDir + '</strong> \u2014 ' + (t.johnwick_conviction || 'LOW') + ' conviction' : 'JohnWick: no signal';
+  var jwColor = jwDir === 'LONG' ? 'var(--green)' : jwDir === 'SHORT' ? 'var(--red)' : 'var(--text-dim)';
+  var jw = (jwDir && jwDir !== 'NEUTRAL') ? 'JohnWick: <strong style="color:' + jwColor + '">' + jwDir + '</strong> \u2014 ' + (t.johnwick_conviction || 'LOW') + ' conviction' : 'JohnWick: no signal';
   var sizeHint = t.position_size_hint ? (t.position_size_hint*100).toFixed(0)+'%' : '\u2014';
-  return '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;font-size:.75rem">' +
+  return '<div class="expand-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;font-size:.75rem">' +
     '<div>' +
       '<div style="color:var(--text-dim);font-size:.6rem;letter-spacing:.08em;margin-bottom:.3rem">TRADE LEVELS</div>' +
       '<div class="mono">Entry: $' + (t.entry || '\u2014') + ' &nbsp;|&nbsp; Stop: $' + (t.stop || '\u2014') + ' (' + (t.stop_pct || '\u2014') + ')</div>' +
@@ -355,8 +360,8 @@ function renderExpandDetail(t) {
     '</div>' +
     '<div>' +
       '<div style="color:var(--text-dim);font-size:.6rem;letter-spacing:.08em;margin-bottom:.3rem">INDICATORS</div>' +
-      '<div class="mono">Stage ' + (t.stage || '\u2014') + ' (' + (t.stage_name || '\u2014') + ') &nbsp;|&nbsp; Trend: ' + (t.trend_score || '\u2014') + '/100</div>' +
-      '<div class="mono">ICS: ' + (t.ics_score || '\u2014') + ' \u2014 ' + (t.ics_label || '\u2014') + ' &nbsp;|&nbsp; Pattern: ' + (t.pattern ? t.pattern.replace(/_/g,' ') : 'none') + '</div>' +
+      '<div class="mono">Stage ' + (t.stage != null ? t.stage : '\u2014') + ' (' + (t.stage_name || '\u2014') + ') &nbsp;|&nbsp; Trend: ' + (t.trend_score != null ? t.trend_score : '\u2014') + '/100</div>' +
+      '<div class="mono">ICS: ' + (t.ics_score != null ? t.ics_score : '\u2014') + ' \u2014 ' + (t.ics_label || '\u2014') + ' &nbsp;|&nbsp; Pattern: ' + (t.pattern ? t.pattern.replace(/_/g,' ') : 'none') + '</div>' +
       '<div class="mono">TA Green Dot: ' + (t.ta_green_dot ? '\u2713' : '\u2717') + ' &nbsp;|&nbsp; Age: ' + (t.signal_age_bars != null ? t.signal_age_bars+' bars' : '\u2014') + '</div>' +
     '</div>' +
   '</div>';
@@ -396,7 +401,7 @@ function updateSummaryBar(summary) {
   var cells = [
     {label:'STR LONG', count: summary.strong_long, color:'var(--green)'},
     {label:'LONG', count: summary.long_bias, color:'rgba(0,200,83,.6)'},
-    {label:'WAIT', count: summary.wait, color:'var(--text-dim)'},
+    {label:'WAIT', count: summary.wait, color:'var(--yellow)'},
     {label:'SHORT', count: summary.short_bias, color:'rgba(255,23,68,.6)'},
     {label:'STR SHORT', count: summary.strong_short, color:'var(--red)'},
     {label:'CONFIRMED', count: summary.confirmed, color:'var(--accent)'},
@@ -404,7 +409,7 @@ function updateSummaryBar(summary) {
   ];
   bar.innerHTML = cells.map(function(c, i) {
     return '<div style="flex:1;padding:.6rem .75rem;border-right:' + (i < cells.length-1 ? '1px solid var(--border)' : 'none') + ';text-align:center">' +
-      '<div style="font-family:var(--mono);font-size:1rem;font-weight:700;color:' + c.color + '">' + c.count + '</div>' +
+      '<div style="font-family:var(--mono);font-size:1rem;font-weight:700;color:' + c.color + '">' + (c.count != null ? c.count : 0) + '</div>' +
       '<div style="font-family:var(--mono);font-size:.58rem;color:var(--text-dim);letter-spacing:.07em;margin-top:.15rem">' + c.label + '</div>' +
     '</div>';
   }).join('');
