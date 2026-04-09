@@ -705,7 +705,7 @@ async function loadLiveData() {
     // Hide error state, restore LIVE badge
     if (errorBanner) errorBanner.style.display = 'none';
     if (livePill) {
-      livePill.textContent = 'LIVE';
+      livePill.textContent = '● LIVE';
       livePill.className = 'status-pill live';
     }
 
@@ -817,18 +817,40 @@ function updateMarketIntel(d) {
   }
 
   // BTC
+  const miBtc = document.getElementById('mi-btc');
   const miBtcText = document.getElementById('mi-btc-text');
   if (miBtcText && regime.btc_stage) {
     miBtcText.textContent = 'Stage ' + regime.btc_stage + ' \u25B2';
+    const btcDot = miBtc && miBtc.querySelector('.mi-dot');
+    if (btcDot) {
+      btcDot.className = 'mi-dot';
+      const s = Number(regime.btc_stage);
+      if (s >= 4) btcDot.classList.add('green');
+      else if (s >= 2) btcDot.classList.add('yellow');
+      else btcDot.classList.add('red');
+    }
   }
 
   // Alt season phase (use btc_dominance if available, else static)
+  const miAlt = document.getElementById('mi-alt');
   const miAltText = document.getElementById('mi-alt-text');
   if (miAltText) {
+    let altLabel = null;
     if (regime.alt_season_phase) {
-      miAltText.textContent = regime.alt_season_phase.toUpperCase();
+      altLabel = regime.alt_season_phase.toUpperCase();
     } else if (regime.btc_dominance_pct) {
-      miAltText.textContent = 'BTC DOM ' + Number(regime.btc_dominance_pct).toFixed(0) + '%';
+      altLabel = 'BTC DOM ' + Number(regime.btc_dominance_pct).toFixed(0) + '%';
+    }
+    if (altLabel) {
+      miAltText.textContent = altLabel;
+      const altDot = miAlt && miAlt.querySelector('.mi-dot');
+      if (altDot) {
+        altDot.className = 'mi-dot';
+        // Cyan = BTC season, green = alt season, yellow = transitioning
+        if (altLabel.includes('BTC')) altDot.classList.add('cyan');
+        else if (altLabel.includes('ALT')) altDot.classList.add('green');
+        else altDot.classList.add('yellow');
+      }
     }
   }
 }
