@@ -702,5 +702,38 @@
   <p class="disclaimer">Past performance does not guarantee future results. Paper trading results shown. Live tracking began April 2026. This is not financial advice. Data last updated: April 9, 2026.</p>
 </footer>
 
+<script>
+// Live data feed — reads from api/signals.json (written by kephlex-website-sync.py)
+async function loadLiveData() {
+  try {
+    const res = await fetch('api/signals.json?t=' + Date.now());
+    if (!res.ok) return;
+    const d = await res.json();
+
+    // Status pills — skip the first pill (LIVE badge), update regime/fear/btc
+    const pills = document.querySelectorAll('.status-pill');
+    const regime = d.regime;
+    if (regime) {
+      if (regime.market_regime && pills[1]) pills[1].textContent = 'REGIME: ' + regime.market_regime;
+      if (regime.fear_greed && pills[2]) pills[2].textContent = 'F&G: ' + regime.fear_greed;
+      if (regime.btc_price && pills[3]) pills[3].textContent = 'BTC: $' + Number(regime.btc_price).toLocaleString() + (regime.btc_stage ? ' — Stage ' + regime.btc_stage : '');
+    }
+
+    // Stats bar — .number elements in order: win rate, total trades, P&L, tickers scanned
+    const stats = document.querySelectorAll('.stat-card .number');
+    if (d.performance && stats.length >= 4) {
+      if (d.performance.win_rate_pct != null) stats[0].textContent = d.performance.win_rate_pct + '%';
+      if (d.performance.total_trades != null) stats[1].textContent = d.performance.total_trades;
+      if (d.performance.cumulative_pnl_pct != null) stats[2].textContent = (d.performance.cumulative_pnl_pct >= 0 ? '+' : '') + d.performance.cumulative_pnl_pct + '%';
+    }
+    if (d.tickers_scanned != null && stats[3]) stats[3].textContent = d.tickers_scanned;
+  } catch(e) {
+    console.log('Live data unavailable:', e.message);
+  }
+}
+loadLiveData();
+setInterval(loadLiveData, 300000); // refresh every 5 min
+</script>
+
 </body>
 </html>
