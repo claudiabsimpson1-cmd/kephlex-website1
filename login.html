@@ -5,7 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KEPHLEX — Sign In</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+<script>
+// Map Material Design 3 color tokens → Kephlex institutional dark palette
+// Must be defined before the Tailwind CDN script loads and self-executes
+tailwind = {
+  config: {
+    theme: {
+      extend: {
+        colors: {
+          'primary':                   '#00c4f0',
+          'primary-container':         '#003d52',
+          'inverse-primary':           '#00526d',
+          'on-primary':                '#000000',
+          'secondary':                 '#8890aa',
+          'on-secondary':              '#0a0a0f',
+          'surface':                   '#0a0a0f',
+          'surface-container-lowest':  '#0d0e17',
+          'surface-container-low':     '#12131e',
+          'surface-container':         '#1a1c2e',
+          'on-surface':                '#dde1ef',
+          'outline':                   '#58607a',
+          'outline-variant':           '#2a2d3e',
+        }
+      }
+    }
+  }
+};
+</script>
+<script src="https://cdn.tailwindcss.com"></script>
 <style>
 body { margin: 0; padding: 0; background: #000; }
 
@@ -15,11 +43,11 @@ body { margin: 0; padding: 0; background: #000; }
         body {
             background-color: #000000;
         }
-    
+
     body {
       min-height: max(884px, 100dvh);
     }
-  
+
 </style>
 </head>
 <body>
@@ -38,25 +66,28 @@ body { margin: 0; padding: 0; background: #000; }
 </header>
 <main class="flex-grow flex flex-col gap-8">
 <!-- Authentication Form -->
+<form id="login-form" novalidate>
 <div class="flex flex-col gap-5">
 <div class="flex flex-col gap-2">
 <label class="text-[11px] font-bold uppercase tracking-widest text-secondary ml-1">Corporate Email</label>
-<input class="w-full h-12 px-4 bg-surface-container-lowest border border-outline-variant/30 rounded focus:border-primary-container focus:ring-0 transition-all text-sm placeholder:text-outline/50" placeholder="name@firm.com" type="email"/>
+<input id="email" class="w-full h-12 px-4 bg-surface-container-lowest border border-outline-variant/30 rounded focus:border-primary-container focus:ring-0 transition-all text-sm placeholder:text-outline/50" placeholder="name@firm.com" type="email"/>
 </div>
 <div class="flex flex-col gap-2">
 <label class="text-[11px] font-bold uppercase tracking-widest text-secondary ml-1">Access Key</label>
 <div class="relative">
-<input class="w-full h-12 px-4 bg-surface-container-lowest border border-outline-variant/30 rounded focus:border-primary-container focus:ring-0 transition-all text-sm placeholder:text-outline/50" placeholder="••••••••••••" type="password"/>
-<button class="absolute right-4 top-1/2 -translate-y-1/2 text-outline hover:text-white">
+<input id="password" class="w-full h-12 px-4 bg-surface-container-lowest border border-outline-variant/30 rounded focus:border-primary-container focus:ring-0 transition-all text-sm placeholder:text-outline/50" placeholder="••••••••••••" type="password"/>
+<button type="button" id="toggle-password" class="absolute right-4 top-1/2 -translate-y-1/2 text-outline hover:text-white">
 <span class="material-symbols-outlined text-sm" data-icon="visibility">visibility</span>
 </button>
 </div>
 </div>
-<button class="w-full h-12 mt-2 bg-primary-container hover:bg-inverse-primary text-white font-bold text-sm tracking-wide rounded transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+<div id="form-error" class="hidden text-[12px] text-red-400 border border-red-800 bg-red-950/40 rounded px-3 py-2"></div>
+<button id="sign-in-btn" type="submit" class="w-full h-12 mt-2 bg-primary-container hover:bg-inverse-primary text-white font-bold text-sm tracking-wide rounded transition-all active:scale-[0.98] flex items-center justify-center gap-2">
                     Sign In
                     <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
 </button>
 </div>
+</form>
 <!-- MFA Notice -->
 <div class="bg-surface-container-low/40 p-4 border-l-2 border-primary-container flex gap-3">
 <span class="material-symbols-outlined text-primary text-lg" data-icon="verified_user">verified_user</span>
@@ -94,9 +125,9 @@ body { margin: 0; padding: 0; background: #000; }
 <!-- Institutional Footer -->
 <footer class="mt-auto pt-12 flex flex-col items-center gap-6">
 <div class="flex gap-6">
-<a class="text-[10px] font-bold text-outline/50 hover:text-white uppercase tracking-widest transition-colors" href="#">Security</a>
-<a class="text-[10px] font-bold text-outline/50 hover:text-white uppercase tracking-widest transition-colors" href="#">Terms</a>
-<a class="text-[10px] font-bold text-outline/50 hover:text-white uppercase tracking-widest transition-colors" href="#">Contact</a>
+<a class="text-[10px] font-bold text-outline/50 hover:text-white uppercase tracking-widest transition-colors" href="#" onclick="return false">Security</a>
+<a class="text-[10px] font-bold text-outline/50 hover:text-white uppercase tracking-widest transition-colors" href="#" onclick="return false">Terms</a>
+<a class="text-[10px] font-bold text-outline/50 hover:text-white uppercase tracking-widest transition-colors" href="mailto:access@kephlex.com">Contact</a>
 </div>
 <div class="flex flex-col items-center gap-2 opacity-40">
 <div class="flex items-center gap-2">
@@ -109,6 +140,48 @@ body { margin: 0; padding: 0; background: #000; }
 <!-- Glass Overlay Decoration (Subtle Institutional Feel) -->
 <div class="fixed top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary-container to-transparent opacity-30"></div>
 </div>
+
+<script>
+// Password visibility toggle (Fix 14)
+document.getElementById('toggle-password').addEventListener('click', function() {
+  const pw = document.getElementById('password');
+  const icon = this.querySelector('.material-symbols-outlined');
+  if (pw.type === 'password') {
+    pw.type = 'text';
+    icon.textContent = 'visibility_off';
+  } else {
+    pw.type = 'password';
+    icon.textContent = 'visibility';
+  }
+});
+
+// Form submit handler (Fix 13)
+document.getElementById('login-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value.trim();
+  const errorEl = document.getElementById('form-error');
+  const btn = document.getElementById('sign-in-btn');
+
+  if (!email || !password) {
+    errorEl.textContent = 'Please enter your email and access key.';
+    errorEl.classList.remove('hidden');
+    return;
+  }
+
+  // Loading state
+  errorEl.classList.add('hidden');
+  btn.disabled = true;
+  btn.textContent = 'Authenticating…';
+
+  setTimeout(function() {
+    btn.disabled = false;
+    btn.innerHTML = 'Sign In <span class="material-symbols-outlined text-sm">arrow_forward</span>';
+    errorEl.textContent = 'Access restricted — contact admin for credentials.';
+    errorEl.classList.remove('hidden');
+  }, 1200);
+});
+</script>
 
 </body>
 </html>

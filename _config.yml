@@ -1,0 +1,9 @@
+# GitHub Pages config
+title: Kephlex Capital Research
+description: Real-time institutional trading intelligence
+theme: null
+plugins: []
+exclude:
+  - "*.py"
+  - "*.sh"
+  - node_modules/

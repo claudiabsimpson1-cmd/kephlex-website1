@@ -6,8 +6,8 @@
 <title>Kephlex Capital Research — Institutional Signal Intelligence</title>
 <meta name="description" content="Multi-source signal confluence across 80+ instruments. Regime-aware. Conviction-weighted. Proprietary.">
 
-<!-- Fix 7: Inter font -->
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Fix 7: Inter + JetBrains Mono fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <!-- Fix 8: Favicon -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
@@ -18,7 +18,8 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://kephlex.com/api/og-preview.png">
 <meta property="og:url" content="https://kephlex.com">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kephlex.com/api/og-preview.png">
 
 <style>
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -116,17 +117,7 @@
   .grade-badge.b{background:rgba(0,196,240,.1);color:var(--accent);border:1px solid rgba(0,196,240,.2)}
   .pattern-tag{display:inline-block;padding:.15rem .45rem;border-radius:2px;font-size:.65rem;background:rgba(255,255,255,.04);color:var(--text-mono);font-weight:500;border:1px solid var(--border)}
 
-  /* ── Open positions ── */
-  .positions-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;border:1px solid var(--border);border-radius:4px;overflow:hidden}
-  .position-card{background:var(--surface);border-right:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.1rem 1.25rem;display:flex;flex-direction:column;gap:.6rem}
-  .position-card .pos-header{display:flex;justify-content:space-between;align-items:center}
-  .position-card .pos-ticker{font-size:1rem;font-weight:700;letter-spacing:.02em;font-family:var(--mono)}
-  .position-card .pos-type{font-size:.65rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.06em;font-family:var(--mono)}
-  .position-card .pos-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;font-size:.75rem}
-  .position-card .pos-level{text-align:center;padding:.4rem;border-radius:2px;background:rgba(255,255,255,.03);border:1px solid var(--border)}
-  .position-card .pos-level .val{font-weight:700;font-size:.8rem;font-family:var(--mono)}
-  .position-card .pos-level .lbl{font-size:.6rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.06em;margin-top:.12rem}
-  .position-card .pos-meta{display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-dim);font-family:var(--mono)}
+
 
   /* ── Performance ── */
   .perf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;border:1px solid var(--border);border-radius:4px;overflow:hidden}
@@ -220,6 +211,7 @@
 </style>
 </head>
 <body>
+<noscript><div style="position:fixed;top:0;left:0;right:0;background:#ff4466;color:#fff;text-align:center;padding:0.75rem;font-size:0.9rem;z-index:9999;">JavaScript is required for live data. Please enable it to view signals.</div></noscript>
 
 <!-- Fix 9: error banner -->
 <div id="data-error-banner" class="data-error-banner">Data refresh failed — showing cached data</div>
@@ -245,29 +237,29 @@
 <!-- Hero -->
 <section class="hero">
   <div class="status-bar">
-    <span id="pill-live" class="status-pill live">LIVE</span>
-    <span id="pill-regime" class="status-pill regime">REGIME: NEUTRAL</span>
-    <span id="pill-fg" class="status-pill fear">F&amp;G: 14 &mdash; EXTREME FEAR</span>
-    <span id="pill-btc" class="status-pill btc">BTC: $71,124 &mdash; STAGE 2</span>
+    <span id="pill-regime" class="status-pill regime">REGIME: —</span>
+    <span id="pill-fg" class="status-pill fear">F&amp;G: —</span>
+    <span id="pill-btc" class="status-pill btc">BTC: —</span>
+    <span id="pill-live" class="status-pill live">● LIVE</span>
   </div>
   <h1>Institutional <span class="hl">Signal Intelligence</span></h1>
   <p class="tagline">Multi-source signal confluence across 80+ instruments. Regime-aware. Conviction-weighted. Proprietary.</p>
 
   <div class="stats-bar">
     <div class="stat-card">
-      <div id="stat-winrate" class="number green mono">83.3%</div>
+      <div class="number green" id="stat-winrate">—</div>
       <div class="label">Win Rate (Live)</div>
     </div>
     <div class="stat-card">
-      <div id="stat-trades" class="number accent mono">19</div>
+      <div class="number accent" id="stat-trades">—</div>
       <div class="label">Total Trades</div>
     </div>
     <div class="stat-card">
-      <div id="stat-pnl" class="number green mono">+16.5%</div>
+      <div class="number green" id="stat-pnl">—</div>
       <div class="label">Cumulative P&amp;L</div>
     </div>
     <div class="stat-card">
-      <div id="stat-tickers" class="number yellow mono">80</div>
+      <div class="number accent" id="stat-tickers">—</div>
       <div class="label">Tickers Scanned</div>
     </div>
   </div>
@@ -315,19 +307,19 @@
     <div class="market-intel-grid">
       <div class="market-intel-cell">
         <div class="mi-label">Market Regime</div>
-        <div class="mi-value" id="mi-regime"><span class="mi-dot red"></span><span id="mi-regime-text">BEAR CRISIS</span></div>
+        <div class="mi-value" id="mi-regime"><span class="mi-dot"></span><span id="mi-regime-text">---</span></div>
       </div>
       <div class="market-intel-cell">
         <div class="mi-label">Fear &amp; Greed</div>
-        <div class="mi-value" id="mi-fg"><span class="mi-dot red"></span><span id="mi-fg-text">14 &mdash; EXT FEAR</span></div>
+        <div class="mi-value" id="mi-fg"><span class="mi-dot"></span><span id="mi-fg-text">---</span></div>
       </div>
       <div class="market-intel-cell">
         <div class="mi-label">BTC Stage</div>
-        <div class="mi-value" id="mi-btc"><span class="mi-dot yellow"></span><span id="mi-btc-text">Stage 2 &#x25B2;</span></div>
+        <div class="mi-value" id="mi-btc"><span class="mi-dot"></span><span id="mi-btc-text">---</span></div>
       </div>
       <div class="market-intel-cell">
         <div class="mi-label">Alt Season Phase</div>
-        <div class="mi-value" id="mi-alt"><span class="mi-dot cyan"></span><span id="mi-alt-text">BTC Dominance</span></div>
+        <div class="mi-value" id="mi-alt"><span class="mi-dot"></span><span id="mi-alt-text">---</span></div>
       </div>
     </div>
   </div>
@@ -362,6 +354,10 @@
   <div class="section-label">Performance Record</div>
   <h2 class="section-title">Closed Trades</h2>
   <p id="closed-subtitle" class="section-subtitle">Forward-tested positions tracked at real market prices.</p>
+
+  <div id="equity-curve-container" style="margin-bottom:1.5rem;">
+    <svg id="equity-curve" width="100%" height="80" style="display:block;"></svg>
+  </div>
 
   <div id="closed-grid" class="perf-grid">
     <div class="skeleton-row" style="grid-column:1/-1"><div class="skeleton-bar"></div></div>
@@ -467,6 +463,7 @@
 <footer>
   <p class="firm-footer">Kephlex Capital Research<span>|</span>Proprietary &amp; Confidential<span>|</span>&copy; <span id="footer-year">2026</span></p>
   <p class="disclaimer">Past performance does not guarantee future results. Paper trading results shown. Live tracking began April 2026. This is not financial advice. For informational purposes only. Not an offer to buy or sell any security.</p>
+  <p style="font-size:.62rem;color:#3a3d4e;margin-top:.35rem;font-family:monospace;">Data last updated: <span id="footer-updated">—</span></p>
 </footer>
 
 <script>
@@ -606,6 +603,44 @@ function renderPositions(positions, stats) {
   }).join('');
 }
 
+// ── Equity curve ─────────────────────────────────────────────────────────────
+function renderEquityCurve(trades) {
+  const svg = document.getElementById('equity-curve');
+  if (!svg || !trades || trades.length < 2) return;
+
+  let cumPnl = 0;
+  const points = [{x: 0, y: 0}];
+  trades.forEach(function(t, i) {
+    cumPnl += (t.realized_pnl_pct || 0);
+    points.push({x: i + 1, y: cumPnl});
+  });
+
+  const width = svg.clientWidth || 800;
+  const height = 80;
+  const pad = 8;
+  const minY = Math.min(0, ...points.map(function(p) { return p.y; }));
+  const maxY = Math.max(0, ...points.map(function(p) { return p.y; }));
+  const rangeY = maxY - minY || 1;
+  const rangeX = points.length - 1 || 1;
+
+  const toX = function(i) { return pad + (i / rangeX) * (width - 2 * pad); };
+  const toY = function(v) { return height - pad - ((v - minY) / rangeY) * (height - 2 * pad); };
+
+  const zeroY = toY(0);
+  const pathD = points.map(function(p, i) {
+    return (i === 0 ? 'M' : 'L') + toX(p.x).toFixed(1) + ',' + toY(p.y).toFixed(1);
+  }).join(' ');
+  const finalPnl = points[points.length - 1].y;
+  const lineColor = finalPnl >= 0 ? '#00e87b' : '#ff4466';
+
+  svg.innerHTML = \`
+    <line x1="\${pad}" y1="\${zeroY.toFixed(1)}" x2="\${(width-pad).toFixed(1)}" y2="\${zeroY.toFixed(1)}" stroke="var(--border)" stroke-width="1"/>
+    <path d="\${pathD}" fill="none" stroke="\${lineColor}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="\${pad}" y="\${height - 2}" fill="#6b6f8a" font-size="10" font-family="monospace">0%</text>
+    <text x="\${(width/2).toFixed(0)}" y="12" fill="#6b6f8a" font-size="10" font-family="monospace" text-anchor="middle">Equity Curve</text>
+  \`;
+}
+
 // ── Fix 3: Render closed trades ───────────────────────────────────────────────
 function renderClosedTrades(closedTrades, performance) {
   const grid = document.getElementById('closed-grid');
@@ -624,8 +659,13 @@ function renderClosedTrades(closedTrades, performance) {
       + ' All paper-tracked with real prices.';
   }
 
-  if (!grid || !closedTrades || !closedTrades.length) return;
+  if (!grid) return;
+  if (!closedTrades || !closedTrades.length) {
+    grid.innerHTML = '<div style="text-align:center;padding:2rem;color:var(--text-dim);grid-column:1/-1;">No closed trades recorded yet</div>';
+    return;
+  }
 
+  renderEquityCurve(closedTrades);
   grid.innerHTML = closedTrades.map(function(t) {
     const pnl = t.realized_pnl_pct;
     const pnlNum = Number(pnl);
@@ -708,6 +748,12 @@ async function loadLiveData() {
     const navRefresh = document.getElementById('nav-refresh-time');
     if (navRefresh) {
       navRefresh.textContent = 'Last refresh: ' + new Date().toLocaleTimeString();
+    }
+
+    // Footer last updated
+    const footerEl = document.getElementById('footer-updated');
+    if (footerEl && d.last_updated) {
+      footerEl.textContent = new Date(d.last_updated).toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'});
     }
 
     // Fix 2: Each render in its own try/catch
