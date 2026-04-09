@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-04-09T17:35:19.156209+00:00",
+  "last_updated": "2026-04-09T18:03:47.468079+00:00",
   "tickers_scanned": 83,
   "regime": {
     "market_regime": "NEUTRAL",
@@ -7,57 +7,70 @@
     "size_multiplier": 0.7,
     "fear_greed": 14,
     "btc_stage": 2,
-    "btc_price": 72502.88,
+    "btc_price": 72468.75,
     "alt_season_phase": "BTC Season"
   },
   "top_signals": [
     {
-      "ticker": "WULF",
-      "signal": "STRONG LONG",
+      "ticker": "TSLA",
+      "signal": "STRONG SHORT",
       "grade": "A",
-      "confidence": 92,
-      "entry": 19.36,
-      "stop": 17.27,
-      "target": 23.53,
+      "confidence": 84,
+      "entry": 348.13,
+      "stop": 372.16,
+      "target": 300.08,
       "rr_ratio": 2.0,
-      "pattern": null,
-      "stage_name": "ADVANCING",
-      "trend_score": 89
+      "pattern": "FALLING_WEDGE",
+      "stage_name": "DECLINING",
+      "trend_score": 25
     },
     {
       "ticker": "AAOI",
       "signal": "STRONG LONG",
       "grade": "A",
-      "confidence": 89,
-      "entry": 129.69,
-      "stop": 107.79,
-      "target": 173.49,
+      "confidence": 84,
+      "entry": 128.23,
+      "stop": 106.27,
+      "target": 172.14,
       "rr_ratio": 2.0,
       "pattern": null,
       "stage_name": "ADVANCING",
-      "trend_score": 89
+      "trend_score": 86
+    },
+    {
+      "ticker": "BKSY",
+      "signal": "STRONG LONG",
+      "grade": "A",
+      "confidence": 84,
+      "entry": 34.56,
+      "stop": 28.99,
+      "target": 45.7,
+      "rr_ratio": 2.0,
+      "pattern": "BULL_FLAG",
+      "stage_name": "ADVANCING",
+      "trend_score": 95
     },
     {
       "ticker": "OPTX",
       "signal": "STRONG LONG",
       "grade": "A",
-      "confidence": 89,
-      "entry": 9.1,
-      "stop": 7.45,
-      "target": 12.4,
+      "confidence": 84,
+      "entry": 9.12,
+      "stop": 7.46,
+      "target": 12.45,
       "rr_ratio": 2.0,
       "pattern": null,
       "stage_name": "ADVANCING",
-      "trend_score": 91
+      "trend_score": 86
     },
     {
       "ticker": "AEHR",
       "signal": "STRONG LONG",
       "grade": "A",
-      "confidence": 89,
-      "entry": 66.14,
-      "stop": 57.09,
-      "target": 84.23,
+      "confidence": 84,
+      "entry": 67.52,
+      "stop": 58.47,
+      "target": 85.61,
       "rr_ratio": 2.0,
       "pattern": "BULL_FLAG",
       "stage_name": "ADVANCING",
@@ -67,79 +80,66 @@
       "ticker": "HUT",
       "signal": "STRONG LONG",
       "grade": "A",
-      "confidence": 89,
-      "entry": 64.76,
-      "stop": 57.18,
-      "target": 79.93,
-      "rr_ratio": 2.0,
-      "pattern": null,
-      "stage_name": "ADVANCING",
-      "trend_score": 79
-    },
-    {
-      "ticker": "WDC",
-      "signal": "STRONG LONG",
-      "grade": "A",
-      "confidence": 87,
-      "entry": 337.33,
-      "stop": 301.61,
-      "target": 408.76,
-      "rr_ratio": 2.0,
-      "pattern": "CUP_AND_HANDLE",
-      "stage_name": "ADVANCING",
-      "trend_score": 86
-    },
-    {
-      "ticker": "LPTH",
-      "signal": "STRONG LONG",
-      "grade": "A",
-      "confidence": 87,
-      "entry": 12.25,
-      "stop": 10.62,
-      "target": 15.51,
-      "rr_ratio": 2.0,
-      "pattern": null,
-      "stage_name": "ADVANCING",
-      "trend_score": 66
-    },
-    {
-      "ticker": "AMZN",
-      "signal": "STRONG LONG",
-      "grade": "B",
-      "confidence": 87,
-      "entry": 231.16,
-      "stop": 220.99,
-      "target": 251.52,
-      "rr_ratio": 2.0,
-      "pattern": null,
-      "stage_name": "ADVANCING",
-      "trend_score": 76
-    },
-    {
-      "ticker": "TSLA",
-      "signal": "STRONG SHORT",
-      "grade": "A",
       "confidence": 84,
-      "entry": 347.91,
-      "stop": 371.94,
-      "target": 299.86,
+      "entry": 65.18,
+      "stop": 57.6,
+      "target": 80.35,
       "rr_ratio": 2.0,
-      "pattern": "FALLING_WEDGE",
-      "stage_name": "DECLINING",
-      "trend_score": 25
+      "pattern": null,
+      "stage_name": "ADVANCING",
+      "trend_score": 74
     },
     {
-      "ticker": "BKSY",
+      "ticker": "FLY",
       "signal": "STRONG LONG",
       "grade": "A",
       "confidence": 84,
-      "entry": 35.56,
-      "stop": 29.99,
-      "target": 46.7,
+      "entry": 40.32,
+      "stop": 34.77,
+      "target": 51.42,
       "rr_ratio": 2.0,
       "pattern": "BULL_FLAG",
       "stage_name": "ADVANCING",
-      "trend_score": 95
+      "trend_score": 81
+    },
+    {
+      "ticker": "PL",
+      "signal": "STRONG LONG",
+      "grade": "A",
+      "confidence": 82,
+      "entry": 35.74,
+      "stop": 29.53,
+      "target": 48.15,
+      "rr_ratio": 2.0,
+      "pattern": "BULL_FLAG",
+      "stage_name": "ADVANCING",
+      "trend_score": 90
+    },
+    {
+      "ticker": "LITE",
+      "signal": "STRONG LONG",
+      "grade": "A",
+      "confidence": 82,
+      "entry": 883.78,
+      "stop": 771.04,
+      "target": 1109.27,
+      "rr_ratio": 2.0,
+      "pattern": null,
+      "stage_name": "ADVANCING",
+      "trend_score": 92
+    },
+    {
+      "ticker": "GLW",
+      "signal": "STRONG LONG",
+      "grade": "A",
+      "confidence": 82,
+      "entry": 170.92,
+      "stop": 155.41,
+      "target": 201.93,
+      "rr_ratio": 2.0,
+      "pattern": null,
+      "stage_name": "ADVANCING",
+      "trend_score": 71
     }
   ],
   "open_positions": [
@@ -896,9 +896,50 @@
       "stage": 2,
       "trend_score": 66,
       "date": "2026-04-09"
+    },
+    {
+      "ticker": "MU",
+      "direction": "LONG",
+      "trade_type": "stock",
+      "signal": "STRONG LONG",
+      "entry_price": 412.99,
+      "stop": 371.11,
+      "target": 496.75,
+      "confidence": 82,
+      "stage": 2,
+      "trend_score": 58,
+      "date": "2026-04-09"
     }
   ],
   "closed_trades": [
+    {
+      "ticker": "BKSY",
+      "signal": "STRONG LONG",
+      "realized_pnl_pct": -43.9,
+      "exit_reason": "TR_EXIT",
+      "close_date": "2026-04-09T17:50:17.186906+00:00"
+    },
+    {
+      "ticker": "STX",
+      "signal": "STRONG LONG",
+      "realized_pnl_pct": 6.0,
+      "exit_reason": "TR_EXIT",
+      "close_date": "2026-04-09T17:35:32.526856+00:00"
+    },
+    {
+      "ticker": "EWY",
+      "signal": "STRONG LONG",
+      "realized_pnl_pct": 0.1,
+      "exit_reason": "TR_EXIT",
+      "close_date": "2026-04-09T17:35:28.740206+00:00"
+    },
+    {
+      "ticker": "ZETA",
+      "signal": "STRONG SHORT",
+      "realized_pnl_pct": -2.7,
+      "exit_reason": "DOTS_GONE_RED_BELOW_TRACK",
+      "close_date": "2026-04-09T17:35:23.302523+00:00"
+    },
     {
       "ticker": "GEO",
       "signal": "STRONG LONG",
@@ -940,46 +981,18 @@
       "realized_pnl_pct": 0.79,
       "exit_reason": "TR_EXIT",
       "close_date": "2026-04-09T14:50:13.658770+00:00"
-    },
-    {
-      "ticker": "LWLG",
-      "signal": "LONG BIAS",
-      "realized_pnl_pct": 3.3,
-      "exit_reason": "TR_EXIT",
-      "close_date": "2026-04-09T14:35:10.105439+00:00"
-    },
-    {
-      "ticker": "GLW",
-      "signal": "LONG BIAS",
-      "realized_pnl_pct": 11.36,
-      "exit_reason": "TARGET_HIT",
-      "close_date": "2026-04-09T04:40:26.691759+00:00"
-    },
-    {
-      "ticker": "NOW",
-      "signal": "SHORT BIAS",
-      "realized_pnl_pct": 2.47,
-      "exit_reason": "DOTS_GONE_RED_BELOW_TRACK",
-      "close_date": "2026-04-07T15:35:34.446237+00:00"
-    },
-    {
-      "ticker": "DDOG",
-      "signal": "STRONG SHORT",
-      "realized_pnl_pct": 1.38,
-      "exit_reason": "DOTS_GONE_RED_BELOW_TRACK",
-      "close_date": "2026-04-07T15:35:30.264882+00:00"
     }
   ],
   "performance": {
-    "total_trades": 95,
-    "closed_trades": 13,
-    "open_trades": 82,
-    "wins": 10,
-    "losses": 3,
-    "win_rate_pct": 76.9,
-    "cumulative_pnl_pct": 12.55,
-    "avg_win_pct": 3.55,
-    "avg_loss_pct": -7.66,
-    "bankroll": 3467.7
+    "total_trades": 96,
+    "closed_trades": 17,
+    "open_trades": 79,
+    "wins": 12,
+    "losses": 5,
+    "win_rate_pct": 70.6,
+    "cumulative_pnl_pct": -27.95,
+    "avg_win_pct": 3.47,
+    "avg_loss_pct": -13.92,
+    "bankroll": 7427.2
   }
 }

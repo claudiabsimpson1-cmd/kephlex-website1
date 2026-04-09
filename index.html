@@ -633,12 +633,12 @@ function renderEquityCurve(trades) {
   const finalPnl = points[points.length - 1].y;
   const lineColor = finalPnl >= 0 ? '#00e87b' : '#ff4466';
 
-  svg.innerHTML = \`
-    <line x1="\${pad}" y1="\${zeroY.toFixed(1)}" x2="\${(width-pad).toFixed(1)}" y2="\${zeroY.toFixed(1)}" stroke="var(--border)" stroke-width="1"/>
-    <path d="\${pathD}" fill="none" stroke="\${lineColor}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-    <text x="\${pad}" y="\${height - 2}" fill="#6b6f8a" font-size="10" font-family="monospace">0%</text>
-    <text x="\${(width/2).toFixed(0)}" y="12" fill="#6b6f8a" font-size="10" font-family="monospace" text-anchor="middle">Equity Curve</text>
-  \`;
+  svg.innerHTML = `
+    <line x1="${pad}" y1="${zeroY.toFixed(1)}" x2="${(width-pad).toFixed(1)}" y2="${zeroY.toFixed(1)}" stroke="var(--border)" stroke-width="1"/>
+    <path d="${pathD}" fill="none" stroke="${lineColor}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="${pad}" y="${height - 2}" fill="#6b6f8a" font-size="10" font-family="monospace">0%</text>
+    <text x="${(width/2).toFixed(0)}" y="12" fill="#6b6f8a" font-size="10" font-family="monospace" text-anchor="middle">Equity Curve</text>
+  `;
 }
 
 // ── Fix 3: Render closed trades ───────────────────────────────────────────────
@@ -698,7 +698,7 @@ async function loadLiveData() {
   const livePill = document.getElementById('pill-live');
 
   try {
-    const res = await fetch('api/signals.json?t=' + Date.now());
+    const res = await fetch('data/signals.json?t=' + Date.now());
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const d = await res.json();
 
