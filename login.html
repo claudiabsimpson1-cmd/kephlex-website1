@@ -36,6 +36,7 @@ tailwind = {
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
 body { margin: 0; padding: 0; background: #000; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
 
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
@@ -51,6 +52,7 @@ body { margin: 0; padding: 0; background: #000; }
 </style>
 </head>
 <body>
+<noscript><div style="position:fixed;top:0;left:0;right:0;background:#ff1744;color:#fff;text-align:center;padding:0.75rem;font-size:0.85rem;z-index:9999;font-family:Inter,sans-serif">JavaScript is required to use this portal. Please enable it to continue.</div></noscript>
 <div style="position:absolute;top:1.5rem;left:2rem;z-index:999">
   <a href="index.html" style="color:#94A3B8;font-family:Inter,sans-serif;font-size:0.8rem;text-decoration:none;letter-spacing:0.08em">← BACK TO KEPHLEX</a>
 </div>
@@ -103,18 +105,18 @@ body { margin: 0; padding: 0; background: #000; }
 </div>
 <!-- SSO Options -->
 <div class="flex flex-col gap-3">
-<button class="w-full h-11 bg-surface-container-low border border-outline-variant/20 hover:bg-surface-container text-on-surface text-xs font-semibold rounded flex items-center justify-center gap-3 transition-colors">
+<button disabled title="Coming soon — Enterprise SSO" class="w-full h-11 bg-surface-container-low border border-outline-variant/20 hover:bg-surface-container text-on-surface text-xs font-semibold rounded flex items-center justify-center gap-3 transition-colors">
 <span class="material-symbols-outlined text-sm" data-icon="google">google</span>
                     Continue with Google
                 </button>
-<button class="w-full h-11 bg-surface-container-low border border-outline-variant/20 hover:bg-surface-container text-on-surface text-xs font-semibold rounded flex items-center justify-center gap-3 transition-colors">
+<button disabled title="Coming soon — Enterprise SSO" class="w-full h-11 bg-surface-container-low border border-outline-variant/20 hover:bg-surface-container text-on-surface text-xs font-semibold rounded flex items-center justify-center gap-3 transition-colors">
 <span class="material-symbols-outlined text-sm" data-icon="cloud">cloud</span>
                     Continue with Microsoft Azure
                 </button>
 </div>
 <!-- Biometric Badge -->
 <div class="flex justify-center mt-4">
-<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="flex flex-col items-center gap-2 group cursor-pointer" title="Coming soon">
 <div class="w-14 h-14 rounded-full border border-outline-variant/20 flex items-center justify-center group-hover:border-primary/40 transition-colors bg-surface-container-lowest">
 <span class="material-symbols-outlined text-3xl text-secondary group-hover:text-primary transition-colors" data-icon="fingerprint">fingerprint</span>
 </div>
@@ -159,7 +161,7 @@ document.getElementById('toggle-password').addEventListener('click', function() 
 document.getElementById('login-form').addEventListener('submit', function(e) {
   e.preventDefault();
   const email = document.getElementById('email').value.trim();
-  const password = document.getElementById('password').value.trim();
+  const password = document.getElementById('password').value;
   const errorEl = document.getElementById('form-error');
   const btn = document.getElementById('sign-in-btn');
 

@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-04-09T18:27:59.946948+00:00",
+  "last_updated": "2026-04-09T18:43:34.786177+00:00",
   "tickers_scanned": 83,
   "regime": {
     "market_regime": "NEUTRAL",
@@ -8,6 +8,7 @@
     "fear_greed": 14,
     "btc_stage": 2,
     "btc_price": 71921.13,
+    "btc_dominance_pct": null,
     "alt_season_phase": "BTC Season"
   },
   "top_signals": [

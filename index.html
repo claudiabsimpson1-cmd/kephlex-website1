@@ -115,6 +115,8 @@
   .grade-badge{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:2px;font-size:.68rem;font-weight:800;font-family:var(--mono)}
   .grade-badge.a{background:rgba(0,200,83,.1);color:var(--green);border:1px solid rgba(0,200,83,.2)}
   .grade-badge.b{background:rgba(0,196,240,.1);color:var(--accent);border:1px solid rgba(0,196,240,.2)}
+  .grade-badge.c{background:rgba(255,193,7,.1);color:var(--yellow);border:1px solid rgba(255,193,7,.2)}
+  .grade-badge.d{background:rgba(255,23,68,.1);color:var(--red);border:1px solid rgba(255,23,68,.2)}
   .pattern-tag{display:inline-block;padding:.15rem .45rem;border-radius:2px;font-size:.65rem;background:rgba(255,255,255,.04);color:var(--text-mono);font-weight:500;border:1px solid var(--border)}
 
 
@@ -571,7 +573,11 @@ function renderSignalsTable(signals) {
 function renderPositions(positions, stats) {
   const tbody = document.getElementById('positions-tbody');
   const subtitle = document.getElementById('positions-subtitle');
-  if (!tbody || !positions) return;
+  if (!tbody) return;
+  if (!positions || !positions.length) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:1.5rem;color:var(--text-dim);font-family:var(--mono);font-size:.75rem">No open positions</td></tr>';
+    return;
+  }
 
   // Sort by confidence desc, take top 12
   const sorted = positions.slice().sort(function(a, b) {
@@ -590,8 +596,9 @@ function renderPositions(positions, stats) {
 
   tbody.innerHTML = sorted.map(function(p) {
     const dir = p.direction || (p.signal && p.signal.toUpperCase().includes('LONG') ? 'LONG' : 'SHORT');
-    const rr = (p.entry_price && p.stop && p.target)
-      ? (Math.abs(p.target - p.entry_price) / Math.abs(p.entry_price - p.stop)).toFixed(1)
+    const rrDenom = Math.abs(p.entry_price - p.stop);
+    const rr = (p.entry_price && p.stop && p.target && rrDenom > 0.001)
+      ? (Math.abs(p.target - p.entry_price) / rrDenom).toFixed(1) + 'x'
       : '—';
     return `<tr>
       <td><strong class="mono">${p.ticker}</strong></td>
@@ -608,7 +615,11 @@ function renderPositions(positions, stats) {
 // ── Equity curve ─────────────────────────────────────────────────────────────
 function renderEquityCurve(trades) {
   const svg = document.getElementById('equity-curve');
-  if (!svg || !trades || trades.length < 2) return;
+  if (!svg) return;
+  if (!trades || trades.length < 2) {
+    svg.innerHTML = '<text x="50%" y="50%" fill="var(--text-dim)" font-size="11" font-family="monospace" text-anchor="middle" dominant-baseline="middle">Insufficient data for curve</text>';
+    return;
+  }
 
   let cumPnl = 0;
   const points = [{x: 0, y: 0}];
@@ -677,7 +688,7 @@ function renderClosedTrades(closedTrades, performance) {
     const dir = sig.includes('LONG') ? 'LONG' : (sig.includes('SHORT') ? 'SHORT' : (sig || '—'));
     const badgeCls = dir === 'LONG' ? 'long' : 'short';
     const exitReason = (t.exit_reason || '').toUpperCase() || '—';
-    const closeDate = t.close_date ? ' &middot; ' + t.close_date : '';
+    const closeDate = t.close_date ? ' · ' + new Date(t.close_date).toLocaleDateString([], {month:'short',day:'numeric'}) : '';
     return `<div class="perf-row">
       <div class="ticker-info">
         <span class="signal-badge ${badgeCls}" style="font-size:.65rem;padding:.2rem .5rem">${dir}</span>
@@ -733,6 +744,7 @@ async function loadLiveData() {
       if (wr && perf.win_rate_pct != null) wr.textContent = perf.win_rate_pct + '%';
       if (tr && perf.total_trades != null) tr.textContent = perf.total_trades;
       if (pl && perf.cumulative_pnl_pct != null) pl.textContent = (perf.cumulative_pnl_pct >= 0 ? '+' : '') + perf.cumulative_pnl_pct + '%';
+      if (pl) pl.className = 'number ' + (perf.cumulative_pnl_pct >= 0 ? 'green' : 'red');
     }
 
     // Fix 6: tickers_scanned
@@ -772,6 +784,10 @@ async function loadLiveData() {
       livePill.textContent = 'CACHED';
       livePill.className = 'status-pill cached';
     }
+    ['stat-winrate','stat-trades','stat-pnl','stat-tickers'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) el.textContent = '—';
+    });
   }
 }
 
@@ -822,7 +838,8 @@ function updateMarketIntel(d) {
   const miBtc = document.getElementById('mi-btc');
   const miBtcText = document.getElementById('mi-btc-text');
   if (miBtcText && regime.btc_stage) {
-    miBtcText.textContent = 'Stage ' + regime.btc_stage + ' \u25B2';
+    const btcArrow = regime.btc_stage >= 3 ? '\u25B2' : regime.btc_stage <= 1 ? '\u25BC' : '\u25AC';
+    miBtcText.textContent = 'Stage ' + regime.btc_stage + ' ' + btcArrow;
     const btcDot = miBtc && miBtc.querySelector('.mi-dot');
     if (btcDot) {
       btcDot.className = 'mi-dot';
