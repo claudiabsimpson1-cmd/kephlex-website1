@@ -86,6 +86,10 @@
 
   /* Universe table */
   #universe-table{width:100%;border-collapse:collapse;border:1px solid var(--border)}
+  /* Scroll affordance: fade-right hint on mobile */
+  .table-scroll-wrap{position:relative}
+  .table-scroll-wrap::after{content:'';position:absolute;top:0;right:0;bottom:0;width:36px;background:linear-gradient(to right,transparent,var(--bg) 85%);pointer-events:none;opacity:1;transition:opacity .2s}
+  .table-scroll-wrap.scrolled-to-end::after{opacity:0}
   #universe-table th{
     padding:.45rem .75rem;
     font-family:var(--mono);
@@ -156,6 +160,7 @@
     #universe-table th{font-size:.52rem;padding:.35rem .4rem}
     #universe-table td{font-size:.68rem!important;padding:.35rem .4rem!important}
     .expand-grid{grid-template-columns:1fr!important}
+    .expand-grid .mono{overflow-wrap:break-word;word-break:break-word}
     div[style*="padding:7rem"]{padding:5.5rem 1rem 0!important}
     div[style*="padding:0 2rem 4rem"]{padding:0 1rem 3rem!important;-webkit-overflow-scrolling:touch}
     #summary-bar{margin-left:1rem!important;margin-right:1rem!important;flex-wrap:wrap!important}
@@ -207,7 +212,7 @@
 <!-- Control bar -->
 <div class="control-bar" style="padding:0 2rem;margin-bottom:1rem;display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;max-width:1140px;margin-left:auto;margin-right:auto;margin-bottom:1rem">
   <input id="search-input" placeholder="Search ticker..." />
-  <div id="signal-filters" style="display:flex;gap:.4rem">
+  <div id="signal-filters" style="display:flex;gap:.4rem;flex-wrap:wrap">
     <button class="filter-btn active" data-signal="ALL">ALL</button>
     <button class="filter-btn" data-signal="LONG">LONG</button>
     <button class="filter-btn" data-signal="SHORT">SHORT</button>
@@ -235,7 +240,7 @@
 </div>
 
 <!-- Universe table -->
-<div style="padding:0 2rem 4rem;overflow-x:auto;max-width:1140px;margin:0 auto">
+<div class="table-scroll-wrap" style="padding:0 2rem 4rem;overflow-x:auto;max-width:1140px;margin:0 auto" id="table-scroll-wrap">
 <table id="universe-table">
   <thead>
     <tr style="background:var(--surface2);border-bottom:1px solid var(--border)">
@@ -544,6 +549,18 @@ document.addEventListener('DOMContentLoaded', function() {
   stb.addEventListener('click', function() {
     window.scrollTo({top: 0, behavior: 'smooth'});
   });
+})();
+
+// ── Table scroll-end fade ──────────────────────────────────────────────────────
+(function() {
+  var wrap = document.getElementById('table-scroll-wrap');
+  if (!wrap) return;
+  function checkScroll() {
+    var atEnd = wrap.scrollLeft + wrap.clientWidth >= wrap.scrollWidth - 4;
+    wrap.classList.toggle('scrolled-to-end', atEnd);
+  }
+  wrap.addEventListener('scroll', checkScroll, {passive: true});
+  checkScroll();
 })();
 </script>
 </body>
