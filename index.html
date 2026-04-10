@@ -225,6 +225,7 @@
     .hero{padding:5.5rem 1.25rem 3rem}
     .hero h1{font-size:clamp(1.7rem,7vw,2.4rem)}
     .perf-grid{grid-template-columns:1fr}
+    #perf-breakdown{grid-template-columns:repeat(2,1fr)}
   }
 
   /* ── Utility ── */
@@ -336,12 +337,13 @@
         <th class="sortable-th" data-sort="rr_ratio">R/R <span class="sort-indicator" id="sort-rr_ratio">↕</span></th>
         <th>Setup</th>
         <th>Stage</th>
+        <th>Age</th>
       </tr>
     </thead>
     <tbody id="signals-tbody">
-      <tr class="skeleton-row"><td colspan="10"><div class="skeleton-bar"></div></td></tr>
-      <tr class="skeleton-row"><td colspan="10"><div class="skeleton-bar"></div></td></tr>
-      <tr class="skeleton-row"><td colspan="10"><div class="skeleton-bar"></div></td></tr>
+      <tr class="skeleton-row"><td colspan="11"><div class="skeleton-bar"></div></td></tr>
+      <tr class="skeleton-row"><td colspan="11"><div class="skeleton-bar"></div></td></tr>
+      <tr class="skeleton-row"><td colspan="11"><div class="skeleton-bar"></div></td></tr>
     </tbody>
   </table>
   </div>
@@ -413,6 +415,34 @@
     <div class="skeleton-row" style="grid-column:1/-1"><div class="skeleton-bar"></div></div>
     <div class="skeleton-row" style="grid-column:1/-1"><div class="skeleton-bar"></div></div>
     <div class="skeleton-row" style="grid-column:1/-1"><div class="skeleton-bar"></div></div>
+  </div>
+
+  <!-- Performance deep-dive breakdown -->
+  <div id="perf-breakdown" style="margin-top:1.25rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border:1px solid var(--border);border-radius:4px;overflow:hidden">
+    <div class="stat-card">
+      <div class="number mono" id="pd-streak" style="font-size:1.3rem">—</div>
+      <div class="label">Current Streak</div>
+    </div>
+    <div class="stat-card">
+      <div class="number green mono" id="pd-best" style="font-size:1.3rem">—</div>
+      <div class="label">Best Trade</div>
+    </div>
+    <div class="stat-card">
+      <div class="number red mono" id="pd-worst" style="font-size:1.3rem">—</div>
+      <div class="label">Worst Trade</div>
+    </div>
+    <div class="stat-card">
+      <div class="number mono" id="pd-long-wr" style="font-size:1.3rem">—</div>
+      <div class="label">Long Win Rate</div>
+    </div>
+    <div class="stat-card">
+      <div class="number mono" id="pd-short-wr" style="font-size:1.3rem">—</div>
+      <div class="label">Short Win Rate</div>
+    </div>
+    <div class="stat-card">
+      <div class="number accent mono" id="pd-profit-factor" style="font-size:1.3rem">—</div>
+      <div class="label">Profit Factor</div>
+    </div>
   </div>
 </section>
 
@@ -563,6 +593,18 @@ function sortAndRender() {
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
+function signalAgeStr(firstSeen) {
+  if (!firstSeen) return '—';
+  var d = new Date(firstSeen);
+  if (isNaN(d)) return '—';
+  var diffMs = Date.now() - d.getTime();
+  var diffH = Math.floor(diffMs / 3600000);
+  if (diffH < 1) return '<1h';
+  if (diffH < 24) return diffH + 'h';
+  var diffD = Math.floor(diffH / 24);
+  return diffD + 'd';
+}
+
 function escapeHtml(str) {
   if (str == null) return '';
   return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
@@ -631,7 +673,7 @@ function renderSignalsTable(signals) {
   const tbody = document.getElementById('signals-tbody');
   if (!tbody) return;
   if (!signals || !signals.length) {
-    tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;padding:2rem;color:var(--text-dim);">No active signals at this time</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;padding:2rem;color:var(--text-dim);">No active signals at this time</td></tr>';
     return;
   }
   tbody.innerHTML = signals.map(function(s) {
@@ -660,6 +702,7 @@ function renderSignalsTable(signals) {
       <td class="mono">${s.rr_ratio != null ? s.rr_ratio : '—'}</td>
       <td>${pattern}</td>
       <td>${stage}</td>
+      <td class="mono text-dim" style="font-size:.7em">${signalAgeStr(s.signal_first_seen)}</td>
     </tr>`;
   }).join('');
 }
@@ -800,6 +843,56 @@ function renderClosedTrades(closedTrades, performance) {
   }).join('');
 }
 
+// ── Performance deep-dive breakdown ──────────────────────────────────────────
+function renderPerfBreakdown(closedTrades, performance) {
+  if (!closedTrades || !closedTrades.length) return;
+
+  // Streak: closed_trades is sorted newest-first; count consecutive W or L from top
+  var streakCount = 0, streakType = '';
+  for (var i = 0; i < closedTrades.length; i++) {
+    var pnl = closedTrades[i].realized_pnl_pct || 0;
+    var result = pnl > 0 ? 'W' : 'L';
+    if (i === 0) { streakType = result; streakCount = 1; }
+    else if (result === streakType) { streakCount++; }
+    else break;
+  }
+  var streakEl = document.getElementById('pd-streak');
+  if (streakEl) {
+    streakEl.textContent = streakCount + (streakType === 'W' ? 'W' : 'L');
+    streakEl.className = 'number mono ' + (streakType === 'W' ? 'green' : 'red');
+    streakEl.style.fontSize = '1.3rem';
+  }
+
+  // Best and worst trade
+  var best = closedTrades.reduce(function(m, t) { return (t.realized_pnl_pct || 0) > (m.realized_pnl_pct || 0) ? t : m; }, closedTrades[0]);
+  var worst = closedTrades.reduce(function(m, t) { return (t.realized_pnl_pct || 0) < (m.realized_pnl_pct || 0) ? t : m; }, closedTrades[0]);
+  var bestEl = document.getElementById('pd-best');
+  var worstEl = document.getElementById('pd-worst');
+  if (bestEl && best) bestEl.textContent = (best.realized_pnl_pct >= 0 ? '+' : '') + Number(best.realized_pnl_pct).toFixed(2) + '%';
+  if (worstEl && worst) worstEl.textContent = (worst.realized_pnl_pct >= 0 ? '+' : '') + Number(worst.realized_pnl_pct).toFixed(2) + '%';
+
+  // LONG and SHORT win rates from the closed_trades window
+  var longTrades = closedTrades.filter(function(t) { return (t.signal || '').toUpperCase().includes('LONG'); });
+  var shortTrades = closedTrades.filter(function(t) { return (t.signal || '').toUpperCase().includes('SHORT'); });
+  var longWins = longTrades.filter(function(t) { return (t.realized_pnl_pct || 0) > 0; });
+  var shortWins = shortTrades.filter(function(t) { return (t.realized_pnl_pct || 0) > 0; });
+  var longWrEl = document.getElementById('pd-long-wr');
+  var shortWrEl = document.getElementById('pd-short-wr');
+  if (longWrEl) longWrEl.textContent = longTrades.length ? Math.round(longWins.length / longTrades.length * 100) + '%' : 'N/A';
+  if (shortWrEl) shortWrEl.textContent = shortTrades.length ? Math.round(shortWins.length / shortTrades.length * 100) + '%' : 'N/A';
+
+  // Profit factor: total gross profit / total gross loss (from performance obj)
+  var pfEl = document.getElementById('pd-profit-factor');
+  if (pfEl && performance && performance.wins && performance.losses) {
+    var grossWin = (performance.avg_win_pct || 0) * performance.wins;
+    var grossLoss = Math.abs((performance.avg_loss_pct || 0) * performance.losses);
+    var pf = grossLoss > 0 ? (grossWin / grossLoss).toFixed(2) : '∞';
+    pfEl.textContent = pf;
+    if (pfEl.className) pfEl.className = 'number accent mono';
+    pfEl.style.fontSize = '1.3rem';
+  }
+}
+
 // ── Main data loader ──────────────────────────────────────────────────────────
 async function loadLiveData() {
   const errorBanner = document.getElementById('data-error-banner');
@@ -874,6 +967,7 @@ async function loadLiveData() {
     try { sortAndRender(); } catch(e) { console.error('[signals]', e); }
     try { renderPositions(d.open_positions, perf); } catch(e) { console.error('[positions]', e); }
     try { renderClosedTrades(d.closed_trades, perf); } catch(e) { console.error('[trades]', e); }
+    try { renderPerfBreakdown(d.closed_trades, perf); } catch(e) { console.error('[perf-breakdown]', e); }
     try { updateMarketIntel(d); } catch(e) { console.error('[market-intel]', e); }
 
   } catch(e) {
